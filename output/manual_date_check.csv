@@ -1,0 +1,9 @@
+ticker,drug,manual_date,fda_date,days_apart
+BIIB,Aduhelm (aducanumab),2021-06-07,2021-06-07,0
+AMLX,Relyvrio,2022-09-29,2022-09-29,0
+MDGL,Rezdiffra,2024-03-14,2024-03-14,0
+GERN,Rytelo,2024-06-06,2024-06-06,0
+APLT,Govorestat,2024-11-27,2024-11-27,0
+ATRA,Tab-cel,2025-01-16,2025-01-15,-1
+CAPR,Deramiocel,2025-07-11,2025-07-09,-2
+REPL,RP1 (vusolimogene),2025-07-22,2025-07-21,-1

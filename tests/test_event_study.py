@@ -1,0 +1,86 @@
+"""Checks that the event-study maths recovers effects planted in simulated data.
+
+    python -m pytest tests            (or)   python tests/test_event_study.py
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from src.event_study import car, ols_cluster, run_event, scar, summarize  # noqa: E402
+
+
+def _simulate(seed, beta=1.3, jump=0.0, n=400, event_pos=320):
+    rng = np.random.default_rng(seed)
+    days = pd.bdate_range("2020-01-01", periods=n)
+    market = pd.Series(rng.normal(0.0004, 0.015, n), index=days)
+    stock = 0.0002 + beta * market + pd.Series(rng.normal(0, 0.03, n), index=days)
+    stock.iloc[event_pos] += jump
+    return stock, market, days[event_pos]
+
+
+def test_recovers_beta_and_planted_jump():
+    stock, market, day = _simulate(1, beta=1.3, jump=-0.40)
+    res = run_event(stock, market, day)
+    assert abs(res.beta - 1.3) < 0.3
+    assert res.day0 == day
+    assert abs(res.ar[0] - (-0.40)) < 0.09          # jump lands on day 0
+    assert abs(car(res.ar, (0, 3)) - (-0.40)) < 0.15
+    assert abs(car(res.ar, (-10, -1))) < 0.25       # nothing planted before the event
+
+
+def test_day0_rolls_forward_from_a_weekend():
+    stock, market, day = _simulate(2)
+    monday = day + pd.offsets.Week(weekday=0)
+    saturday = monday - pd.Timedelta(days=2)
+    assert run_event(stock, market, saturday).day0 == monday
+
+
+def test_market_adjusted_model_uses_beta_one():
+    stock, market, day = _simulate(3)
+    res = run_event(stock, market, day, model="adjusted")
+    assert (res.alpha, res.beta) == (0.0, 1.0)
+
+
+def test_too_little_history_returns_none():
+    stock, market, _ = _simulate(4)
+    assert run_event(stock, market, stock.index[50]) is None
+
+
+def test_car_is_nan_when_window_incomplete():
+    ar = pd.Series([0.01, 0.02], index=[0, 1])
+    assert car(ar, (0, 1)) == 0.03
+    assert np.isnan(car(ar, (0, 3)))
+
+
+def test_no_effect_is_not_rejected_and_real_effect_is():
+    null, real = [], []
+    for seed in range(60):
+        for jump, bucket in ((0.0, null), (-0.10, real)):
+            stock, market, day = _simulate(100 + seed, jump=jump)
+            res = run_event(stock, market, day)
+            c = car(res.ar, (0, 3))
+            bucket.append((c, scar(c, res.sigma, (0, 3))))
+    null, real = pd.DataFrame(null), pd.DataFrame(real)
+    s0, s1 = summarize(null[0], null[1]), summarize(real[0], real[1])
+    assert abs(s0["t_stat"]) < 2.6 and abs(s0["bmp_z"]) < 2.6
+    assert s1["t_stat"] < -5 and s1["bmp_z"] < -5
+    assert s1["ci95_low"] < -0.10 < s1["ci95_high"]
+
+
+def test_clustered_ols_recovers_slope():
+    rng = np.random.default_rng(7)
+    x = pd.Series(rng.normal(size=300))
+    y = 0.5 + 2.0 * x + pd.Series(rng.normal(0, 0.5, 300))
+    out = ols_cluster(y, pd.DataFrame({"x": x}), pd.Series(np.arange(300) // 3))
+    assert abs(out.loc["x", "coef"] - 2.0) < 0.1 and out.loc["x", "p"] < 0.001
+
+
+if __name__ == "__main__":
+    tests = [f for name, f in sorted(globals().items()) if name.startswith("test_")]
+    for f in tests:
+        f()
+        print("ok  ", f.__name__)
+    print(f"{len(tests)} tests passed")

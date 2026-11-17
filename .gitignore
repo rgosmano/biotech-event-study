@@ -1,0 +1,22 @@
+# Downloaded data: rebuilt by the scripts, and some of it may not be redistributed
+data/prices.csv
+data/prices_volume.csv
+data/raw/
+data/crsp_daily.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local tooling (knowledge graph, AI assistant settings)
+graphify-out/
+.code-review-graph/
+.claude/
+.codex/
+CLAUDE.md
+AGENTS.md
+
+# Paper build scratch
+docs/paper_build/

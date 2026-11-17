@@ -1,0 +1,650 @@
+ticker,sponsor,drug,event_date,outcome,large_pharma,original_application,priority_review,prior_approvals,crl_reason,application,source,source_ref
+BMY,Bristol-Myers Squibb,NDA 202293,2012-01-17,crl,True,True,False,25,clinical,NDA 202293,openFDA CRL,CRL_NDA202293_20120117.pdf
+VRTX,VERTEX PHARMS,KALYDECO (ivacaftor),2012-01-31,approval,False,True,True,0,,NDA203188,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203188
+TAK,TAKEDA PHARMS USA,OMONTYS (peginesatide acetate),2012-03-27,approval,True,True,False,11,,NDA202799,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=202799
+PFE,PFIZER,ELELYSO (taliglucerase alfa),2012-05-01,approval,True,True,False,77,,BLA022458,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022458
+SNY,SANOFI AVENTIS US,ZALTRAP (ziv-aflibercept),2012-08-03,approval,True,True,True,50,,BLA125418,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125418
+ABBV,ABBVIE,LINZESS (linaclotide),2012-08-30,approval,True,True,False,31,,NDA202811,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=202811
+SNY,SANOFI AVENTIS US,AUBAGIO (teriflunomide),2012-09-12,approval,True,True,False,51,,NDA202992,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=202992
+CPRX,CATALYST PHARMS,FYCOMPA (perampanel),2012-10-22,approval,False,True,False,0,,NDA202834,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=202834
+TEVA,TEVA PHARMS INTL,SYNRIBO (omacetaxine mepesuccinate),2012-10-26,approval,True,True,False,14,,NDA203585,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203585
+EXEL,EXELIXIS,COMETRIQ (cabozantinib s-malate),2012-11-29,approval,False,True,True,0,,NDA203756,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203756
+TAK,TAKEDA PHARMS USA,ICLUSIG (ponatinib hydrochloride),2012-12-14,approval,True,True,True,12,,NDA203469,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203469
+TAK,TAKEDA PHARMS USA,GATTEX KIT (teduglutide),2012-12-21,approval,True,True,False,13,,NDA203441,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203441
+BMY,BRISTOL MYERS SQUIBB,ELIQUIS (apixaban),2012-12-28,approval,True,True,True,25,,NDA202155,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=202155
+JNJ,JANSSEN THERAP,SIRTURO (bedaquiline fumarate),2012-12-28,approval,True,True,True,22,,NDA204384,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204384
+TAK,TAKEDA PHARMS USA,NESINA (alogliptin benzoate),2013-01-25,approval,True,True,False,14,,NDA022271,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022271
+BMY,BRISTOL,POMALYST (pomalidomide),2013-02-08,approval,True,True,True,26,,NDA204026,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204026
+AGRX,"Agile Therapeutics, Inc.",NDA 204017,2013-02-13,crl,False,True,False,0,clinical,NDA 204017,openFDA CRL,204017_2020_Orig1s000OtherActionLtrs.pdf
+BIIB,BIOGEN,TECFIDERA (dimethyl fumarate),2013-03-27,approval,False,True,False,2,,NDA204063,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204063
+JNJ,JANSSEN PHARMS,INVOKANA (canagliflozin),2013-03-29,approval,True,True,False,23,,NDA204042,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204042
+NVS,NOVARTIS,TAFINLAR (dabrafenib mesylate),2013-05-29,approval,True,True,False,55,,NDA202806,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=202806
+AVEO,"AVEO Pharmaceuticals, Inc.",NDA 204408,2013-06-06,crl,False,True,False,0,clinical,NDA 204408,openFDA CRL,212904Orig1s000OtherActionLtrs.pdf
+MRK,"Merck & Co., Inc.",NDA 204569,2013-06-28,crl,True,True,False,28,clinical,NDA 204569,openFDA CRL,CRL_NDA204569_20130628.pdf
+AGRX,"Agile Therapeutics, Inc.",NDA 204017,2013-07-17,crl,False,True,False,0,clinical,NDA 204017,openFDA CRL,204017_2020_Orig1s000OtherActionLtrs.pdf
+JNJ,JANSSEN BIOTECH,SIMPONI ARIA (golimumab),2013-07-18,approval,True,True,False,24,,BLA125433,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125433
+GSK,VIIV HLTHCARE,TIVICAY (dolutegravir sodium),2013-08-12,approval,True,True,True,28,,NDA204790,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204790
+DCTH,"Delcath Systems, Incorporated",NDA 201848,2013-09-12,crl,False,True,False,0,clinical,NDA 201848,openFDA CRL,201848_2024_Orig1s000OtherActionLtrs.pdf
+TAK,TAKEDA PHARMS USA,TRINTELLIX (vortioxetine hydrobromide),2013-09-30,approval,True,True,False,15,,NDA204447,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204447
+BHC,BAUSCH,LUZU (luliconazole),2013-11-14,approval,True,True,False,39,,NDA204153,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204153
+JNJ,JANSSEN PRODS,OLYSIO (simeprevir sodium),2013-11-22,approval,True,True,True,25,,NDA205123,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205123
+GILD,GILEAD SCIENCES INC,SOVALDI (sofosbuvir),2013-12-06,approval,True,True,True,2,,NDA204671,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204671
+AZN,ASTRAZENECA AB,FARXIGA (dapagliflozin),2014-01-08,approval,True,True,False,16,,NDA202293,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=202293
+RDHL,RedHill Biopharma Ltd.,NDA 205394,2014-01-31,crl,False,True,False,0,manufacturing only,NDA 205394,openFDA CRL,205394_2023_Orig1s000OtherActionLtrs.pdf
+VNDA,VANDA PHARMS INC,HETLIOZ (tasimelteon),2014-01-31,approval,False,True,True,1,,NDA205677,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205677
+DRRX,DURECT Corporation,NDA 204803,2014-02-12,crl,False,True,False,0,clinical,NDA 204803,openFDA CRL,204803_2022_Orig1s000OtherActionLtrs.pdf
+BMRN,BIOMARIN PHARM,VIMIZIM (elosulfase alfa),2014-02-14,approval,False,True,True,1,,BLA125460,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125460
+LNTH,LANTHEUS,NEURACEQ (florbetaben f-18),2014-03-19,approval,False,True,False,0,,NDA204677,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204677
+AMGN,AMGEN INC,OTEZLA (apremilast),2014-03-21,approval,True,True,False,8,,NDA205437,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205437
+GSK,GLAXOSMITHKLINE LLC,TANZEUM (albiglutide),2014-04-15,approval,True,True,False,29,,BLA125431,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125431
+LLY,ELI LILLY AND CO,CYRAMZA (ramucirumab),2014-04-21,approval,True,True,True,1,,BLA125477,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125477
+NVS,NOVARTIS,ZYKADIA (ceritinib),2014-04-29,approval,True,True,True,56,,NDA205755,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205755
+TAK,TAKEDA PHARMS USA,ENTYVIO (vedolizumab),2014-05-20,approval,True,True,True,16,,BLA125476,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125476
+ABBV,ABBVIE,DALVANCE (dalbavancin hydrochloride),2014-05-23,approval,True,True,True,32,,NDA021883,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021883
+BHC,BAUSCH,JUBLIA (efinaconazole),2014-06-06,approval,True,True,False,40,,NDA203567,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203567
+MNKD,MANNKIND,AFREZZA (insulin recombinant human),2014-06-27,approval,False,True,False,0,,BLA022472,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022472
+ANAC,ANACOR PHARMS INC,KERYDIN (tavaborole),2014-07-07,approval,False,True,False,0,,NDA204427,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204427
+GILD,GILEAD SCIENCES INC,ZYDELIG (idelalisib),2014-07-23,approval,True,True,False,3,,NDA205858,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205858
+MLNT,MELINTA THERAP,ORBACTIV (oritavancin diphosphate),2014-08-06,approval,False,True,True,0,,NDA206334,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206334
+MRK,MERCK SHARP DOHME,BELSOMRA (suvorexant),2014-08-13,approval,True,True,False,28,,NDA204569,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204569
+BIIB,BIOGEN IDEC INC,PLEGRIDY (peginterferon beta-1a),2014-08-15,approval,False,True,False,3,,BLA125499,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125499
+SNY,GENZYME CORP,CERDELGA (eliglustat tartrate),2014-08-19,approval,True,True,True,52,,NDA205494,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205494
+MRK,MERCK SHARP DOHME,KEYTRUDA (pembrolizumab),2014-09-04,approval,True,True,True,29,,BLA125514,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125514
+LLY,ELI LILLY AND CO,TRULICITY (dulaglutide),2014-09-18,approval,True,True,False,2,,BLA125469,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125469
+AMGN,AMGEN,BLINCYTO (blinatumomab),2014-12-03,approval,True,True,True,9,,BLA125557,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125557
+RDY,"Dr. Reddy’s Laboratories, Limited-",NDA 206927/Original 1; NDA 206927,2014-12-17,crl,True,True,False,0,manufacturing only,NDA 206927/Original 1; NDA 206927,openFDA CRL,206927_2019_Orig1s000OtherActionLtrs.pdf
+AZN,ASTRAZENECA,LYNPARZA (olaparib),2014-12-19,approval,True,True,True,17,,NDA206162,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206162
+BCRX,BIOCRYST,RAPIVAB (peramivir),2014-12-19,approval,False,True,False,0,,NDA206426,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206426
+BMY,BRISTOL MYERS SQUIBB,OPDIVO (nivolumab),2014-12-22,approval,True,True,True,27,,BLA125554,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125554
+NVS,NOVARTIS PHARMS CORP,COSENTYX (secukinumab),2015-01-21,approval,True,True,False,57,,BLA125504,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125504
+NPSP,NPS PHARMS INC,NATPARA (parathyroid hormone),2015-01-23,approval,False,True,False,0,,BLA125511,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125511
+PFE,PFIZER,IBRANCE (palbociclib),2015-02-03,approval,True,True,True,78,,NDA207103,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207103
+SNY,SANOFI US SERVICES,TOUJEO SOLOSTAR (insulin glargine recombinant),2015-02-25,approval,True,True,False,53,,BLA206538,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206538
+VTRS,"Mylan Pharmaceuticals, Inc.",NDA 206610,2015-02-27,crl,True,True,False,16,manufacturing only,NDA 206610,openFDA CRL,206610_2021_Orig1s000OtherActionLtrs.pdf
+BMY,BRISTOL MYERS SQUIBB,OPDIVO (nivolumab),2015-03-04,approval,True,True,True,28,,BLA125527,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125527
+UTHR,UNITED THERAP,UNITUXIN (dinutuximab),2015-03-10,approval,False,True,True,1,,BLA125516,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125516
+MIRM,MIRUM,CHOLBAM (cholic acid),2015-03-17,approval,False,True,True,0,,NDA205750,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205750
+AMGN,AMGEN INC,CORLANOR (ivabradine hydrochloride),2015-04-15,approval,True,True,True,10,,NDA206143,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206143
+ABBV,ABBVIE,KYBELLA (deoxycholic acid),2015-04-29,approval,True,True,False,33,,NDA206333,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206333
+LLY,ELI LILLY AND CO,HUMALOG KWIKPEN (insulin lispro recombinant),2015-05-26,approval,True,True,False,3,,BLA205747,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205747
+ABBV,ABBVIE,VIBERZI (eluxadoline),2015-05-27,approval,True,True,True,34,,NDA206940,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206940
+VRTX,VERTEX PHARMS INC,ORKAMBI (ivacaftor/lumacaftor),2015-07-02,approval,False,True,True,1,,NDA206038,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206038
+BMY,BRISTOL-MYERS SQUIBB,DAKLINZA (daclatasvir dihydrochloride),2015-07-24,approval,True,True,True,29,,NDA206843,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206843
+REGN,REGENERON PHARMACEUTICALS,PRALUENT (alirocumab),2015-07-24,approval,False,True,False,1,,BLA125559,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125559
+AMGN,"Amgen, Inc.",BLA 125522,2015-08-27,crl,True,True,False,11,clinical,BLA 125522,openFDA CRL,125522Orig2s000OtherActionLtrs.pdf
+AMGN,AMGEN INC,REPATHA (evolocumab),2015-08-27,approval,True,True,False,11,,BLA125522,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125522
+ABBV,ABBVIE,VRAYLAR (cariprazine hydrochloride),2015-09-17,approval,True,True,False,35,,NDA204370,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=204370
+NVO,NOVO,TRESIBA (insulin degludec),2015-09-25,approval,True,True,False,9,,BLA203314,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=203314
+ALKS,ALKERMES INC,ARISTADA (aripiprazole lauroxil),2015-10-05,approval,False,True,False,0,,NDA207533,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207533
+ALXN,ALEXION PHARM,STRENSIQ (asfotase alfa),2015-10-23,approval,False,True,True,1,,BLA125513,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125513
+JNJ,JANSSEN PRODS,YONDELIS (trabectedin),2015-10-23,approval,True,True,True,26,,NDA207953,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207953
+GSK,GLAXOSMITHKLINE LLC,NUCALA (mepolizumab),2015-11-04,approval,True,True,False,30,,BLA125526,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125526
+AZN,ASTRAZENECA,TAGRISSO (osimertinib mesylate),2015-11-13,approval,True,True,True,18,,NDA208065,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208065
+JNJ,JANSSEN BIOTECH,DARZALEX (daratumumab),2015-11-16,approval,True,True,True,27,,BLA761036,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761036
+TAK,TAKEDA PHARMS USA,NINLARO (ixazomib citrate),2015-11-20,approval,True,True,True,17,,NDA208462,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208462
+LLY,ELI LILLY CO,PORTRAZZA (necitumumab),2015-11-24,approval,True,True,False,4,,BLA125547,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125547
+BMY,BRISTOL MYERS SQUIBB,EMPLICITI (elotuzumab),2015-11-30,approval,True,True,True,30,,BLA761035,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761035
+ALXN,ALEXION PHARM,KANUMA (sebelipase alfa),2015-12-08,approval,False,True,True,2,,BLA125561,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125561
+MRK,MSD SUB MERCK,BRIDION (sugammadex sodium),2015-12-15,approval,True,True,True,30,,NDA022225,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022225
+LLY,ELI LILLY AND CO,BASAGLAR (insulin glargine),2015-12-16,approval,True,True,False,5,,BLA205692,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=205692
+IRWD,IRONWOOD PHARMS INC,ZURAMPIC (lesinurad),2015-12-22,approval,False,True,False,0,,NDA207988,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207988
+VTRS,Mylan Laboratories Limited,NDA 206610,2016-03-10,crl,True,True,False,16,other / unclear,NDA 206610,openFDA CRL,206610_2021_Orig1s000OtherActionLtrs.pdf
+LLY,ELI LILLY AND CO,TALTZ (ixekizumab),2016-03-22,approval,True,True,False,6,,BLA125521,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125521
+TEVA,TEVA RESPIRATORY LLC,CINQAIR (reslizumab),2016-03-23,approval,True,True,False,15,,BLA761033,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761033
+JAZZ,JAZZ PHARMS INC,DEFITELIO (defibrotide sodium),2016-03-30,approval,False,True,True,1,,NDA208114,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208114
+ABBV,ABBVIE,VENCLEXTA (venetoclax),2016-04-11,approval,True,True,True,36,,NDA208573,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208573
+ACAD,ACADIA PHARMS INC,NUPLAZID (pimavanserin tartrate),2016-04-29,approval,False,True,True,0,,NDA207318,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207318
+RDY,"Dr. Reddy’s Laboratories, Limited-",NDA 206927/Original 1; NDA 206927,2016-05-04,crl,True,True,False,0,manufacturing only,NDA 206927/Original 1; NDA 206927,openFDA CRL,206927_2019_Orig1s000OtherActionLtrs.pdf
+SCLX,"Scilex Pharmaceuticals, Inc.",NDA 207962,2016-05-10,crl,False,True,False,0,clinical,NDA 207962,openFDA CRL,207962_2018_Orig1s000OtherActionLtrs.pdf
+BIIB,BIOGEN,ZINBRYTA (daclizumab),2016-05-27,approval,False,True,False,4,,BLA761029,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761029
+ICPT,INTERCEPT,OCALIVA (obeticholic acid),2016-05-27,approval,False,True,True,0,,NDA207999,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207999
+TEVA,"Teva Pharmaceuticals, Inc.",NDA 208082,2016-05-27,crl,True,True,False,16,manufacturing only,NDA 208082,openFDA CRL,CRL_NDA208082_20160527.pdf
+NVS,NOVARTIS,NETSPOT (gallium dotatate ga-68),2016-06-01,approval,True,True,True,58,,NDA208547,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208547
+TEVA,Teva Pharmaceuticals USA,NDA 208574,2016-06-01,crl,True,True,False,16,manufacturing only,NDA 208574,openFDA CRL,"208574Orig1s000,Orig2s000OtherActionLtrs.pdf"
+BHC,BAUSCH AND LOMB INC,XIIDRA (lifitegrast),2016-07-11,approval,True,True,True,41,,NDA208073,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208073
+OCUL,"Ocular Therapeutix, Inc.",NDA 208742,2016-07-21,crl,False,True,False,0,manufacturing only,NDA 208742,openFDA CRL,208742_2018_Orig1s000OtherActionLtrs.pdf
+SNY,SANOFI-AVENTIS US,ADLYXIN (lixisenatide),2016-07-27,approval,True,True,False,54,,BLA208471,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208471
+RDY,"Dr. Reddy’s Laboratories, SA",NDA 206966,2016-08-30,crl,True,True,False,0,manufacturing only,NDA 206966,openFDA CRL,206966_2020_Orig1s000OtherActionLtrs.pdf
+SRPT,SAREPTA THERAPS INC,EXONDYS 51 (eteplirsen),2016-09-19,approval,False,True,True,0,,NDA206488,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206488
+AMGN,AMGEN INC,AMJEVITA (adalimumab-atto),2016-09-23,approval,True,True,False,12,,BLA761024,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761024
+JNJ,JANSSEN BIOTECH,STELARA (ustekinumab),2016-09-23,approval,True,True,False,28,,BLA761044,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761044
+TEVA,Teva Pharmaceuticals USA,NDA 208042,2016-09-30,crl,True,True,False,16,manufacturing only,NDA 208042,openFDA CRL,208042_2018_Orig1s000OtherActionLtrs.pdf
+UTHR,United Therapeutics Corporation,NDA 208276,2016-10-07,crl,False,True,False,2,clinical,NDA 208276,openFDA CRL,208276_2018_Orig1s000OtherActionLtrs.pdf
+LLY,ELI LILLY AND CO,LARTRUVO (olaratumab),2016-10-19,approval,True,True,True,7,,BLA761038,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761038
+MRK,MERCK SHARP DOHME,ZINPLAVA (bezlotoxumab),2016-10-21,approval,True,True,True,31,,BLA761046,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761046
+NVO,NOVO,XULTOPHY 100/3.6 (insulin degludec/liraglutide),2016-11-21,approval,True,True,False,10,,BLA208583,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583
+SNY,SANOFI-AVENTIS US,SOLIQUA 100/33 (insulin glargine/lixisenatide),2016-11-21,approval,True,True,True,55,,BLA208673,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208673
+ANAC,ANACOR PHARMS INC,EUCRISA (crisaborole),2016-12-14,approval,False,True,False,1,,NDA207695,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207695
+BIIB,BIOGEN,SPINRAZA (nusinersen sodium),2016-12-23,approval,False,True,True,5,,NDA209531,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209531
+VTRS,Mylan Laboratories Limited,NDA 206610,2017-02-01,crl,True,True,False,16,other / unclear,NDA 206610,openFDA CRL,206610_2021_Orig1s000OtherActionLtrs.pdf
+PTCT,PTC THERAP,EMFLAZA (deflazacort),2017-02-09,approval,False,True,True,0,,NDA208685,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208685
+BHC,VALEANT LUXEMBOURG,SILIQ (brodalumab),2017-02-15,approval,True,True,False,42,,BLA761032,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761032
+AMPH,"Amphastar Pharmaceuticals, Inc.",NDA 208969,2017-02-17,crl,False,True,False,2,manufacturing only,NDA 208969,openFDA CRL,208969_2023_Orig1s000OtherActionLtrs.pdf
+NVS,NOVARTIS,KISQALI (ribociclib succinate),2017-03-13,approval,True,True,True,59,,NDA209092,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209092
+BDSI,BDSI,SYMPROIC (naldemedine tosylate),2017-03-23,approval,False,True,False,0,,NDA208854,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208854
+GSK,GLAXOSMITHKLINE,ZEJULA (niraparib tosylate),2017-03-27,approval,True,True,True,31,,NDA208447,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208447
+REGN,REGENERON PHARMACEUTICALS,DUPIXENT (dupilumab),2017-03-28,approval,False,True,True,2,,BLA761055,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761055
+TEVA,TEVA BRANDED PHARM,AUSTEDO (deutetrabenazine),2017-04-03,approval,True,True,False,16,,NDA208082,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208082
+NBIX,NEUROCRINE,INGREZZA (valbenazine tosylate),2017-04-11,approval,False,True,True,0,,NDA209241,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209241
+BMRN,BIOMARIN PHARM,BRINEURA (cerliponase alfa),2017-04-27,approval,False,True,True,2,,BLA761052,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761052
+NVS,NOVARTIS,RYDAPT (midostaurin),2017-04-28,approval,True,True,True,60,,NDA207997,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207997
+RDUS,RADIUS,TYMLOS (abaloparatide),2017-04-28,approval,False,True,False,0,,NDA208743,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208743
+TAK,TAKEDA PHARMS USA,ALUNBRIG (brigatinib),2017-04-28,approval,True,True,True,18,,NDA208772,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208772
+AZN,ASTRAZENECA UK LTD,IMFINZI (durvalumab),2017-05-01,approval,True,True,True,19,,BLA761069,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761069
+TXMD,"TherapeuticsMD, Inc.",NDA 208564,2017-05-05,crl,False,True,False,0,clinical,NDA 208564,openFDA CRL,208564_2018_Orig1s000OtherActionLtrs.pdf
+SNY,SANOFI SYNTHELABO,KEVZARA (sarilumab),2017-05-22,approval,True,True,False,56,,BLA761037,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761037
+TEVA,Teva Pharmaceuticals USA Inc.,NDA 208574,2017-06-02,crl,True,True,False,17,manufacturing only,NDA 208574,openFDA CRL,"208574Orig1s000,Orig2s000OtherActionLtrs.pdf"
+UTHR,United Therapeutics Corporation,NDA 208276,2017-06-02,crl,False,True,False,2,clinical,NDA 208276,openFDA CRL,208276_2018_Orig1s000OtherActionLtrs.pdf
+CHRS,"Coherus BioSciences, Inc.",BLA 761039,2017-06-09,crl,False,True,False,0,manufacturing only,BLA 761039,openFDA CRL,761039_2018_Orig1s000OtherActionLtrs.pdf
+MLNT,MELINTA,BAXDELA (delafloxacin meglumine),2017-06-19,approval,False,True,True,1,,NDA208610,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208610
+PTLA,PORTOLA PHARMS INC,BEVYXXA (betrixaban),2017-06-23,approval,False,True,True,0,,NDA208383,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208383
+OCUL,"Ocular Therapeutix, Inc.",NDA 208742,2017-07-10,crl,False,True,False,0,manufacturing only,NDA 208742,openFDA CRL,208742_2018_Orig1s000OtherActionLtrs.pdf
+AMGN,Amgen Inc.,BLA 761062,2017-07-13,crl,True,True,False,13,clinical,BLA 761062,openFDA CRL,761062_2019_Orig1s000OtherActionLtrs.pdf
+JNJ,JANSSEN BIOTECH,TREMFYA (guselkumab),2017-07-13,approval,True,True,True,29,,BLA761061,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761061
+PBYI,PUMA BIOTECH,NERLYNX (neratinib maleate),2017-07-17,approval,False,True,False,0,,NDA208051,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208051
+GSK,GLAXOSMITHKLINE LLC,BENLYSTA (belimumab),2017-07-20,approval,True,True,False,32,,BLA761043,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761043
+BMY,BRISTOL MYERS SQUIBB,IDHIFA (enasidenib mesylate),2017-08-01,approval,True,True,True,31,,NDA209606,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209606
+PFE,WYETH PHARMS INC,BESPONSA (inotuzumab ozogamicin),2017-08-17,approval,True,True,True,79,,BLA761040,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761040
+PFE,WYETH PHARMS INC,MYLOTARG (gemtuzumab ozogamicin),2017-09-01,approval,True,True,False,80,,BLA761060,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761060
+AMGN,AMGEN INC,MVASI (bevacizumab-awwb),2017-09-14,approval,True,True,False,13,,BLA761028,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761028
+TEVA,"Actavis, L.L.C.",NDA 208419,2017-09-26,crl,True,True,False,17,manufacturing only,NDA 208419,openFDA CRL,208419_2021_Orig1s000OtherActionLtrs.pdf
+LLY,ELI LILLY AND CO,VERZENIO (abemaciclib),2017-09-28,approval,True,True,True,8,,NDA208716,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208716
+NVO,NOVO,FIASP PENFILL (insulin aspart),2017-09-29,approval,True,True,False,11,,BLA208751,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208751
+TLPH,"AcelRx Pharmaceuticals, Inc.",NDA 209128,2017-10-11,crl,False,True,False,0,clinical,NDA 209128,openFDA CRL,209128Orig1s000OtherActionLtr.pdf
+ATRS,"Antares Pharma, Inc.",NDA 209863,2017-10-20,crl,False,True,False,0,clinical,NDA 209863,openFDA CRL,209863_2019_Orig1s000OtherActionLtrs.pdf
+TEVA,"Teva Pharmaceuticals USA, Inc.",NDA 210063,2017-10-26,crl,True,True,False,17,manufacturing only,NDA 210063,openFDA CRL,210063_2019_Orig1s000OtherActionLtrs.pdf
+AZN,ASTRAZENECA,CALQUENCE (acalabrutinib),2017-10-31,approval,True,True,True,20,,NDA210259,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210259
+BHC,BAUSCH AND LOMB,VYZULTA (latanoprostene bunod),2017-11-02,approval,True,True,False,43,,NDA207795,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207795
+MRK,MERCK SHARP DOHME,PREVYMIS (letermovir),2017-11-08,approval,True,True,True,32,,NDA209939,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209939
+AZN,ASTRAZENECA AB,FASENRA (benralizumab),2017-11-14,approval,True,True,False,21,,BLA761070,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761070
+RARE,ULTRAGENYX PHARM INC,MEPSEVII (vestronidase alfa-vjbk),2017-11-15,approval,False,True,True,0,,BLA761047,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761047
+VTRS,MYLAN GMBH,OGIVRI (trastuzumab-dkst),2017-12-01,approval,True,True,False,16,,BLA761074,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761074
+NVO,NOVO,OZEMPIC (semaglutide),2017-12-05,approval,True,True,False,12,,NDA209637,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637
+VTRS,Mylan Laboratories Limited,NDA 206610,2017-12-06,crl,True,True,False,17,other / unclear,NDA 206610,openFDA CRL,206610_2021_Orig1s000OtherActionLtrs.pdf
+SNY,SANOFI-AVENTIS US,ADMELOG (insulin lispro),2017-12-11,approval,True,True,False,57,,BLA209196,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209196
+PFE,PFIZER INC,IXIFI (infliximab-qbtx),2017-12-13,approval,True,True,False,81,,BLA761072,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761072
+ALC,ALCON LABS INC,RHOPRESSA (netarsudil mesylate),2017-12-18,approval,True,True,False,5,,NDA208254,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208254
+MRK,MSD SUB MERCK,STEGLATRO (ertugliflozin),2017-12-19,approval,True,True,False,33,,NDA209803,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209803
+AGRX,"Agile Therapeutics, Inc.",NDA 204017,2017-12-21,crl,False,True,False,0,clinical,NDA 204017,openFDA CRL,204017_2020_Orig1s000OtherActionLtrs.pdf
+LJPC,LA JOLLA PHARMA,GIAPREZA (angiotensin ii acetate),2017-12-21,approval,False,True,True,0,,NDA209360,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209360
+JNJ,JANSSEN BIOTECH,ERLEADA (apalutamide),2018-02-14,approval,True,True,True,30,,NDA210951,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210951
+THTX,THERATECHNOLOGIES,TROGARZO (ibalizumab-uiyk),2018-03-06,approval,False,True,True,1,,BLA761065,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761065
+RIGL,RIGEL PHARMS,TAVALISSE (fostamatinib disodium),2018-04-17,approval,False,True,False,0,,NDA209299,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209299
+PFE,Pfizer Inc.,BLA 761081,2018-04-20,crl,True,True,False,82,manufacturing only,BLA 761081,openFDA CRL,761081_2019_Orig1s000OtherActionLtrs.pdf
+EOLS,"Evolus, Inc.",BLA 761085,2018-05-15,crl,False,True,False,0,manufacturing only,BLA 761085,openFDA CRL,761085_2019_Orig1s000OtherActionLtrs.pdf
+AMGN,AMGEN INC,AIMOVIG (erenumab-aooe),2018-05-17,approval,True,True,False,14,,BLA761077,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761077
+VTRS,Mylan GmbH,NDA 210605,2018-05-17,crl,True,True,False,17,clinical,NDA 210605,openFDA CRL,210605_2020_Orig1s000OtherActionLtrs.pdf
+AZN,ASTRAZENECA,LOKELMA (sodium zirconium cyclosilicate),2018-05-18,approval,True,True,False,22,,NDA207078,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207078
+DOVA,AKARX INC,DOPTELET (avatrombopag maleate),2018-05-21,approval,False,True,True,0,,NDA210238,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210238
+REPH,Recro Pharma Inc.,NDA 210583,2018-05-23,crl,False,True,False,0,clinical,NDA 210583,openFDA CRL,210583_2020_Orig1s000OtherActionLtrs.pdf
+BMRN,BIOMARIN PHARM,PALYNZIQ (pegvaliase-pqpz),2018-05-24,approval,False,True,True,3,,BLA761079,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761079
+AMGN,Amgen Inc.,BLA 761073,2018-05-25,crl,True,True,False,15,manufacturing only,BLA 761073,openFDA CRL,761073_2019_Orig1s000OtherActionLtrs.pdf
+LLY,ELI LILLY AND CO,OLUMIANT (baricitinib),2018-05-31,approval,True,True,False,9,,NDA207924,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=207924
+VTRS,MYLAN GMBH,FULPHILA (pegfilgrastim-jmdb),2018-06-04,approval,True,True,False,17,,BLA761075,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761075
+SCPH,"scPharmaceuticals, Inc.",NDA 209988,2018-06-11,crl,False,True,False,0,clinical,NDA 209988,openFDA CRL,209988_2023_Orig1s000OtherActionLtrs.pdf
+JAZZ,JAZZ PHARMS RES,EPIDIOLEX (cannabidiol),2018-06-25,approval,False,True,True,2,,NDA210365,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210365
+TEVA,"Actavis LLC, an indirect, wholly-owned subsidiary of Teva Pharmaceuticals U.S.A. Inc.",NDA 208419,2018-06-26,crl,True,True,False,17,manufacturing only,NDA 208419,openFDA CRL,208419_2021_Orig1s000OtherActionLtrs.pdf
+SIGA,SIGA TECHNOLOGIES,TPOXX (tecovirimat),2018-07-13,approval,False,True,True,0,,NDA208627,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208627
+GSK,GLAXOSMITHKLINE,KRINTAFEL (tafenoquine succinate),2018-07-20,approval,True,True,True,33,,NDA210795,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210795
+ABBV,ABBVIE,ORILISSA (elagolix sodium),2018-07-23,approval,True,True,True,37,,NDA210450,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210450
+RDY,"Dr. Reddy’s Laboratories, Inc",NDA 210852,2018-07-24,crl,True,True,False,0,manufacturing only,NDA 210852,openFDA CRL,210852_2024_Orig1s000OtherActionLtrs.pdf
+ALNY,ALNYLAM PHARMS INC,ONPATTRO (patisiran sodium),2018-08-10,approval,False,True,True,0,,NDA210922,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210922
+FOLD,AMICUS THERAP US,GALAFOLD (migalastat hydrochloride),2018-08-10,approval,False,True,True,0,,NDA208623,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208623
+DYAX,DYAX CORP.,TAKHZYRO (lanadelumab-flyo),2018-08-23,approval,False,True,True,1,,BLA761090,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761090
+TTPH,TETRAPHASE PHARMS,XERAVA (eravacycline dihydrochloride),2018-08-27,approval,False,True,True,0,,NDA211109,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211109
+MRK,MSD MERCK CO,PIFELTRO (doravirine),2018-08-30,approval,True,True,False,34,,NDA210806,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210806
+IPHA,INNATE PHARMA,LUMOXITI (moxetumomab pasudotox-tdfk),2018-09-13,approval,False,True,True,0,,BLA761104,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761104
+TEVA,TEVA PHARMS USA,AJOVY (fremanezumab-vfrm),2018-09-14,approval,True,True,True,17,,BLA761089,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761089
+LLY,ELI LILLY AND CO,EMGALITY (galcanezumab-gnlm),2018-09-27,approval,True,True,False,10,,BLA761063,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761063
+PFE,PFIZER,VIZIMPRO (dacomitinib),2018-09-27,approval,True,True,True,82,,NDA211288,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211288
+REGN,REGENERON PHARMACEUTICALS,LIBTAYO (cemiplimab-rwlc),2018-09-28,approval,False,True,True,3,,BLA761097,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761097
+PRTK,PARATEK PHARMS,NUZYRA (omadacycline tosylate),2018-10-02,approval,False,True,True,0,,NDA209816,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209816
+AKCA,AKCEA THERAPS,TEGSEDI (inotersen sodium),2018-10-05,approval,False,True,True,0,,NDA211172,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211172
+PFE,PFIZER,TALZENNA (talazoparib tosylate),2018-10-16,approval,True,True,True,83,,NDA211651,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211651
+CHRS,COHERUS BIOSCIENCES INC,UDENYCA (pegfilgrastim-cbqv),2018-11-02,approval,False,True,False,0,,BLA761039,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761039
+PFE,PFIZER,LORBRENA (lorlatinib),2018-11-02,approval,True,True,True,84,,NDA210868,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210868
+TRVN,"Trevena, Inc.",NDA 210730,2018-11-02,crl,False,True,False,0,clinical,NDA 210730,openFDA CRL,210730_2020_Orig1s000OtherActionLtrs.pdf
+VTRS,MYLAN IRELAND LTD,YUPELRI (revefenacin),2018-11-09,approval,True,True,False,18,,NDA210598,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210598
+BHC,Valeant Pharmaceuticals Ireland,NDA 210821,2018-11-20,crl,True,True,False,44,manufacturing only,NDA 210821,openFDA CRL,210821_2019_Orig1s000OtherActionLtrs.pdf
+PFE,PFIZER,DAURISMO (glasdegib maleate),2018-11-21,approval,True,True,True,85,,NDA210656,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210656
+CPRX,CATALYST PHARMS,FIRDAPSE (amifampridine phosphate),2018-11-28,approval,False,True,True,1,,NDA208078,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208078
+TAK,TAKEDA PHARMS USA,MOTEGRITY (prucalopride succinate),2018-12-14,approval,True,True,False,19,,NDA210166,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210166
+ALXN,ALEXION PHARM,ULTOMIRIS (ravulizumab-cwvz),2018-12-21,approval,False,True,True,3,,BLA761108,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761108
+STML,STEMLINE THERAPEUTICS INC,ELZONRIS (tagraxofusp-erzs),2018-12-21,approval,False,True,True,0,,BLA761116,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761116
+IMMU,"Immunomedics, Inc",BLA 761115,2019-01-17,crl,False,True,False,0,manufacturing only,BLA 761115,openFDA CRL,761115_2020_Orig1s000OtherActionLtrs.pdf
+EOLS,EVOLUS INC,JEUVEAU (prabotulinumtoxina-xvfs),2019-02-01,approval,False,True,False,0,,BLA761085,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761085
+NVS,NOVARTIS,EGATEN (triclabendazole),2019-02-13,approval,True,True,True,61,,NDA208711,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208711
+PFE,PFIZER INC,TRAZIMERA (trastuzumab-qyyp),2019-03-11,approval,True,True,False,86,,BLA761081,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761081
+SAGE,SAGE THERAP SUPERNUS,ZULRESSO (brexanolone),2019-03-19,approval,False,True,True,0,,NDA211371,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211371
+AXSM,AXSOME MALTA,SUNOSI (solriamfetol hydrochloride),2019-03-20,approval,False,True,False,0,,NDA211230,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211230
+REPH,Recro Pharma Inc.,NDA 210583,2019-03-22,crl,False,True,False,0,clinical,NDA 210583,openFDA CRL,210583_2020_Orig1s000OtherActionLtrs.pdf
+NVS,NOVARTIS,MAYZENT (siponimod),2019-03-26,approval,True,True,True,62,,NDA209884,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209884
+EVOK,"Evoke Pharma, Inc.",NDA 209388,2019-04-01,crl,False,True,False,0,manufacturing only,NDA 209388,openFDA CRL,209388_2021_Orig1s000OtherActionLtrs.pdf
+AMGN,AMGEN INC,EVENITY (romosozumab-aqqg),2019-04-09,approval,True,True,False,15,,BLA761062,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761062
+JNJ,JANSSEN BIOTECH,BALVERSA (erdafitinib),2019-04-12,approval,True,True,True,31,,NDA212018,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212018
+ABBV,ABBVIE INC,SKYRIZI (risankizumab-rzaa),2019-04-23,approval,True,True,False,38,,BLA761105,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761105
+HRTX,"Heron Therapeutics, Inc.",NDA 211988,2019-04-30,crl,False,True,False,0,manufacturing only,NDA 211988,openFDA CRL,211988_2022_Orig1s000OtherActionLtrs.pdf
+PFE,FOLDRX PHARMS,VYNDAQEL (tafamidis meglumine),2019-05-03,approval,True,True,True,87,,NDA211996,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211996
+RDY,"Dr. Reddy’s Laboratories, Inc",NDA 210852,2019-05-03,crl,True,True,False,0,manufacturing only,NDA 210852,openFDA CRL,210852_2024_Orig1s000OtherActionLtrs.pdf
+NVS,NOVARTIS,PIQRAY (alpelisib),2019-05-24,approval,True,True,True,63,,NDA212526,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212526
+GSK,GLAXOSMITHKLINE,NUCALA (mepolizumab),2019-06-06,approval,True,True,False,34,,BLA761122,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761122
+VTRS,Mylan Laboratories Limited,NDA 206610,2019-06-06,crl,True,True,False,19,manufacturing only,NDA 206610,openFDA CRL,206610_2021_Orig1s000OtherActionLtrs.pdf
+AMGN,AMGEN INC,KANJINTI (trastuzumab-anns),2019-06-13,approval,True,True,False,16,,BLA761073,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761073
+BAX,BAXTER HLTHCARE CORP,MYXREDLIN (insulin human),2019-06-20,approval,True,True,False,8,,BLA208157,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208157
+PFE,PFIZER INC,ZIRABEV (bevacizumab-bvzr),2019-06-27,approval,True,True,False,88,,BLA761099,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761099
+KPTI,KARYOPHARM THERAPS,XPOVIO (selinexor),2019-07-03,approval,False,True,True,0,,NDA212306,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212306
+BHC,Bausch Health Ireland Limited,NDA 211039,2019-07-19,crl,True,True,False,44,manufacturing only,NDA 211039,openFDA CRL,211039_2020_Orig1s000OtherActionLtrs.pdf
+PFE,PFIZER INC,RUXIENCE (rituximab-pvvr),2019-07-23,approval,True,True,False,89,,BLA761103,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761103
+VTRS,Mylan Pharmaceuticals Inc.,NDA 204311,2019-08-06,crl,True,True,False,19,manufacturing only,NDA 204311,openFDA CRL,204311_2024_Orig1s000OtherActionLtrs.pdf
+KALA,"Kala Pharmaceuticals, Inc.",NDA 210933,2019-08-07,crl,False,True,False,0,clinical,NDA 210933,openFDA CRL,210933_2021_Orig1s000OtherActionLtrs.pdf
+HRMY,HARMONY,WAKIX (pitolisant hydrochloride),2019-08-14,approval,False,True,True,0,,NDA211150,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211150
+VTRS,MYLAN IRELAND LTD,PRETOMANID (pretomanid),2019-08-14,approval,True,True,True,19,,NDA212862,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212862
+ABBV,ABBVIE,RINVOQ (upadacitinib),2019-08-16,approval,True,True,True,39,,NDA211675,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211675
+BMY,BRISTOL-MYERS,INREBIC (fedratinib hydrochloride),2019-08-16,approval,True,True,True,32,,NDA212327,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212327
+SRPT,"Sarepta Therapeutics, Inc.",NDA 211970,2019-08-19,crl,False,True,False,1,clinical,NDA 211970,openFDA CRL,211970_2019_Orig1s000OtherActionLtrs.pdf
+VTRS,Mylan GmbH,NDA 210605,2019-08-28,crl,True,True,False,20,manufacturing only,NDA 210605,openFDA CRL,210605_2020_Orig1s000OtherActionLtrs.pdf
+ARDX,ARDELYX INC,IBSRELA (tenapanor hydrochloride),2019-09-12,approval,False,True,False,0,,NDA211801,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211801
+AZN,AstraZeneca AB,NDA 212122,2019-09-30,crl,True,True,False,23,clinical,NDA 212122,openFDA CRL,212122_2021_Orig1s000OtherActionLtrs.pdf
+NVS,NOVARTIS PHARMS CORP,BEOVU (brolucizumab-dbll),2019-10-07,approval,True,True,True,64,,BLA761125,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761125
+LLY,ELI LILLY AND CO,REYVOW (lasmiditan succinate),2019-10-11,approval,True,True,False,11,,NDA211280,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211280
+CLSD,"Clearside Biomedical, Inc.",NDA 211950,2019-10-18,crl,False,True,False,0,manufacturing only,NDA 211950,openFDA CRL,211950_2022_Orig1s000OtherActionLtrs.pdf
+CELG,CELGENE CORP,REBLOZYL (luspatercept-aamt),2019-11-08,approval,False,True,True,0,,BLA761136,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761136
+ONC,BEONE MEDICINES USA,BRUKINSA (zanubrutinib),2019-11-14,approval,False,True,True,0,,NDA213217,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213217
+NVS,NOVARTIS PHARMS CORP,ADAKVEO (crizanlizumab-tmca),2019-11-15,approval,True,True,True,65,,BLA761128,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761128
+PFE,PFIZER INC,ABRILADA (adalimumab-afzb),2019-11-15,approval,True,True,False,90,,BLA761118,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761118
+ALNY,ALNYLAM PHARMS INC,GIVLAARI (givosiran sodium),2019-11-20,approval,False,True,True,1,,NDA212194,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212194
+RDY,Dr. Reddy’s Laboratories Limited,NDA 210852,2019-11-20,crl,True,True,False,0,manufacturing only,NDA 210852,openFDA CRL,210852_2024_Orig1s000OtherActionLtrs.pdf
+ADMP,Adamis Pharmaceuticals Corporation,NDA 212854,2019-11-22,crl,False,True,False,0,manufacturing only,NDA 212854,openFDA CRL,212854_2022_Orig1s000OtherActionLtrs.pdf
+GBT,GLOBAL BLOOD THERAPS,OXBRYTA (voxelotor),2019-11-25,approval,False,True,True,0,,NDA213137,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213137
+AMGN,AMGEN INC,AVSOLA (infliximab-axxq),2019-12-06,approval,True,True,False,17,,BLA761086,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761086
+SRPT,SAREPTA THERAPS INC,VYONDYS 53 (golodirsen),2019-12-12,approval,False,True,True,1,,NDA211970,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211970
+TAK,"Takeda Pharmaceuticals, U.S.A., Inc.",BLA 761133,2019-12-17,crl,True,True,False,20,manufacturing only,BLA 761133,openFDA CRL,761133_2024_Orig1s000OtherActionLtrs.pdf
+GSK,ViiV Healthcare Company,NDA 212888,2019-12-19,crl,True,True,False,35,manufacturing only,NDA 212888,openFDA CRL,"212887Orig1s000,212888Orig1s000OtherActionLtrs.pdf"
+ITCI,INTRA-CELLULAR,CAPLYTA (lumateperone tosylate),2019-12-20,approval,False,True,False,0,,NDA209500,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209500
+ABBV,ABBVIE,UBRELVY (ubrogepant),2019-12-23,approval,True,True,False,40,,NDA211765,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211765
+BPMC,BLUEPRINT MEDICINES,AYVAKIT (avapritinib),2020-01-09,approval,False,True,True,0,,NDA212608,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212608
+HZNP,HORIZON THERAPEUTICS IRELAND,TEPEZZA (teprotumumab-trbw),2020-01-21,approval,False,True,True,2,,BLA761143,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761143
+EPZM,EPIZYME INC,TAZVERIK (tazemetostat hydrobromide),2020-01-23,approval,False,True,True,0,,NDA211723,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211723
+ESPR,ESPERION THERAPS INC,NEXLETOL (bempedoic acid),2020-02-21,approval,False,True,False,0,,NDA211616,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211616
+PFE,PFIZER,NURTEC ODT (rimegepant sulfate),2020-02-27,approval,True,True,True,91,,NDA212728,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212728
+SNY,SANOFI AVENTIS US,SARCLISA (isatuximab-irfc),2020-03-02,approval,True,True,False,58,,BLA761113,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761113
+BMY,BRISTOL,ZEPOSIA (ozanimod hydrochloride),2020-03-25,approval,True,True,False,33,,NDA209899,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209899
+CELG,CELGENE CORP,REBLOZYL (luspatercept-aamt),2020-04-03,approval,False,True,False,1,,BLA761136,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761136
+AZN,ASTRAZENECA,KOSELUGO (selumetinib sulfate),2020-04-10,approval,True,True,True,23,,NDA213756,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213756
+INCY,INCYTE CORP,PEMAZYRE (pemigatinib),2020-04-17,approval,False,True,True,1,,NDA213736,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213736
+SGEN,SEAGEN,TUKYSA (tucatinib),2020-04-17,approval,False,True,True,0,,NDA213411,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213411
+IMMU,IMMUNOMEDICS INC,TRODELVY (sacituzumab govitecan-hziy),2020-04-22,approval,False,True,True,0,,BLA761115,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761115
+AMRX,AMNEAL,ONGENTYS (opicapone),2020-04-24,approval,False,True,False,0,,NDA212489,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212489
+JNJ,JANSSEN BIOTECH,DARZALEX FASPRO (daratumumab and hyaluronidase-fihj),2020-05-01,approval,True,True,False,32,,BLA761145,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761145
+NVS,NOVARTIS PHARM,TABRECTA (capmatinib hydrochloride),2020-05-06,approval,True,True,True,66,,NDA213591,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213591
+LLY,ELI LILLY AND CO,RETEVMO (selpercatinib),2020-05-08,approval,True,True,True,12,,NDA213246,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213246
+DCPH,DECIPHERA PHARMS,QINLOCK (ripretinib),2020-05-15,approval,False,True,True,0,,NDA213973,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213973
+RDY,Dr. Reddy’s Laboratories Limited,NDA 210852,2020-05-21,crl,True,True,False,0,manufacturing only,NDA 210852,openFDA CRL,210852_2024_Orig1s000OtherActionLtrs.pdf
+VIE,VIELA BIO,UPLIZNA (inebilizumab-cdon),2020-06-11,approval,False,True,False,0,,BLA761142,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761142
+VTRS,MYLAN PHARMS INC,SEMGLEE (insulin glargine),2020-06-11,approval,True,True,False,20,,BLA210605,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210605
+JAZZ,JAZZ,ZEPZELCA (lurbinectedin),2020-06-15,approval,False,True,True,3,,NDA213702,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213702
+LLY,ELI LILLY AND CO,LYUMJEV (insulin lispro-aabc),2020-06-15,approval,True,True,False,13,,BLA761109,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761109
+HRTX,"Heron Therapeutics, Inc.",NDA 211988,2020-06-26,crl,False,True,False,0,other / unclear,NDA 211988,openFDA CRL,211988_2022_Orig1s000OtherActionLtrs.pdf
+RARE,ULTRAGENYX PHARM INC,DOJOLVI (triheptanoin),2020-06-30,approval,False,True,False,1,,NDA213687,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213687
+GSK,VIIV HLTHCARE,RUKOBIA (fostemsavir tromethamine),2020-07-02,approval,True,True,True,35,,NDA212950,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212950
+VTRS,MYLAN PHARMS INC,HULIO (adalimumab-fkjp),2020-07-06,approval,True,True,False,21,,BLA761154,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761154
+VRCA,Verrica Pharmaceuticals Inc.,NDA 212905,2020-07-13,crl,False,True,False,0,manufacturing only,NDA 212905,openFDA CRL,212905_2024_Orig1s000OtherActionLtrs.pdf
+CORI,"Corium, Inc.",NDA 212304,2020-07-23,crl,False,True,False,0,manufacturing only,NDA 212304,openFDA CRL,212304_2022_Orig1s000OtherActionLtrs.pdf
+MOR,MORPHOSYS US INC,MONJUVI (tafasitamab-cxix),2020-07-31,approval,False,True,True,0,,BLA761163,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761163
+DBVT,DBV Technologies S.A.,BL 125713,2020-08-03,crl,False,True,False,0,clinical,BL 125713,openFDA CRL,CRL_BLA125713_20200803.pdf
+TRVN,TREVENA,OLINVYK (oliceridine),2020-08-07,approval,False,True,False,0,,NDA210730,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=210730
+FENC,"Fennec Pharmaceuticals, Inc.",NDA 212937,2020-08-10,crl,False,True,False,0,manufacturing only,NDA 212937,openFDA CRL,212937_2023_Orig1s000OtherActionLtrs.pdf
+NVO,NOVO NORDISK INC,SOGROYA (somapacitan-beco),2020-08-28,approval,True,True,False,13,,BLA761156,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761156
+RIGL,RIGEL PHARMS,GAVRETO (pralsetinib),2020-09-04,approval,False,True,True,1,,NDA213721,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213721
+MNK,Mallinckrodt Hospital Products IP Limited,NDA 022231,2020-09-11,crl,False,True,False,7,clinical,NDA 022231,openFDA CRL,022231Orig1s000OtherActionLtrs.pdf
+MESO,Mesoblast (ADR),Remestemcel-L,2020-10-01,crl,False,True,False,0,,,manual (company press release),Pediatric GVHD
+REGN,REGENERON PHARMACEUTICALS,INMAZEB (atoltivimab/odesivimab/maftivimab),2020-10-14,approval,False,True,True,4,,BLA761169,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761169
+GILD,GILEAD SCIENCES INC,VEKLURY (remdesivir),2020-10-22,approval,True,True,True,4,,NDA214787,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214787
+RDY,Dr. Reddy’s Laboratories Limited,NDA 210852,2020-11-06,crl,True,True,False,0,manufacturing only,NDA 210852,openFDA CRL,210852_2024_Orig1s000OtherActionLtrs.pdf
+SUPN,"Supernus Pharmaceuticals, Inc.",NDA 211964,2020-11-06,crl,False,True,False,0,manufacturing only,NDA 211964,openFDA CRL,211964_2021_Orig1s000OtherActionLtrs.pdf
+SNY,sanofi-aventis U.S. LLC,NDA 214429,2020-11-12,crl,True,True,False,59,other / unclear,NDA 214429,openFDA CRL,214429_2021_Orig1s000OtherActionLtrs.pdf
+ADMP,Adamis Pharmaceuticals Corporation,NDA 212854,2020-11-13,crl,False,True,False,0,clinical,NDA 212854,openFDA CRL,212854_2022_Orig1s000OtherActionLtrs.pdf
+ALKS,"Alkermes, Inc.",NDA 213378/Original 1; NDA 213378/Original 2,2020-11-13,crl,False,True,False,1,manufacturing only,NDA 213378/Original 1; NDA 213378/Original 2,openFDA CRL,213378Orig1Orig2s000OtherActionLtrs.pdf
+ALNY,ALNYLAM PHARMS INC,OXLUMO (lumasiran sodium),2020-11-23,approval,False,True,True,2,,NDA214103,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214103
+RYTM,RHYTHM,IMCIVREE (setmelanotide acetate),2020-11-25,approval,False,True,True,0,,NDA213793,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213793
+YMAB,Y-MABS THERAPEUTICS INC,DANYELZA (naxitamab-gqgk),2020-11-25,approval,False,True,True,0,,BLA761171,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761171
+BCRX,BIOCRYST,ORLADEYO (berotralstat dihydrochloride),2020-12-03,approval,False,True,False,1,,NDA214094,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214094
+SCPH,"scPharmaceuticals Services, Inc",NDA 209988,2020-12-03,crl,False,True,False,0,manufacturing only,NDA 209988,openFDA CRL,209988_2023_Orig1s000OtherActionLtrs.pdf
+AMGN,AMGEN INC,RIABNI (rituximab-arrx),2020-12-17,approval,True,True,False,18,,BLA761140,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761140
+NVS,Novartis Pharmaceuticals Corporation,NDA 214012,2020-12-18,crl,True,True,False,67,manufacturing only,NDA 214012,openFDA CRL,214012_2022_Orig1s000OtherActionLtrs.pdf
+MRK,MSD,VERQUVO (vericiguat),2021-01-19,approval,True,True,True,35,,NDA214377,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214377
+AUPH,AURINIA,LUPKYNIS (voclosporin),2021-01-22,approval,False,True,True,0,,NDA213716,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213716
+TGTX,TG THERAPS,UKONIQ (umbralisib tosylate),2021-02-05,approval,False,True,True,0,,NDA213176,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213176
+REGN,REGENERON PHARMACEUTICALS,EVKEEZA (evinacumab-dgnb),2021-02-11,approval,False,True,True,5,,BLA761181,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761181
+SRPT,SAREPTA THERAPS INC,AMONDYS 45 (casimersen),2021-02-25,approval,False,True,True,2,,NDA213026,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213026
+AMGN,AMGEN INC,REPATHA (evolocumab),2021-02-26,approval,True,True,False,19,,BLA125522,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=125522
+CRMD,CorMedix Inc.,NDA 214520,2021-02-26,crl,False,True,False,0,manufacturing only,NDA 214520,openFDA CRL,214520_2023_Orig1s000OtherActionLtrs.pdf
+AVEO,AVEO PHARMS,FOTIVDA (tivozanib hydrochloride),2021-03-10,approval,False,True,False,0,,NDA212904,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=212904
+VNDA,VANDA PHARMS INC,PONVORY (ponesimod),2021-03-18,approval,False,True,False,2,,NDA213498,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213498
+SUPN,SUPERNUS PHARMS,QELBREE (viloxazine hydrochloride),2021-04-02,approval,False,True,False,0,,NDA211964,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211964
+GSK,GLAXOSMITHKLINE,JEMPERLI (dostarlimab-gxly),2021-04-22,approval,True,True,True,36,,BLA761174,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761174
+ADCT,ADC Therapeutics SA,ZYNLONTA (loncastuximab tesirine-lpyl),2021-04-23,approval,False,True,True,0,,BLA761196,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761196
+BAX,Baxter Healthcare Corporation,NDA 213645,2021-04-29,crl,True,True,False,9,other / unclear,NDA 213645,openFDA CRL,213645_2022_Orig1s000OtherActionLtrs.pdf
+APLS,APELLIS PHARMS,EMPAVELI (pegcetacoplan),2021-05-14,approval,False,True,True,0,,NDA215014,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215014
+JNJ,JANSSEN BIOTECH,RYBREVANT (amivantamab-vmjw),2021-05-21,approval,True,True,True,33,,BLA761210,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761210
+PGNX,PROGENICS PHARMS INC,PYLARIFY (piflufolastat f-18),2021-05-26,approval,False,True,True,0,,NDA214793,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214793
+AMGN,AMGEN INC,LUMAKRAS (sotorasib),2021-05-28,approval,True,True,True,20,,NDA214665,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214665
+GSK,GLAXOSMITHKLINE,BREXAFEMME (ibrexafungerp citrate),2021-06-01,approval,True,True,True,37,,NDA214900,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214900
+BIIB,BIOGEN INC,ADUHELM (aducanumab-avwa),2021-06-07,approval,False,True,True,6,,BLA761178,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761178
+ORPH,Orphazyme A/S,NDA 214927,2021-06-17,crl,False,True,False,0,clinical,NDA 214927,openFDA CRL,214927_2024_Orig1s000OtherActionLtrs.pdf
+MDWD,"MediWound, Ltd.",BLA 761192,2021-06-25,crl,False,True,False,0,manufacturing only,BLA 761192,openFDA CRL,761192_2023_Orig1s000OtherActionLtrs.pdf
+JAZZ,JAZZ PHARMS,RYLAZE (asparaginase erwinia chrysanthemi (recombinant)-rywn),2021-06-30,approval,False,True,False,4,,BLA761179,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761179
+PRVB,"Provention Bio, Inc.",BLA 761183,2021-07-02,crl,False,True,False,0,clinical,BLA 761183,openFDA CRL,761183_2023_Orig1s000OtherActionLtrs.pdf
+KDMN,KADMON PHARMS LLC,REZUROCK (belumosudil mesylate),2021-07-16,approval,False,True,True,0,,NDA214783,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214783
+SNY,SANOFI,FEXINIDAZOLE (fexinidazole),2021-07-16,approval,True,True,True,59,,NDA214429,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214429
+ITRM,lterum Therapeutics U.S. Ltd.,NDA 213972,2021-07-23,crl,False,True,False,0,clinical,NDA 213972,openFDA CRL,213972_2024_Orig1s000OtherActionLtrs.pdf
+ARDX,"Ardelyx, Inc.",NDA 213931,2021-07-28,crl,False,True,False,1,clinical,NDA 213931,openFDA CRL,213931_2024_Orig1s000OtherActionLtrs.pdf
+VTRS,MYLAN PHARMS INC,SEMGLEE (insulin glargine-yfgn),2021-07-28,approval,True,True,False,22,,BLA761201,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761201
+AZN,ASTRAZENECA AB,SAPHNELO (anifrolumab-fnia),2021-07-30,approval,True,True,False,24,,BLA761123,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761123
+SPPI,"Spectrum Pharmaceuticals, Inc.",BLA 761148,2021-08-03,crl,False,True,False,2,manufacturing only,BLA 761148,openFDA CRL,761148_2022_Orig1s000OtherActionLtrs.pdf
+SNY,GENZYME CORP,NEXVIAZYME (avalglucosidase alfa-ngpt),2021-08-06,approval,True,True,True,60,,BLA761194,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761194
+FGEN,FibroGen,Roxadustat,2021-08-11,crl,False,True,False,0,,,manual (company press release),Anemia in chronic kidney disease
+MRK,MERCK SHARP DOHME,WELIREG (belzutifan),2021-08-13,approval,True,True,True,36,,NDA215383,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215383
+GSK,GLAXOSMITHKLINE LLC,JEMPERLI (dostarlimab-gxly),2021-08-17,approval,True,True,True,38,,BLA761223,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761223
+ASND,ASCENDIS PHARMA ENCOCRINOLOGY DIV A/S,SKYTROFA (lonapegsomatropin-tcgd),2021-08-25,approval,False,True,False,0,,BLA761177,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761177
+TAK,TAKEDA PHARMS USA,EXKIVITY (mobocertinib succinate),2021-09-15,approval,True,True,True,20,,NDA215310,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215310
+VRCA,Verrica Pharmaceuticals Inc.,NDA 212905,2021-09-16,crl,False,True,False,0,manufacturing only,NDA 212905,openFDA CRL,212905_2024_Orig1s000OtherActionLtrs.pdf
+SGEN,SEAGEN,TIVDAK (tisotumab vedotin-tftv),2021-09-20,approval,False,True,True,1,,BLA761208,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761208
+ABBV,ABBVIE,QULIPTA (atogepant),2021-09-28,approval,True,True,True,41,,NDA215206,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215206
+MIRM,MIRUM,LIVMARLI (maralixibat chloride),2021-09-29,approval,False,True,True,1,,NDA214662,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214662
+CCXI,CHEMOCENTRYX,TAVNEOS (avacopan),2021-10-07,approval,False,True,False,0,,NDA214487,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214487
+RVNC,"Revance Therapeutics, Inc.",BLA 761127,2021-10-14,crl,False,True,False,0,manufacturing only,BLA 761127,openFDA CRL,761127_2022_Orig1s000OtherActionLtrs.pdf
+OMER,Omeros Corporation,BLA 761152,2021-10-15,crl,False,True,False,0,clinical,BLA 761152,openFDA CRL,CRL_BLA761152_20211015.pdf
+UTHR,United Therapeutics Corp.,NDA 214324,2021-10-15,crl,False,True,False,2,manufacturing only,NDA 214324,openFDA CRL,214324_2022_Orig1s000OtherActionLtrs.pdf
+NVS,NOVARTIS,SCEMBLIX (asciminib hydrochloride),2021-10-29,approval,True,True,True,67,,NDA215358,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215358
+BMRN,BIOMARIN PHARM,VOXZOGO (vosoritide),2021-11-19,approval,False,True,False,4,,NDA214938,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214938
+TAK,TAKEDA PHARMS USA,LIVTENCITY (maribavir),2021-11-23,approval,True,True,True,21,,NDA215596,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215596
+FENC,"Fennec Pharmaceuticals, Inc.",NDA 212937,2021-11-26,crl,False,True,False,0,clinical,NDA 212937,openFDA CRL,212937_2023_Orig1s000OtherActionLtrs.pdf
+ARGX,ARGENX BV,VYVGART (efgartigimod alfa),2021-12-17,approval,False,True,False,0,,BLA761195,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761195
+AZN,ASTRAZENECA AB,TEZSPIRE (tezepelumab-ekko),2021-12-17,approval,True,True,True,25,,BLA761224,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761224
+LLY,Eli Lilly and Company,BLA 761215/Original 2; BLA 761215,2021-12-17,crl,True,True,False,14,other / unclear,BLA 761215/Original 2; BLA 761215,openFDA CRL,761215Orig2s000OtherActionLtrs.pdf
+LLY,ELI LILLY CO,REZVOGLAR (insulin glargine-aglr),2021-12-17,approval,True,True,False,14,,BLA761215,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761215
+TAK,"Takeda Pharmaceuticals U.S.A., Inc.",NDA 213976,2021-12-17,crl,True,True,False,22,clinical,NDA 213976,openFDA CRL,213976_2024_Orig1s000OtherActionLtrs.pdf
+NVS,NOVARTIS,LEQVIO (inclisiran sodium),2021-12-22,approval,True,True,False,68,,NDA214012,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214012
+PFE,PFIZER,CIBINQO (abrocitinib),2022-01-14,approval,True,True,True,92,,NDA213871,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=213871
+PFE,Pfizer Ireland Pharmaceuticals,BLA 761184,2022-01-21,crl,True,True,False,93,manufacturing only,BLA 761184,openFDA CRL,761184_2023_Orig1s000OtherActionLtrs.pdf
+IMCR,IMMUNOCORE LTD,KIMMTRAK (tebentafusp-tebn),2022-01-25,approval,False,True,True,0,,BLA761228,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761228
+AGIO,AGIOS PHARMS INC,PYRUKYND (mitapivat sulfate),2022-02-17,approval,False,True,True,0,,NDA216196,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216196
+MNK,Mallinckrodt Pharmaceuticals Ireland Ltd,NDA 022231,2022-02-18,crl,False,True,False,7,manufacturing only,NDA 022231,openFDA CRL,022231Orig1s000OtherActionLtrs.pdf
+AMYT,Amryt Pharmaceuticals DAC,NDA 215064,2022-02-26,crl,False,True,False,0,clinical,NDA 215064,openFDA CRL,215064_2024_Orig1s000OtherActionLtrs.pdf
+GILD,"Gilead Sciences, Inc.",NDA 215974,2022-02-28,crl,True,True,False,5,clinical,NDA 215974,openFDA CRL,"215973,215974Orig1s000OtherActionLtrs.pdf"
+BMY,BRISTOL MYERS SQUIBB,OPDUALAG (nivolumab/relatlimab-rmbw),2022-03-18,approval,True,True,True,34,,BLA761234,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761234
+NVS,NOVARTIS,PLUVICTO (lutetium lu-177 vipivotide tetraxetan),2022-03-23,approval,True,True,True,69,,NDA215833,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215833
+AKBA,"Akebia Therapeutics, Inc.",NDA 215192,2022-03-29,crl,False,True,False,0,clinical,NDA 215192,openFDA CRL,215192_2024_Orig1s000OtherActionLtrs.pdf
+AMRX,AMNEAL PHARMS LLC,ALYMSYS (bevacizumab-maly),2022-04-13,approval,False,True,False,1,,BLA761231,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761231
+TEVA,"Teva Neuroscience, Inc.",NDA 213586,2022-04-15,crl,True,True,False,18,clinical,NDA 213586,openFDA CRL,213586_2024_Orig1s000OtherActionLtrs.pdf
+RDY,Dr. Reddy’s Laboratories Limited,NDA 210852,2022-04-18,crl,True,True,False,0,manufacturing only,NDA 210852,openFDA CRL,210852_2024_Orig1s000OtherActionLtrs.pdf
+BMY,BRISTOL,CAMZYOS (mavacamten),2022-04-28,approval,True,True,False,35,,NDA214998,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214998
+CHRS,"Coherus BioSciences, Inc.",BLA 761240,2022-04-29,crl,False,True,False,1,clinical,BLA 761240,openFDA CRL,761240_2023_Orig1s000OtherActionLtrs.pdf
+LLY,ELI LILLY AND CO,MOUNJARO (tirzepatide),2022-05-13,approval,True,True,True,15,,NDA215866,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866
+OGN,ORGANON LLC,VTAMA (tapinarof),2022-05-23,approval,True,True,False,25,,NDA215272,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215272
+VRCA,Verrica Pharmaceuticals Inc.,NDA 212905,2022-05-23,crl,False,True,False,0,manufacturing only,NDA 212905,openFDA CRL,212905_2024_Orig1s000OtherActionLtrs.pdf
+ALNY,ALNYLAM PHARMS INC,AMVUTTRA (vutrisiran sodium),2022-06-13,approval,False,True,False,3,,NDA215515,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215515
+ACER,Acer Therapeutics Inc.,NDA 214860,2022-06-15,crl,False,True,False,0,manufacturing only,NDA 214860,openFDA CRL,214860_2023_Orig1s000OtherActionLtrs.pdf
+ABBV,ABBVIE INC,SKYRIZI (risankizumab-rzaa),2022-06-16,approval,True,True,True,42,,BLA761262,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761262
+CRMD,CorMedix Inc.,NDA 214520,2022-08-04,crl,False,True,False,0,manufacturing only,NDA 214520,openFDA CRL,214520_2023_Orig1s000OtherActionLtrs.pdf
+AXSM,Axsome,Auvelity,2022-08-19,approval,False,True,False,1,,,manual (company press release),Major depressive disorder; announced around Aug 18-19
+SNY,GENZYME CORP,XENPOZYME (olipudase alfa-rpcp),2022-08-31,approval,True,True,True,61,,BLA761261,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761261
+RVNC,"REVANCE THERAPEUTICS, INC.",DAXXIFY (daxibotulinumtoxina-lanm),2022-09-07,approval,False,True,False,0,,BLA761127,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761127
+BMY,BRISTOL,SOTYKTU (deucravacitinib),2022-09-09,approval,True,True,False,36,,NDA214958,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214958
+SPPI,SPECTRUM PHARMS,ROLVEDON (eflapegrastim-xnst),2022-09-09,approval,False,True,False,2,,BLA761148,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761148
+MNK,MALLINCKRODT IRELAND,TERLIVAZ (terlipressin acetate),2022-09-14,approval,False,True,True,7,,NDA022231,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=022231
+AMLX,AMYLYX,RELYVRIO (sodium phenylbutyrate/taurursodiol),2022-09-29,approval,False,True,True,0,,NDA216660,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216660
+AZN,ASTRAZENECA AB,IMJUDO (tremelimumab-actl),2022-10-21,approval,True,True,True,26,,BLA761289,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761289
+JNJ,JANSSEN BIOTECH,TECVAYLI (teclistamab-cqyv),2022-10-25,approval,True,True,True,34,,BLA761291,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761291
+AZN,ASTRAZENECA AB,IMJUDO (tremelimumab-actl),2022-11-10,approval,True,True,False,27,,BLA761270,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761270
+IMGN,IMMUNOGEN INC,ELAHERE (mirvetuximab soravtansine-gynx),2022-11-14,approval,False,True,True,0,,BLA761310,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761310
+LLY,ELI LILLY CO,REZVOGLAR (insulin glargine-aglr),2022-11-16,approval,True,True,False,16,,BLA761215,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761215
+PRVB,PROVENTION BIO INC,TZIELD (teplizumab-mzwv),2022-11-17,approval,False,True,True,0,,BLA761183,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761183
+RIGL,RIGEL PHARMS,REZLIDHIA (olutasidenib),2022-12-01,approval,False,True,False,2,,NDA215814,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215814
+BMY,BRISTOL,KRAZATI (adagrasib),2022-12-12,approval,True,True,False,37,,NDA216340,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216340
+ALVO,"Alvotech USA, Inc.",BLA 761299,2022-12-20,crl,False,True,False,0,manufacturing only,BLA 761299,openFDA CRL,761299_2024_Orig1s000OtherActionLtrs.pdf
+GILD,GILEAD SCIENCES INC,SUNLENCA (lenacapavir sodium),2022-12-22,approval,True,True,True,5,,NDA215974,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215974
+MDWD,"MEDIWOUND, LTD",NEXOBRID (anacaulase-bcdb),2022-12-28,approval,False,True,False,0,,BLA761192,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761192
+TGTX,"TG THERAPEUTICS, INC",BRIUMVI (ublituximab-xiiy),2022-12-28,approval,False,True,False,1,,BLA761238,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761238
+BIIB,Biogen,Leqembi (lecanemab),2023-01-06,approval,False,True,False,7,,,manual (company press release),Accelerated approval; partnered with Eisai
+VTRS,"Mylan Pharmaceuticals Inc., a Viatris Company",NDA 204311,2023-01-13,crl,True,True,False,23,manufacturing only,NDA 204311,openFDA CRL,204311_2024_Orig1s000OtherActionLtrs.pdf
+LLY,Eli Lilly and Company,BLA 761248,2023-01-18,crl,True,True,False,17,clinical,BLA 761248,openFDA CRL,761248_2024_Orig1s000OtherActionLtrs.pdf
+LLY,LOXO ONCOL,JAYPIRCA (pirtobrutinib),2023-01-27,approval,True,True,True,17,,NDA216059,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216059
+STML,STEMLINE THERAP,ORSERDU (elacestrant hydrochloride),2023-01-27,approval,False,True,True,1,,NDA217639,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217639
+GSK,GLAXOSMITHKLINE,JESDUVROQ (daprodustat),2023-02-01,approval,True,True,False,39,,NDA216951,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216951
+PHAT,"Phathom Pharmaceuticals, Inc.",NDA 215151,2023-02-07,crl,False,True,False,0,manufacturing only,NDA 215151,openFDA CRL,215151_2024_Orig1s000OtherActionLtrs.pdf
+APLS,Apellis,Syfovre,2023-02-17,approval,False,True,False,1,,,manual (company press release),Geographic atrophy
+TVTX,TRAVERE,FILSPARI (sparsentan),2023-02-17,approval,False,True,True,0,,NDA216403,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216403
+BIIB,BIOGEN US,SKYCLARYS (omaveloxolone),2023-02-28,approval,False,True,True,8,,NDA216718,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216718
+PFE,PFIZER,ZAVZPRET (zavegepant hydrochloride),2023-03-09,approval,True,True,False,93,,NDA216386,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216386
+ACAD,ACADIA PHARMS INC,DAYBUE (trofinetide),2023-03-10,approval,False,True,True,1,,NDA217026,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217026
+ABBV,AbbVie Inc.,NDA 216962,2023-03-17,crl,True,True,False,43,clinical,NDA 216962,openFDA CRL,216962_2025_Orig1s000OtherActionLtrs.pdf
+INCY,INCYTE CORP,ZYNYZ (retifanlimab-dlwr),2023-03-22,approval,False,True,True,2,,BLA761334,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761334
+PHAR,PHARMING,JOENJA (leniolisib phosphate),2023-03-24,approval,False,True,True,0,,NDA217759,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217759
+LLY,Eli Lilly and Company,BLA 761279,2023-03-30,crl,True,True,False,18,manufacturing only,BLA 761279,openFDA CRL,761279_2023_Orig1s000OtherActionLtrs.pdf
+NVO,Novo Nordisk,BLA 761315,2023-04-24,crl,True,True,False,14,clinical,BLA 761315,openFDA CRL,761315_2025_Orig1s000OtherActionLtrs.pdf
+BIIB,BIOGEN MA,QALSODY (tofersen),2023-04-25,approval,False,True,True,9,,NDA215887,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215887
+ASND,Ascendis Pharma Bone Diseases A/S,NDA 216490,2023-04-28,crl,False,True,False,1,manufacturing only,NDA 216490,openFDA CRL,216490_2024_Orig1s000OtherActionLtrs.pdf
+BHC,BAUSCH AND LOMB INC,MIEBO (perfluorohexyloctane),2023-05-18,approval,True,True,False,44,,NDA216675,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216675
+GMAB,"GENMAB US, INC.",EPKINLY (epcoritamab-bysp),2023-05-19,approval,False,True,True,0,,BLA761324,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761324
+KRYS,Krystal Biotech,Vyjuvek,2023-05-19,approval,False,True,False,0,,,manual (company press release),Dystrophic epidermolysis bullosa gene therapy
+PFE,PFIZER,PAXLOVID (COPACKAGED) (nirmatrelvir/ritonavir),2023-05-25,approval,True,True,True,94,,NDA217188,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217188
+LXRX,LEXICON PHARMS INC,INPEFA (sotagliflozin),2023-05-26,approval,False,True,False,0,,NDA216203,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216203
+ARGX,ARGENX BV,VYVGART HYTRULO (efgartigimod alfa and hyaluronidase-qvfc),2023-06-20,approval,False,True,True,1,,BLA761304,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761304
+HALO,HALOZYME THERAP,(),2023-06-20,approval,False,True,False,1,,BLA761313,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761313
+SRPT,Sarepta,Elevidys,2023-06-22,approval,False,True,False,3,,,manual (company press release),Duchenne; label narrower than hoped (ages 4-5)
+PFE,PFIZER,LITFULO (ritlecitinib tosylate),2023-06-23,approval,True,True,False,95,,NDA215830,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215830
+PFE,PFIZER IRELAND PHARMACEUTICALS,NGENLA (somatrogon-ghla),2023-06-27,approval,True,True,False,96,,BLA761184,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761184
+REGN,"Regeneron Pharmaceuticals, Inc.",BLA 761355,2023-06-27,crl,False,True,False,6,manufacturing only,BLA 761355,openFDA CRL,761355_2024_Orig1s000OtherActionLtrs.pdf
+ALVO,"Alvotech USA, Inc.",BLA 761299,2023-06-28,crl,False,True,False,0,manufacturing only,BLA 761299,openFDA CRL,761299_2024_Orig1s000OtherActionLtrs.pdf
+AZN,ASTRAZENECA AB,BEYFORTUS (nirsevimab-alip),2023-07-17,approval,True,True,False,28,,BLA761328,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761328
+TARS,TARSUS,XDEMVY (lotilaner),2023-07-24,approval,False,True,False,0,,NDA217603,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217603
+CTXR,"Citius Pharmaceuticals, Inc.",BLA 761312,2023-07-28,crl,False,True,False,0,manufacturing only,BLA 761312,openFDA CRL,761312Orig1s000OtherActionLtrs.pdf
+MESO,"Mesoblast, Inc.",BL 125706,2023-08-01,crl,False,True,False,0,clinical,BL 125706,openFDA CRL,CRL_BLA125706_20230801.pdf
+BIIB,BIOGEN,ZURZUVAE (zuranolone),2023-08-04,approval,False,True,True,10,,NDA217369,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217369
+SAGE,Sage Therapeutics,Zurzuvae,2023-08-04,mixed,False,True,False,1,,,manual (company press release),Approved for postpartum depression but CRL for major depression; Friday after close
+JNJ,JANSSEN BIOTECH,TALVEY (talquetamab-tgvs),2023-08-09,approval,True,True,True,35,,BLA761342,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761342
+PFE,PFIZER INC,ELREXFIO (elranatamab),2023-08-14,approval,True,True,True,97,,BLA761345,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761345
+REGN,REGENERON PHARMACEUTICALS,VEOPOZ (pozelimab-bbfg),2023-08-18,approval,False,True,True,6,,BLA761339,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761339
+OTLK,Outlook Therapeutics,ONS-5010,2023-08-30,crl,False,True,False,0,,,manual (company press release),Wet AMD; check exact date vs. 8-K filing
+GSK,GLAXOSMITHKLINE,OJJAARA (momelotinib dihydrochloride),2023-09-15,approval,True,True,False,40,,NDA216873,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216873
+SPRY,"ARS Pharmaceuticals, Inc.",NDA 214697,2023-09-19,crl,False,True,False,0,clinical,NDA 214697,openFDA CRL,214697_2025_Orig1s000OtherActionLtrs.pdf
+TAK,TAKEDA PHARMS USA,ENTYVIO (vedolizumab),2023-09-27,approval,True,True,False,22,,BLA761133,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761133
+FOLD,AMICUS THERAP US,POMBILITI (cipaglucosidase alfa-atga),2023-09-28,approval,False,True,False,1,,BLA761204,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761204
+LLY,Eli Lilly and Company,BLA 761306,2023-09-28,crl,True,True,False,18,manufacturing only,BLA 761306,openFDA CRL,761306_2024_Orig1s000OtherActionLtrs.pdf
+BIIB,BIOGEN MA,TOFIDENCE (tocilizumab-bavi),2023-09-29,approval,False,True,False,11,,BLA761354,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761354
+NVO,NOVO,RIVFLOZA (nedosiran sodium),2023-09-29,approval,True,True,False,14,,NDA215842,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215842
+NVS,NOVARTIS PHARMS CORP,COSENTYX (secukinumab),2023-10-06,approval,True,True,False,70,,BLA761349,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761349
+ALVO,Alvotech USA Inc.,BLA 761343,2023-10-11,crl,False,True,False,0,manufacturing only,BLA 761343,openFDA CRL,761343_2024_Orig1s000OtherActionLtrs.pdf
+PFE,PFIZER,VELSIPITY (etrasimod arginine),2023-10-12,approval,True,True,False,98,,NDA216956,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216956
+ARDX,Ardelyx,Xphozah,2023-10-17,approval,False,True,False,1,,,manual (company press release),Hyperphosphatemia in dialysis
+CPRX,CATALYST PHARMS,AGAMREE (vamorolone),2023-10-26,approval,False,True,False,2,,NDA215239,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215239
+LLY,ELI LILLY AND CO,OMVOH (mirikizumab-mrkz),2023-10-26,approval,True,True,False,18,,BLA761279,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761279
+CHRS,COHERUS BIOSCIENCES INC,LOQTORZI (toripalimab-tpzi),2023-10-27,approval,False,True,True,1,,BLA761240,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761240
+AMGN,AMGEN INC,WEZLANA (ustekinumab-auub),2023-10-31,approval,True,True,False,21,,BLA761285,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761285
+TAK,TAKEDA PHARMS USA,FRUZAQLA (fruquintinib),2023-11-08,approval,True,True,True,23,,NDA217564,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217564
+BMY,BRISTOL,AUGTYRO (repotrectinib),2023-11-15,approval,True,True,True,38,,NDA218213,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218213
+AZN,ASTRAZENECA,TRUQAP (capivasertib),2023-11-16,approval,True,True,True,29,,NDA218197,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218197
+ALDX,Aldeyra,Reproxalap,2023-11-27,crl,False,True,False,0,,,manual (company press release),Dry eye disease
+SWTX,SPRINGWORKS,OGSIVEO (nirogacestat hydrobromide),2023-11-27,approval,False,True,True,0,,NDA217677,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217677
+NVS,NOVARTIS,FABHALTA (iptacopan hydrochloride),2023-12-05,approval,True,True,True,71,,NDA218276,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218276
+VRTX,Vertex,Casgevy,2023-12-08,approval,False,True,False,2,,,manual (company press release),Sickle cell gene editing (with CRISPR Therapeutics)
+CKPT,"Checkpoint Therapeutics, Incorporated",BLA 761297,2023-12-15,crl,False,True,False,0,manufacturing only,BLA 761297,openFDA CRL,761297_2025_Orig1s000OtherActionLtrs.pdf
+AZN,ASTRAZENECA AB,WAINUA (AUTOINJECTOR) (eplontersen sodium),2023-12-21,approval,True,True,False,30,,NDA217388,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217388
+XERS,"Xeris Pharmaceuticals, Inc.",NDA 212097/S-012,2024-02-09,crl,False,False,False,1,manufacturing only,NDA 212097/S-012,openFDA CRL,212097-s012_OtherActionLtrs.pdf
+IOVA,Iovance,Amtagvi,2024-02-16,approval,False,True,False,0,,,manual (company press release),Melanoma TIL therapy; announced Friday after close
+ALVO,ALVOTECH USA INC,SIMLANDI (adalimumab-ryvk),2024-02-23,approval,False,True,False,0,,BLA761299,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761299
+NERV,"Minerva Neurosciences, Inc",NDA 217002,2024-02-26,crl,False,True,False,0,clinical,NDA 217002,openFDA CRL,CRL_NDA217002_20240226.pdf
+ONC,BEIGENE,TEVIMBRA (tislelizumab-jsgr),2024-03-13,approval,False,True,False,1,,BLA761232,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761232
+MDGL,MADRIGAL,REZDIFFRA (resmetirom),2024-03-14,approval,False,True,True,0,,NDA217785,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217785
+REGN,"Regeneron Pharmaceuticals, Inc.",BLA 761303/Original 1,2024-03-22,crl,False,True,False,7,clinical,BLA 761303/Original 1,openFDA CRL,CRL_BLA761303Original1_20240322.pdf
+MRK,MERCK SHARP DOHME,WINREVAIR (sotatercept-csrk),2024-03-26,approval,True,True,True,37,,BLA761363,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761363
+AKBA,AKEBIA,VAFSEO (vadadustat),2024-03-27,approval,False,True,False,0,,NDA215192,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215192
+BAX,Baxter Healthcare Corporation,NDA 218408,2024-03-27,crl,True,True,False,9,manufacturing only,NDA 218408,openFDA CRL,CRL_NDA218408_20240327.pdf
+ALXN,ALEXION PHARMS INC,VOYDEYA (danicopan),2024-03-29,approval,False,True,False,4,,NDA218037,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218037
+BAX,Baxter Healthcare Corporation,NDA 218224,2024-03-29,crl,True,True,False,9,manufacturing only,NDA 218224,openFDA CRL,CRL_NDA218524_20240329.pdf
+ABEO,"Abeona Therapeutics, Inc.",BL 125807,2024-04-16,crl,False,True,False,0,manufacturing only,BL 125807,openFDA CRL,CRL_BLA125807_20240416.pdf
+ALVO,ALVOTECH USA INC,SELARSDI (ustekinumab-aekn),2024-04-16,approval,False,True,False,1,,BLA761343,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761343
+TAK,TAKEDA PHARMS USA,ENTYVIO (vedolizumab),2024-04-18,approval,True,True,False,24,,BLA761359,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761359
+RDY,Dr. Reddy’s Laboratories SA,BLA 761376,2024-04-19,crl,True,True,False,0,manufacturing only,BLA 761376,openFDA CRL,CRL_BLA761376_20240419.pdf
+DAWN,DAY ONE BIOPHARMS,OJEMDA (tovorafenib),2024-04-23,approval,False,True,True,0,,NDA217700,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217700
+XFOR,X4 PHARMS,XOLREMDI (mavorixafor),2024-04-26,approval,False,True,True,0,,NDA218709,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218709
+AMGN,AMGEN INC,IMDELLTRA (tarlatamab-dlle),2024-05-16,approval,True,True,True,22,,BLA761344,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761344
+AMGN,AMGEN INC,BKEMV (eculizumab-aeeb),2024-05-28,approval,True,True,False,23,,BLA761333,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761333
+GERN,GERON,RYTELO (imetelstat sodium),2024-06-06,approval,False,True,False,0,,NDA217779,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217779
+RCKT,"Rocket Pharmaceuticals, Inc.",BL 125806,2024-06-14,crl,False,True,False,0,manufacturing only,BL 125806,openFDA CRL,CRL_BLA125806_20240614.pdf
+ABBV,AbbVie Inc.,NDA 216962,2024-06-18,crl,True,True,False,43,manufacturing only,NDA 216962,openFDA CRL,216962_2025_Orig1s000OtherActionLtrs.pdf
+MRK,MSD,OHTUVAYRE (ensifentrine),2024-06-26,approval,True,True,False,38,,NDA217389,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217389
+VRNA,Verona Pharma,Ohtuvayre,2024-06-26,approval,False,True,False,0,,,manual (company press release),COPD; company later acquired so price data may be missing
+AMRX,"Amneal EU, Ltd.",NDA 218345,2024-07-01,crl,False,True,False,2,manufacturing only,NDA 218345,openFDA CRL,CRL_NDA218345_20240701.pdf
+LLY,ELI LILLY CO,KISUNLA (donanemab-azbt),2024-07-02,approval,True,True,True,19,,BLA761248,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761248
+NVO,Novo Nordisk Inc.,BLA 761326,2024-07-10,crl,True,True,False,15,clinical,BLA 761326,openFDA CRL,CRL_BLA761326_20240710.pdf
+CTXR,CITIUS PHARMS,LYMPHIR (denileukin diftitox-cxdl),2024-08-07,approval,False,True,False,0,,BLA761312,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761312
+ASND,ASCENDIS PHARMA BONE,YORVIPATH (palopegteriparatide),2024-08-09,approval,False,True,True,1,,NDA216490,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216490
+GILD,GILEAD SCIENCES INC,LIVDELZI (seladelpar lysine),2024-08-14,approval,True,True,True,6,,NDA217899,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217899
+INCY,INCYTE CORP,NIKTIMVO (axatilimab-csfr),2024-08-14,approval,False,True,True,3,,BLA761411,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761411
+ATRS,"Antares Pharma, Inc.",NDA 218026,2024-08-16,crl,False,True,False,0,other / unclear,NDA 218026,openFDA CRL,CRL_NDA218026_20240816.pdf
+JNJ,JANSSEN BIOTECH,LAZCLUZE (lazertinib mesylate),2024-08-19,approval,True,True,True,36,,NDA219008,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219008
+SCNX,Scienture Inc.,NDA 218772,2024-08-19,crl,False,True,False,0,manufacturing only,NDA 218772,openFDA CRL,218772_2025_Orig1s000OtherActionLtrs.pdf
+REGN,"Regeneron Pharmaceuticals, Inc.",BLA 761400,2024-08-20,crl,False,True,False,7,manufacturing only,BLA 761400,openFDA CRL,CRL_BLA761400_20240820.pdf
+AMGN,AMGEN INC,PAVBLU (aflibercept-ayyh),2024-08-23,approval,True,True,False,24,,BLA761298,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761298
+LLY,ELI LILLY AND CO,EBGLYSS (lebrikizumab-lbkz),2024-09-13,approval,True,True,False,20,,BLA761306,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761306
+ZVRA,ZEVRA DENMARK,MIPLYFFA (arimoclomol citrate),2024-09-20,approval,False,True,True,0,,NDA214927,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=214927
+BMY,BRISTOL-MYERS,COBENFY (trospium chloride/xanomeline tartrate),2024-09-26,approval,True,True,False,39,,NDA216158,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216158
+PFE,PFIZER INC,HYMPAVZI (marstacimab-hncq),2024-10-11,approval,True,True,False,99,,BLA761369,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761369
+SNDX,SYNDAX,REVUFORJ (revumenib citrate),2024-11-15,approval,False,True,True,0,,NDA218944,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218944
+JAZZ,JAZZ PHARMS,ZIIHERA (zanidatamab-hrii),2024-11-20,approval,False,True,True,5,,BLA761416,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761416
+BBIO,BRIDGEBIO PHARMA,ATTRUBY (acoramidis hydrochloride),2024-11-22,approval,False,True,False,0,,NDA216540,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=216540
+APLT,"Applied Therapeutics, Inc.",NDA 219195,2024-11-27,crl,False,True,False,0,clinical,NDA 219195,openFDA CRL,CRL_NDA219195_20241127.pdf
+MRUS,MERUS N.V.,BIZENGRI (zenocutuzumab-zbco),2024-12-04,approval,False,True,True,0,,BLA761352,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761352
+CKPT,CHECKPOINT THERAPEUTICS INC,UNLOXCYT (cosibelimab-ipdl),2024-12-13,approval,False,True,False,0,,BLA761297,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761297
+JNJ,"Janssen Biotech, Inc.",BLA 761433,2024-12-13,crl,True,True,False,37,manufacturing only,BLA 761433,openFDA CRL,CRL_BLA761433_20241213.pdf
+NBIX,NEUROCRINE,CRENESSITY (crinecerfont),2024-12-13,approval,False,True,True,1,,NDA218808,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218808
+IONS,IONIS PHARMS INC,TRYNGOLZA (AUTOINJECTOR) (olezarsen sodium),2024-12-19,approval,False,True,True,0,,NDA218614,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218614
+LXRX,"Lexicon Pharmaceuticals, Inc.",NDA 210934,2024-12-20,crl,False,True,False,1,clinical,NDA 210934,openFDA CRL,CRL_NDA210934_20241220.pdf
+NVO,NOVO NORDISK INC,ALHEMO (concizumab-mtci),2024-12-20,approval,True,True,True,15,,BLA761315,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761315
+VRTX,VERTEX PHARMS INC,ALYFTREK (deutivacaftor/tezacaftor/vanzacaftor calcium),2024-12-20,approval,False,True,True,3,,NDA218730,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218730
+ONC,BEIGENE,TEVIMBRA (tislelizumab-jsgr),2024-12-26,approval,False,True,False,2,,BLA761417,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761417
+BMY,BRISTOL-MYERS SQUIBB,OPDIVO QVANTIG (nivolumab/hyaluronidase-nvhy),2024-12-27,approval,True,True,False,40,,BLA761381,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761381
+ATRA,"Atara Biotherapeutics, Inc.",BL 125745,2025-01-15,crl,False,True,False,0,manufacturing only,BL 125745,openFDA CRL,CRL_BLA125745_20250115.pdf
+VRTX,VERTEX PHARMS INC,JOURNAVX (suzetrigine),2025-01-30,approval,False,True,True,4,,NDA219209,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219209
+SWTX,SPRINGWORKS,GOMEKLI (mirdametinib),2025-02-11,approval,False,True,True,1,,NDA219379,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219379
+DCPH,DECIPHERA PHARMS,ROMVIMZA (vimseltinib),2025-02-14,approval,False,True,True,1,,NDA219304,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219304
+SNY,SANOFI-AVENTIS U.S. LLC,MERILOG (insulin aspart-szjj),2025-02-14,approval,True,True,False,62,,BLA761325,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761325
+ONC,BEIGENE,TEVIMBRA (islelizumab-jsgr),2025-03-03,approval,False,True,False,3,,BLA761380,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761380
+GSK,GLAXOSMITHKLINE,BLUJEPA (gepotidacin mesylate),2025-03-25,approval,True,True,True,41,,NDA218230,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218230
+MIST,"Milestone Pharmaceuticals USA, Inc.",NDA 218571,2025-03-27,crl,False,True,False,0,manufacturing only,NDA 218571,openFDA CRL,CRL_NDA218571_20250327.pdf
+SNY,GENZYME CORP,QFITLIA (fitusiran sodium),2025-03-28,approval,True,True,False,63,,NDA219019,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219019
+ALDX,"Aldeyra Therapeutics, Inc.",NDA 216442,2025-04-02,crl,False,True,False,0,clinical,NDA 216442,openFDA CRL,CRL_NDA216442_20250402.pdf
+AMRX,"Amneal EU, Limited",NDA 218345,2025-04-02,crl,False,True,False,2,manufacturing only,NDA 218345,openFDA CRL,CRL_NDA218345_20250402.pdf
+NVS,NOVARTIS,VANRAFIA (atrasentan hydrochloride),2025-04-02,approval,True,True,False,72,,NDA219208,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219208
+TLX,Telix Pharmaceuticals (US) Inc.,NDA 218592,2025-04-25,crl,False,True,False,0,clinical,NDA 218592,openFDA CRL,CRL_NDA218592_20250425.pdf
+JNJ,JANSSEN BIOTECH,IMAAVY (nipocalimab-aahu),2025-04-29,approval,True,True,True,37,,BLA761430,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761430
+VSTM,VERASTEM INC,AVMAPKI FAKZYNJA CO-PACK (COPACKAGED) (avutometinib potassium/defactinib hydrochloride),2025-05-08,approval,False,True,True,0,,NDA219616,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219616
+ABBV,ABBVIE INC,EMRELIS (telisotuzumab vedotin-tllv),2025-05-14,approval,True,True,True,43,,BLA761384,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761384
+ALC,ALCON LABS INC,TRYPTYR (acoltremon),2025-05-28,approval,True,True,False,6,,NDA217370,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217370
+MRK,MERCK SHARP DOHME,ENFLONSIA (clesrovimab-cfor),2025-06-09,approval,True,True,True,39,,BLA761432,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761432
+NUVB,NUVATION,IBTROZI (taletrectinib adipate),2025-06-11,approval,False,True,True,0,,NDA219713,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219713
+UNCY,Unicycive Therapeutics Inc.,NDA 218607,2025-06-27,crl,False,True,False,0,manufacturing only,NDA 218607,openFDA CRL,CRL_NDA218607_20250627.pdf
+REGN,"RENGENERON PHARMACEUTICALS, INC.",LYNOZYFIC (linvoseltamab-gcpt),2025-07-02,approval,False,True,True,7,,BLA761400,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761400
+KALV,KALVISTA,EKTERLY (sebetralstat),2025-07-03,approval,False,True,False,0,,NDA219301,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219301
+RARE,Ultragenyx Pharmaceutical Inc.,BL 125845,2025-07-07,crl,False,True,False,2,clinical,BL 125845,openFDA CRL,CRL_BLA125845_20250707.pdf
+CAPR,"Capricor, Inc.",BL 125842,2025-07-09,crl,False,True,False,0,clinical,BL 125842,openFDA CRL,CRL_BLA125842_20250709.pdf
+REPL,"Replimune, Inc.",BL 125827,2025-07-21,crl,False,True,False,0,clinical,BL 125827,openFDA CRL,CRL_BLA125827_20250721.pdf
+PTCT,PTC THERAP,SEPHIENCE (sepiapterin),2025-07-28,approval,False,True,False,1,,NDA219666,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219666
+REGN,"Regeneron Pharmaceuticals, Inc.",BLA 761303,2025-07-30,crl,False,True,False,8,manufacturing only,BLA 761303,openFDA CRL,CRL_BLA761303_20250730.pdf
+TEVA,"Teva Pharmaceuticals, Inc.",BLA 761385,2025-07-30,crl,True,True,False,18,manufacturing only,BLA 761385,openFDA CRL,CRL_BLA761385_20250730.pdf
+LENZ,LENZ THERAP,VIZZ (aceclidine hydrochloride),2025-07-31,approval,False,True,False,0,,NDA218585,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218585
+NVO,NOVO NORDISK INC,ALHEMO (concizumab),2025-07-31,approval,True,True,False,16,,BLA761428,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761428
+CMRX,CHIMERIX,MODEYSO (dordaviprone hydrochloride),2025-08-06,approval,False,True,True,0,,NDA219876,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219876
+INSM,INSMED INC,BRINSUPRI (brensocatib),2025-08-12,approval,False,True,True,1,,NDA217673,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217673
+PTCT,"PTC Therapeutics, Inc.",NDA 220049,2025-08-18,crl,False,True,False,2,clinical,NDA 220049,openFDA CRL,CRL_NDA220049_20250818.pdf
+IONS,IONIS PHARMS INC,DAWNZERA (AUTOINJECTOR) (donidalorsen sodium),2025-08-21,approval,False,True,False,1,,NDA219407,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219407
+OTLK,"Outlook Therapeutics, Inc.",BLA 761320,2025-08-27,crl,False,True,False,0,clinical,BLA 761320,openFDA CRL,CRL_BLA761320_20250827.pdf
+SNY,GENZYME CORP,WAYRILZ (rilzabrutinib),2025-08-29,approval,True,True,False,64,,NDA219685,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219685
+MRK,MERCK SHARP DOHME,KEYTRUDA QLEX (pembrolizumab/berahyaluronidase alfa-pmph),2025-09-19,approval,True,True,True,40,,BLA761467,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761467
+BIIB,"Biogen, Inc.",NDA 209531/S-016,2025-09-22,crl,False,True,False,12,manufacturing only,NDA 209531/S-016,openFDA CRL,CRL_NDA209531_20250922.pdf
+SRRK,"Scholar Rock, Inc.",BLA 761463,2025-09-22,crl,False,True,False,0,manufacturing only,BLA 761463,openFDA CRL,CRL_BLA761463_20250922.pdf
+CRNX,CRINETICS,PALSONIFY (paltusotine hydrochloride),2025-09-25,approval,False,True,False,0,,NDA219070,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219070
+LLY,ELI LILLY AND CO,INLURIYO (imlunestrant tosylate),2025-09-25,approval,True,True,False,21,,NDA218881,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218881
+NVS,NOVARTIS,RHAPSIDO (remibrutinib),2025-09-30,approval,True,True,True,73,,NDA218436,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218436
+AZN,AstraZeneca Pharmaceuticals LP,BLA 761451,2025-10-10,crl,True,True,False,31,clinical,BLA 761451,openFDA CRL,CRL_BLA761451_20251010.pdf
+MRK,MERCK SHARP AND DOHME LLC,(),2025-10-15,approval,True,True,True,41,,BLA761495,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761495
+RDY,Dr. Reddy’s Laboratories SA,BLA 761376,2025-10-16,crl,True,True,False,0,manufacturing only,BLA 761376,openFDA CRL,CRL_BLA761376_20251016.pdf
+GSK,GlaxoSmithKline LLC,BLA 761440/Original 2; BLA 761440,2025-10-23,crl,True,True,False,42,clinical,BLA 761440/Original 2; BLA 761440,openFDA CRL,CRL_BLA761440_20251023.pdf
+GSK,GLAXOSMITHKLINE LLC,BLENREP (belantamab mafodotin-blmf),2025-10-23,approval,True,True,False,42,,BLA761440,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761440
+ALVO,Alvotech USA Inc.,BLA 761462,2025-10-31,crl,False,True,False,2,manufacturing only,BLA 761462,openFDA CRL,CRL_BLA761462_20251031.pdf
+BHVN,"Biohaven Therapeutics, Ltd.",NDA 210862,2025-11-04,crl,False,True,False,0,clinical,NDA 210862,openFDA CRL,CRL_NDA210862_20251104.pdf
+KURA,KURA,KOMZIFTI (ziftomenib),2025-11-13,approval,False,True,True,0,,NDA220305,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220305
+ARWR,ARROWHEAD,REDEMPLO (plozasiran sodium),2025-11-18,approval,False,True,False,0,,NDA219947,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219947
+ALVO,Alvotech USA Inc.,BLA 761435,2025-11-24,crl,False,True,False,2,manufacturing only,BLA 761435,openFDA CRL,CRL_BLA761435_20251124.pdf
+ALVO,Alvotech USA Inc.,BLA 761461,2025-11-26,crl,False,True,False,2,manufacturing only,BLA 761461,openFDA CRL,CRL_BLA761461_20251126.pdf
+ETTX,ENTASIS THERAP,NUZOLVENCE (zoliflodacin),2025-12-12,approval,False,True,True,0,,NDA219491,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219491
+MIST,MILESTONE PHARMS USA,CARDAMYST (etripamil),2025-12-12,approval,False,True,False,0,,NDA218571,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218571
+GSK,GlaxoSmithKline LLC,BLA 761458/Original 2; BLA 761458,2025-12-16,crl,True,True,False,43,clinical,BLA 761458/Original 2; BLA 761458,openFDA CRL,CRL_BLA761458_20251216.pdf
+GSK,GLAXOSMITHKLINE LLC,EXDENSUR (depemokimab-ulaa),2025-12-16,approval,True,True,False,43,,BLA761458,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761458
+JNJ,JANSSEN BIOTECH,RYBREVANT FASPRO (amivantamab and hyaluronidase-lpuj),2025-12-17,approval,True,True,True,38,,BLA761433,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761433
+AMRX,AMNEAL PHARMS LLC,BONCRESA (denosumab-mobz),2025-12-19,approval,False,True,False,2,,BLA761456,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761456
+CYTK,CYTOKINETICS,MYQORZO (aficamten),2025-12-19,approval,False,True,False,0,,NDA219083,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219083
+OMER,OMEROS CORP,YARTEMLEA (narsoplimab-wuug),2025-12-23,approval,False,True,True,0,,BLA761152,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761152
+SNY,Genzyme Corporation,NDA 219624,2025-12-23,crl,True,True,False,65,clinical,NDA 219624,openFDA CRL,CRL_NDA219624_20251223.pdf
+OTLK,"Outlook Therapeutics, Inc.",BLA 761320,2025-12-30,crl,False,True,False,0,clinical,BLA 761320,openFDA CRL,CRL_BLA761320_20251230.pdf
+RDY,"Dr. Reddy’s Laboratories, Inc.",BLA 761471,2025-12-30,crl,True,True,False,0,manufacturing only,BLA 761471,openFDA CRL,CRL_BLA761471_20251230.pdf
+VNDA,VANDA PHARMS INC,NEREUS (tradipitant),2025-12-30,approval,False,True,False,3,,NDA220152,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220152
+CORT,Corcept Therapeutics,NDA 219398,2026-01-28,crl,False,True,False,0,clinical,NDA 219398,openFDA CRL,CRL_NDA219398_20260128.pdf
+AQST,Aquestive Therapeutics Inc.,NDA 219870,2026-01-30,crl,False,True,False,0,clinical,NDA 219870,openFDA CRL,CRL_NDA219870_20260130.pdf
+RGNX,"REGENXBIO, Inc.",BL 125840,2026-02-07,crl,False,True,False,0,clinical,BL 125840,openFDA CRL,CRL_BLA125840_20260207.pdf
+IRON,"Disc Medicine, Inc.",NDA 220707,2026-02-13,crl,False,True,False,0,clinical,NDA 220707,openFDA CRL,CRL_NDA220707_20260213.pdf
+JNJ,JANSSEN BIOTECH,RYBREVANT FASPRO (amivantamab and hyaluronidase-lpuj),2026-02-13,approval,True,True,False,39,,BLA761484,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761484
+VNDA,VANDA PHARMS INC,BYSANTI (milsaperidone),2026-02-20,approval,False,True,False,4,,NDA220358,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220358
+AMPH,"Amphastar Pharmaceuticals, Inc.",BLA 761403,2026-02-26,crl,False,True,False,2,manufacturing only,BLA 761403,openFDA CRL,CRL_BLA761403_20260226.pdf
+ASND,ASCENDIS,YUVIWEL (navepegritide),2026-02-27,approval,False,True,True,2,,NDA219164,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219164
+ALDX,"Aldeyra Therapeutics, Inc.",NDA 216442,2026-03-16,crl,False,True,False,0,clinical,NDA 216442,openFDA CRL,CRL_NDA216442_20260316.pdf
+ICPT,INTERCEPT,LYNAVOY (linerixibat),2026-03-17,approval,False,True,False,1,,NDA220295,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220295
+JNJ,JANSSEN BIOTECH,ICOTYDE (icotrokinra hydrochloride),2026-03-17,approval,True,True,True,40,,NDA220149,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220149
+DNLI,DENALI THERAPEUTICS INC.,AVLAYAH (tividenofusp alfa-eknm),2026-03-24,approval,False,True,True,0,,BLA761485,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761485
+CORT,CORCEPT THERAP,LIFYORLI (COPACKAGED) (relacorilant),2026-03-25,approval,False,True,False,0,,NDA220641,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220641
+NVO,NOVO NORDISK INC,AWIQLI FLEXTOUCH (insulin icodec),2026-03-26,approval,True,True,False,17,,BLA761326,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761326
+TEVA,"TEVA PHARMACEUTICALS, INC.",PONLIMSI (denosumab-adet),2026-03-27,approval,True,True,False,18,,BLA761385,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761385
+LLY,ELI LILLY AND CO,FOUNDAYO (orforglipron calcium),2026-04-01,approval,True,True,False,22,,NDA220934,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220934
+REPL,"Replimune, Inc.",BL 125827,2026-04-10,crl,False,True,False,0,clinical,BL 125827,openFDA CRL,CRL_BLA125827_20260410.pdf
+TLX,Telix Pharmaceuticals (US) Inc.,BLA 761401,2026-04-10,crl,False,True,False,0,manufacturing only,BLA 761401,openFDA CRL,CRL_BLA761401_20260410.pdf
+EGRX,"Eagle Pharmaceuticals, Inc.",NDA 220045,2026-04-13,crl,False,True,False,0,manufacturing only,NDA 220045,openFDA CRL,CRL_NDA220045_20260413_Redacted.pdf
+ABBV,AbbVie Inc.,BLA 761459,2026-04-22,crl,True,True,False,44,manufacturing only,BLA 761459,openFDA CRL,CRL_BLA761459_20260422.pdf
+GRCE,"Grace Therapeutics U.S., Inc.",NDA 220304,2026-04-23,crl,False,True,False,0,manufacturing only,NDA 220304,openFDA CRL,CRL_NDA220304_20260423_Redacted.pdf
+AZN,ASTRAZENECA AB,SAPHNELO (anifrolumab-fnia),2026-04-24,approval,True,True,False,31,,BLA761451,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761451
+RIGL,RIGEL PHARMS,VEPPANU (vepdegestrant),2026-05-01,approval,False,True,False,3,,NDA219835,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219835
+ONC,BEONE MEDICINES USA,BEQALZI (sonrotoclax),2026-05-13,approval,False,True,True,4,,NDA220711,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220711
+AZN,ASTRAZENECA AB,BAXFENDY (baxdrostat),2026-05-15,approval,True,True,True,32,,NDA219878,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219878
+GILD,GILEAD SCIENCES INC,HEPCLUDEX (bulevirtide-gmod),2026-05-22,approval,True,True,True,7,,BLA761468,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761468
+ABBV,ABBVIE INC,DECNUPAZ (pivekimab sunirine-pvzy),2026-05-27,approval,True,True,True,44,,BLA761460,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761460
+CING,"Cingulate Therapeutics, LLC",NDA 220283,2026-05-29,crl,False,True,False,0,manufacturing only,NDA 220283,openFDA CRL,CRL_NDA220283_20260529_Redacted.pdf
+GSK,GLAXOSMITHKLINE,UTEBZI (tebipenem pivoxil hydrobromide),2026-06-17,approval,True,True,True,44,,NDA215960,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215960
+QUIT,"Achieve Life Sciences, Inc.",NDA 218995,2026-06-20,crl,False,True,False,0,manufacturing only,NDA 218995,openFDA CRL,CRL_NDA218995_20260620_Redacted.pdf
+VRDN,VIRIDIAN THERAPEUTICS INC,LUMVOA (veligrotug-vvze),2026-06-26,approval,False,True,True,0,,BLA761530,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761530
+UNCY,Unicycive Therapeutics Inc.,NDA 218607,2026-06-29,crl,False,True,False,0,manufacturing only,NDA 218607,openFDA CRL,CRL_NDA218607_20260629.pdf
+VERA,VERA THERAPEUTICS INC.,TRUTAKNA (atacicept-vymj),2026-07-07,approval,False,True,True,0,,BLA761486,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761486
+SNY,SANOFI-AVENTIS U.S. LLC,SARCLISA ESCENA (isatuximab-irfc),2026-07-09,approval,True,True,False,65,,BLA761445,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761445
+CELC,CELCUITY,REVTORPYK (gedatolisib),2026-07-14,approval,False,True,True,0,,NDA219908,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219908
+MRK,MSD,LIPFENDRA (enlicitide decanoate),2026-07-15,approval,True,True,True,42,,NDA220848,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220848
+NUVL,NUVALENT,JIDEYTRO (zidesamtinib),2026-07-22,approval,False,True,False,0,,NDA220185,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220185
+OTLK,"OUTLOOK THERAPEUTICS, INC.",LYTENAVA (bevacizumab-vikg),2026-07-24,approval,False,True,False,0,,BLA761320,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761320
+RDY,DR REDDYS LABS SA,ZIMRIXBY (rituximab-cdxx),2026-07-31,approval,True,True,False,0,,BLA761376,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761376
+TAK,TAKEDA PHARMS USA,ORZEYFUL (oveporexton),2026-08-05,approval,True,True,True,25,,NDA220860,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220860
+BMY,BRISTOL MYERS SQUIBB,ZENBEXUS (iberdomide hydrochloride),2026-08-13,approval,True,True,True,41,,NDA221075,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221075
+LNTH,CERVEAU LANTHEUS,TAUKLARIFY (florquinitau f-18),2026-08-13,approval,False,True,False,1,,NDA220496,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220496
+REGN,"REGENERON PHARMACEUTICALS, INC",PASATRU (garetosmab-grts),2026-08-19,approval,False,True,True,8,,BLA761508,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761508
+RVMD,REVOLUTION MEDICINES,RASONQUE (daraxonrasib),2026-08-26,approval,False,True,True,0,,NDA220910,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220910
+ROIV,PRIOVANT THERAP,LISRAYA (brepocitinib tosylate),2026-08-27,approval,False,True,True,0,,NDA220106,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220106
+TAK,TAKEDA PHARMS AM,MIMRYLO (rusfertide acetate),2026-08-28,approval,True,True,True,26,,NDA220605,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220605
+IONS,IONIS PHARMS INC,ZANVASTRO (zilganersen sodium),2026-09-03,approval,False,True,True,2,,NDA220210,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220210
+AZN,ASTRAZENECA,ETCAMAH (camizestrant),2026-09-04,approval,True,True,False,33,,NDA220359,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220359
+SRRK,SCHOLAR ROCK INC,ISEMBYLD (apitegromab-mstn),2026-09-11,approval,False,True,True,0,,BLA761463,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761463
+TLX,TELIX,PIXCLARA (floretyrosine f-18),2026-09-11,approval,False,True,True,0,,NDA218592,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218592
+LLY,ELI LILLY AND CO,ONSWIK (insulin efsitora alfa-gobe),2026-09-23,approval,True,True,False,23,,BLA761408,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761408
+ABBV,ABBVIE,JUVMO (tavapadon),2026-09-25,approval,True,True,False,45,,NDA220415,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220415
+MIRM,MIRUM,ATEBRIOZ (zilurgisertib fumarate),2026-09-25,approval,False,True,True,2,,NDA221198,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221198
+TEVA,"TEVA PHARMACEUTICALS, INC.",DEGEVMA (denosumab-adet),2026-09-25,approval,True,True,False,19,,BLA761481,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761481
+GSK,GLAXOSMITHKLINE LLC,HIBSAGO (bepirovirsen),2026-10-20,approval,True,True,True,45,,NDA221276,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221276
+AMGN,AMGEN INC,PAVBLU (aflibercept-ayyh),2026-10-22,approval,True,True,False,25,,BLA761298,openFDA Drugs@FDA,https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761298

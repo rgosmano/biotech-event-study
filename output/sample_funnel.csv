@@ -1,0 +1,8 @@
+step,events,crl,approval
+FDA decisions downloaded (CRLs + novel approvals),2452,445,2007
+dated 2012 or later,1248,439,809
+sponsor matched to a US-listed ticker,651,178,473
+"after de-duplication, plus hand-collected events",649,178,470
+with price history on Yahoo Finance (120+ days before the event),540,143,397
+small/mid-cap sponsors (the main sample),223,80,143
+"with a complete CAR[0,+3] window",223,80,143

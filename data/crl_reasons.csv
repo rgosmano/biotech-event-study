@@ -1,0 +1,444 @@
+source_ref,event_date,company_name,clinical,manufacturing,other_science,method,text_chars,reason
+018680-s074_OtherActionLtrs.pdf,2023-12-18,"CooperSurgical, Inc.",False,True,False,headings,14793,manufacturing only
+022231Orig1s000OtherActionLtrs.pdf,2009-11-04,"Orphan Therapeutics, LLC",True,True,False,headings,10309,clinical
+022231Orig1s000OtherActionLtrs.pdf,2020-09-11,Mallinckrodt Hospital Products IP Limited,True,False,False,headings,8046,clinical
+022231Orig1s000OtherActionLtrs.pdf,2022-02-18,Mallinckrodt Pharmaceuticals Ireland Ltd,False,True,False,headings,6801,manufacturing only
+022335Orig1s000OtherActionLtrs.pdf,2021-06-25,Cyclomedica Australia Pty Ltd.,False,True,False,headings,18447,manufacturing only
+022450Orig1s000OtherActionLtrs.pdf,2010-02-10,Cadence Pharmaceuticals,False,True,False,headings,5553,manufacturing only
+022517Orig1s000OtherActionLtrs.pdf,2010-04-22,Ferring Pharmaceuticals Inc.,True,False,True,headings,9183,clinical
+022517Orig1s000OtherActionLtrs.pdf,2013-01-30,Ferring Pharmaceuticals Inc.,True,False,False,headings,9058,clinical
+022517Orig1s000OtherActionLtrs.pdf,2015-01-30,Ferring Pharmaceuticals Inc.,True,False,False,headings,7809,clinical
+022561Orig1s000OtherActionLtrs.pdf,2011-02-28,"EMD Serono, Inc.",True,True,False,headings,45031,clinical
+125522Orig2s000OtherActionLtrs.pdf,2015-08-27,"Amgen, Inc.",True,False,False,headings,7977,clinical
+200655_2019_Orig1s000OtherActionLtrs.pdf,2013-10-22,"Thomas Chaly, Ph.D., FAIC",True,True,False,headings,16908,clinical
+200655_2019_Orig1s000OtherActionLtrs.pdf,2016-09-15,The Feinstein Institute for Medical Research,True,False,False,headings,10105,clinical
+201110_2020_Orig1s000OtherActionLtrs.pdf,2011-02-28,"Teva Women’s Health, Inc.",True,True,False,headings,9451,clinical
+201110_2020_Orig1s000OtherActionLtrs.pdf,2016-11-23,"Ferring Pharmaceuticals, Inc.",True,False,True,headings,13751,clinical
+201848_2024_Orig1s000OtherActionLtrs.pdf,2013-09-12,"Delcath Systems, Incorporated",True,True,True,headings,40328,clinical
+202049_2021_Orig1s000OtherActionLtrs.pdf,2013-03-18,Pharmaxis Ltd.,True,True,False,headings,10445,clinical
+202049_2021_Orig1s000OtherActionLtrs.pdf,2019-06-19,"Chiesi USA, Inc.",True,False,False,headings,7648,clinical
+202158_2018_Orig1s000OtherActionLtrs.pdf,2013-11-04,"NorthStar Medical Radioisotopes, LLC",True,True,False,headings,16766,clinical
+202408_2019_Orig1s000OtherActionLtrs.pdf,2014-03-31,"Fera Pharmaceuticals, LLC",False,True,False,body phrases,10486,manufacturing only
+202408_2019_Orig1s000OtherActionLtrs.pdf,2016-06-24,"Fera Pharmaceuticals, LLC",False,True,False,body phrases,8398,manufacturing only
+202860_2019_Orig1s000OtherActionLtrs.pdf,2013-06-28,GeNO LLC,False,True,False,headings,12973,manufacturing only
+202860_2019_Orig1s000OtherActionLtrs.pdf,2019-01-23,"Vero Biotech, LLC",False,True,True,headings,17545,manufacturing only
+204017_2020_Orig1s000OtherActionLtrs.pdf,2013-02-13,"Agile Therapeutics, Inc.",True,True,False,headings,18503,clinical
+204017_2020_Orig1s000OtherActionLtrs.pdf,2013-07-17,"Agile Therapeutics, Inc.",True,True,False,headings,5006,clinical
+204017_2020_Orig1s000OtherActionLtrs.pdf,2017-12-21,"Agile Therapeutics, Inc.",True,True,False,headings,13978,clinical
+204311_2024_Orig1s000OtherActionLtrs.pdf,2019-08-06,Mylan Pharmaceuticals Inc.,False,True,False,headings,5831,manufacturing only
+204311_2024_Orig1s000OtherActionLtrs.pdf,2023-01-13,"Mylan Pharmaceuticals Inc., a Viatris Company",False,True,False,headings,5790,manufacturing only
+204417Orig1s000OtherActionLtr.pdf,2013-03-29,Sun Pharma Global FZE,False,False,True,headings,8140,other / unclear
+204417Orig1s000OtherActionLtr.pdf,2015-09-23,Sun Pharma Advanced Research Company Limited,False,True,False,headings,4040,manufacturing only
+204417Orig1s000OtherActionLtr.pdf,2017-03-22,Sun Pharma Advanced Research Company Limited,False,True,False,headings,4336,manufacturing only
+204803_2022_Orig1s000OtherActionLtrs.pdf,2014-02-12,DURECT Corporation,True,False,False,headings,10949,clinical
+204957_2021_Orig1s000OtherActionLtrs.pdf,2017-09-28,"B. Braun Medical, Inc.",False,True,False,headings,9131,manufacturing only
+204957_2021_Orig1s000OtherActionLtrs.pdf,2019-03-27,"B. Braun Medical, Inc.",False,True,False,headings,8033,manufacturing only
+204957_2021_Orig1s000OtherActionLtrs.pdf,2020-04-24,"B. Braun Medical, Inc.",False,True,False,headings,7597,manufacturing only
+205054Orig1s000OtherActionLtr.pdf,2015-05-29,ELC Group,True,True,False,headings,8614,clinical
+205394_2023_Orig1s000OtherActionLtrs.pdf,2014-01-31,RedHill Biopharma Ltd.,False,True,False,headings,8232,manufacturing only
+205394_2023_Orig1s000OtherActionLtrs.pdf,2019-03-28,IntelGenx Corp.,True,True,False,headings,8336,clinical
+205394_2023_Orig1s000OtherActionLtrs.pdf,2020-03-24,IntelGenx Corp.,False,True,False,headings,10593,manufacturing only
+205920_2018_Orig1s000OtherActionLtrs.pdf,2014-05-22,Armstrong Pharmaceuticals,True,True,True,headings,11727,clinical
+205920_2018_Orig1s000OtherActionLtrs.pdf,2016-12-23,"Armstrong Pharmaceuticals, Inc.",True,False,False,headings,14945,clinical
+206089_2019_Orig1s000OtherActionLtrs.pdf,2014-11-03,"Clarus Therapeutics, Inc.",False,False,False,none found,16884,other / unclear
+206089_2019_Orig1s000OtherActionLtrs.pdf,2018-03-22,"Clarus Therapeutics, Inc.",True,False,False,body phrases,15948,clinical
+206185_2018_Orig1s000OtherActionLtrs.pdf,2014-11-24,Sun Pharma Advanced Research Company Limited,False,True,False,headings,7830,manufacturing only
+206185_2018_Orig1s000OtherActionLtrs.pdf,2015-07-30,Sun Pharma Advanced Research Company Limited,False,True,False,headings,5726,manufacturing only
+206185_2018_Orig1s000OtherActionLtrs.pdf,2016-12-19,Sun Pharma Advanced Research Company Limited,False,True,False,headings,5892,manufacturing only
+206610_2021_Orig1s000OtherActionLtrs.pdf,2015-02-27,"Mylan Pharmaceuticals, Inc.",False,True,True,headings,9214,manufacturing only
+206610_2021_Orig1s000OtherActionLtrs.pdf,2016-03-10,Mylan Laboratories Limited,False,False,True,headings,6981,other / unclear
+206610_2021_Orig1s000OtherActionLtrs.pdf,2017-02-01,Mylan Laboratories Limited,False,False,True,headings,8510,other / unclear
+206610_2021_Orig1s000OtherActionLtrs.pdf,2017-12-06,Mylan Laboratories Limited,False,False,True,headings,6649,other / unclear
+206610_2021_Orig1s000OtherActionLtrs.pdf,2019-06-06,Mylan Laboratories Limited,False,True,False,headings,7454,manufacturing only
+206927_2019_Orig1s000OtherActionLtrs.pdf,2014-12-17,"Dr. Reddy’s Laboratories, Limited-",False,True,False,headings,6235,manufacturing only
+206927_2019_Orig1s000OtherActionLtrs.pdf,2016-05-04,"Dr. Reddy’s Laboratories, Limited-",False,True,False,headings,8956,manufacturing only
+206966_2020_Orig1s000OtherActionLtrs.pdf,2016-08-30,"Dr. Reddy’s Laboratories, SA",False,True,False,headings,7624,manufacturing only
+206968_2023_Orig1s000OtherActionLtrs.pdf,2015-02-27,nnoPharma Licensing LLC,False,True,True,headings,9962,manufacturing only
+206968_2023_Orig1s000OtherActionLtrs.pdf,2016-11-15,InnoPharma Licensing LLC,False,True,True,headings,8626,manufacturing only
+206968_2023_Orig1s000OtherActionLtrs.pdf,2018-11-09,InnoPharma Licensing LLC,False,True,True,headings,11308,manufacturing only
+206968_2023_Orig1s000OtherActionLtrs.pdf,2020-12-22,InnoPharma Licensing LLC,False,True,True,headings,17791,manufacturing only
+206976_2018_Orig1s000OtherActionLtrs.pdf,2017-03-24,Institut Biochimique SA (IBSA),True,True,True,headings,11424,clinical
+207962_2018_Orig1s000OtherActionLtrs.pdf,2016-05-10,"Scilex Pharmaceuticals, Inc.",True,True,True,headings,26049,clinical
+207987_2018_Orig1s000OtherActionLtrs.pdf,2015-12-09,"Belcher Pharmaceuticals, LLC.",True,True,False,headings,10967,clinical
+208042_2018_Orig1s000OtherActionLtrs.pdf,2016-09-30,Teva Pharmaceuticals USA,False,True,False,headings,8084,manufacturing only
+208193_2019_Orig1s000OtherActionLtrs.pdf,2017-01-11,"Metacel Pharmaceuticals, LLC",False,True,False,headings,7158,manufacturing only
+208193_2019_Orig1s000OtherActionLtrs.pdf,2018-06-25,"Metacel Pharmaceuticals, LLC",False,True,True,headings,6753,manufacturing only
+208232_2020_Orig1s000OtherActionLtrs.pdf,2016-04-15,Camargo Pharmaceutical Services,False,False,False,none found,14582,other / unclear
+208276_2018_Orig1s000OtherActionLtrs.pdf,2016-10-07,United Therapeutics Corporation,True,True,False,headings,7972,clinical
+208276_2018_Orig1s000OtherActionLtrs.pdf,2017-06-02,United Therapeutics Corporation,True,False,False,headings,8787,clinical
+208288_2018_Orig1s000OtherActionLtrs.pdf,2016-05-06,3M Health Care (Infection Prevention Division),True,True,True,headings,17154,clinical
+208288_2018_Orig1s000OtherActionLtrs.pdf,2017-09-01,3M Health Care (Infection Prevention Division),False,True,True,headings,9262,manufacturing only
+208313_2018_Orig1s000OtherActionLtrs.pdf,2015-11-24,Sun Pharmaceutical Industries Limited,False,True,False,headings,9220,manufacturing only
+208313_2018_Orig1s000OtherActionLtrs.pdf,2017-05-23,Sun Pharmaceutical Industries Limited,False,True,False,headings,7495,manufacturing only
+208352_2020_Orig1s000OtherActionLtrs.pdf,2016-04-28,"Evofem, Inc.",True,True,True,headings,16166,clinical
+208419_2021_Orig1s000OtherActionLtrs.pdf,2017-09-26,"Actavis, L.L.C.",False,True,False,headings,6182,manufacturing only
+208419_2021_Orig1s000OtherActionLtrs.pdf,2018-06-26,"Actavis LLC, an indirect, wholly-owned subsidiary of Teva Pharmaceuticals U.S.A. Inc.",False,True,False,headings,10903,manufacturing only
+208564_2018_Orig1s000OtherActionLtrs.pdf,2017-05-05,"TherapeuticsMD, Inc.",True,True,False,headings,13053,clinical
+"208574Orig1s000,Orig2s000OtherActionLtrs.pdf",2016-06-01,Teva Pharmaceuticals USA,False,True,False,headings,8572,manufacturing only
+"208574Orig1s000,Orig2s000OtherActionLtrs.pdf",2017-06-02,Teva Pharmaceuticals USA Inc.,False,True,False,headings,6328,manufacturing only
+"208574Orig1s000,Orig2s000OtherActionLtrs.pdf",2019-11-04,CLASS 2 RESUBMISSION,False,True,False,headings,7100,manufacturing only
+208647_2018_Orig1s000OtherActionLtrs.pdf,2016-06-22,"Salamandra, LLC",False,True,False,headings,6040,manufacturing only
+208742_2018_Orig1s000OtherActionLtrs.pdf,2016-07-21,"Ocular Therapeutix, Inc.",False,True,False,headings,6308,manufacturing only
+208742_2018_Orig1s000OtherActionLtrs.pdf,2017-07-10,"Ocular Therapeutix, Inc.",False,True,False,headings,6159,manufacturing only
+208969_2023_Orig1s000OtherActionLtrs.pdf,2017-02-17,"Amphastar Pharmaceuticals, Inc.",False,True,False,headings,8848,manufacturing only
+209128Orig1s000OtherActionLtr.pdf,2017-10-11,"AcelRx Pharmaceuticals, Inc.",True,False,True,headings,12062,clinical
+209191_2018_Orig1s000OtherActionLtrs.pdf,2017-11-03,"Hospira, Inc.",False,True,False,headings,6295,manufacturing only
+209191_2018_Orig1s000OtherActionLtrs.pdf,2018-02-22,"Hospira, Inc.",False,True,False,headings,6316,manufacturing only
+209311_2018_Orig1s000OtherActionLtrs.pdf,2017-07-28,"Ironshore Pharmaceuticals & Development, Inc.",True,False,False,headings,8037,clinical
+209354_2019_Orig1s000OtherActionLtrs.pdf,2018-06-15,"Dow Pharmaceutical Sciences, Inc.",False,False,True,headings,8006,other / unclear
+209388_2021_Orig1s000OtherActionLtrs.pdf,2019-04-01,"Evoke Pharma, Inc.",False,True,True,headings,10365,manufacturing only
+209471_2024_Orig1s000OtherActionLtrs.pdf,2017-12-22,"AFT Pharmaceuticals, Ltd.",True,True,True,headings,17604,clinical
+209471_2024_Orig1s000OtherActionLtrs.pdf,2020-11-06,"AFT Pharmaceuticals, Inc.",False,True,False,headings,10166,manufacturing only
+209510_2020_Orig1s000OtherActionLtrs.pdf,2018-10-05,Acacia Pharma Ltd,False,True,False,headings,7874,manufacturing only
+209510_2020_Orig1s000OtherActionLtrs.pdf,2019-05-02,Acacia Pharma Ltd,False,True,False,headings,7461,manufacturing only
+209511_2021_Orig1s000OtherActionLtrs.pdf,2018-11-30,Innocoll Pharmaceuticals,False,True,True,headings,10793,manufacturing only
+209529_2020_Orig1s000OtherActionLtrs.pdf,2017-08-28,"Astellas Pharma US, Inc.",False,True,False,headings,10754,manufacturing only
+209575_2020_Orig1s000OtherActionLtrs.pdf,2018-07-20,"Lannett Holdings, Inc.",True,False,True,headings,9368,clinical
+209863_2019_Orig1s000OtherActionLtrs.pdf,2017-10-20,"Antares Pharma, Inc.",True,False,False,headings,11026,clinical
+209988_2023_Orig1s000OtherActionLtrs.pdf,2018-06-11,"scPharmaceuticals, Inc.",True,True,True,headings,31209,clinical
+209988_2023_Orig1s000OtherActionLtrs.pdf,2020-12-03,"scPharmaceuticals Services, Inc",False,True,True,headings,42134,manufacturing only
+210063_2019_Orig1s000OtherActionLtrs.pdf,2017-10-26,"Teva Pharmaceuticals USA, Inc.",False,True,True,headings,14688,manufacturing only
+210136_2024_Orig1s000OtherActionLtrs.pdf,2018-01-19,Braeburn Pharmaceuticals Inc.,True,True,True,headings,34239,clinical
+210136_2024_Orig1s000OtherActionLtrs.pdf,2020-12-01,Braeburn Inc.,False,True,False,headings,13570,manufacturing only
+210136_2024_Orig1s000OtherActionLtrs.pdf,2021-12-15,Braeburn Inc.,False,True,False,headings,13341,manufacturing only
+210274_2023_Orig1s000OtherActionLtrs.pdf,2018-06-15,Zhejiang Novus Pharmaceuticals Co. Ltd.,False,True,False,headings,5923,manufacturing only
+210274_2023_Orig1s000OtherActionLtrs.pdf,2020-11-27,Zhejiang Novus Pharmaceuticals Co. Ltd.,False,True,False,headings,8828,manufacturing only
+210274_2023_Orig1s000OtherActionLtrs.pdf,2021-08-25,Zhejiang Novus Pharmaceuticals Co. Ltd.,False,True,False,headings,8905,manufacturing only
+210282_2022_Orig1s000OtherActionLtrs.pdf,2018-03-19,"Hospira, Inc.",False,True,False,headings,6483,manufacturing only
+210526_2022_Orig1s000OtherActionLtrs.pdf,2018-07-25,"Tris Pharma, Inc.",False,True,False,headings,6033,manufacturing only
+210526_2022_Orig1s000OtherActionLtrs.pdf,2021-01-21,"Emory Partners, LLC",False,True,False,headings,6740,manufacturing only
+210583_2020_Orig1s000OtherActionLtrs.pdf,2018-05-23,Recro Pharma Inc.,True,True,True,headings,15814,clinical
+210583_2020_Orig1s000OtherActionLtrs.pdf,2019-03-22,Recro Pharma Inc.,True,False,False,headings,10413,clinical
+210605_2020_Orig1s000OtherActionLtrs.pdf,2018-05-17,Mylan GmbH,True,True,True,headings,23027,clinical
+210605_2020_Orig1s000OtherActionLtrs.pdf,2019-08-28,Mylan GmbH,False,True,False,headings,10204,manufacturing only
+210649_2019_Orig1s000OtherActionLtrs.pdf,2018-03-13,"AB Pharmaceuticals, LLC",False,True,False,headings,4231,manufacturing only
+210649_2019_Orig1s000OtherActionLtrs.pdf,2018-09-12,"AB Pharmaceuticals, LLC",False,True,False,headings,4404,manufacturing only
+210730_2020_Orig1s000OtherActionLtrs.pdf,2018-11-02,"Trevena, Inc.",True,True,True,headings,14855,clinical
+210735_2022_Orig1s000OtherActionLtrs.pdf,2018-04-26,AuroMedics Pharma LLC,False,True,True,headings,7283,manufacturing only
+210735_2022_Orig1s000OtherActionLtrs.pdf,2019-01-15,AuroMedics Pharma LLC,False,True,False,headings,10633,manufacturing only
+210735_2022_Orig1s000OtherActionLtrs.pdf,2019-10-01,AuroMedics Pharma LLC,False,True,False,headings,7941,manufacturing only
+210821_2019_Orig1s000OtherActionLtrs.pdf,2018-11-20,Valeant Pharmaceuticals Ireland,False,True,False,body phrases,4147,manufacturing only
+210852_2024_Orig1s000OtherActionLtrs.pdf,2018-07-24,"Dr. Reddy’s Laboratories, Inc",False,True,False,headings,6411,manufacturing only
+210852_2024_Orig1s000OtherActionLtrs.pdf,2019-05-03,"Dr. Reddy’s Laboratories, Inc",False,True,False,headings,5462,manufacturing only
+210852_2024_Orig1s000OtherActionLtrs.pdf,2019-11-20,Dr. Reddy’s Laboratories Limited,False,True,False,headings,7860,manufacturing only
+210852_2024_Orig1s000OtherActionLtrs.pdf,2020-05-21,Dr. Reddy’s Laboratories Limited,False,True,False,headings,6852,manufacturing only
+210852_2024_Orig1s000OtherActionLtrs.pdf,2020-11-06,Dr. Reddy’s Laboratories Limited,False,True,False,headings,6860,manufacturing only
+210852_2024_Orig1s000OtherActionLtrs.pdf,2022-04-18,Dr. Reddy’s Laboratories Limited,False,True,False,headings,6361,manufacturing only
+210864_2021_Orig1s000OtherActionLtrs.pdf,2019-03-22,"Sedor Pharmaceuticals, LLC",True,True,False,headings,11084,clinical
+210864_2021_Orig1s000OtherActionLtrs.pdf,2019-12-20,"Sedor Pharmaceuticals, LLC",False,True,False,headings,10993,manufacturing only
+210875_2020_Orig1s000OtherActionLtrs.pdf,2019-01-29,Sunovion Pharmaceuticals Inc.,True,False,True,headings,15616,clinical
+210895_2019_Orig1s000OtherActionLtrs.pdf,2018-08-24,Daiichi Sankyo Inc.,False,True,False,headings,4848,manufacturing only
+210933_2021_Orig1s000OtherActionLtrs.pdf,2019-08-07,"Kala Pharmaceuticals, Inc.",True,False,False,body phrases,5022,clinical
+211039_2020_Orig1s000OtherActionLtrs.pdf,2019-07-19,Bausch Health Ireland Limited,False,True,False,body phrases,4852,manufacturing only
+211150Orig2s000OtherActionLtrs.pdf,2019-08-14,Bioprojet Pharma,True,False,False,headings,7626,clinical
+211302_2020_Orig1s000OtherActionLtrs.pdf,2020-01-28,Recordati Rare Diseases Inc.,False,True,False,body phrases,6419,manufacturing only
+211321_2019_Orig1s000OtherActionLtrs.pdf,2019-03-29,"Proximagen, LLC",False,True,False,headings,9280,manufacturing only
+211363_2023_Orig1s000OtherActionLtrs.pdf,2018-12-12,"International Medication Systems, Limited",False,True,False,headings,7846,manufacturing only
+211413_2024_Orig1s000OtherActionLtrs.pdf,2018-10-19,HQ Specialty Pharma Corporation,True,False,False,headings,12676,clinical
+211413_2024_Orig1s000OtherActionLtrs.pdf,2019-12-26,HQ Specialty Pharma Corporation,False,True,True,headings,14183,manufacturing only
+211413_2024_Orig1s000OtherActionLtrs.pdf,2021-01-08,HQ Specialty Pharma Corporation,False,False,True,headings,11554,other / unclear
+211566_2024_Orig1s000OtherActionLtrs.pdf,2023-03-03,Zydus Worldwide DMCC,False,True,False,headings,6944,manufacturing only
+211746_2023_Orig1s000OtherActionLtrs.pdf,2019-06-20,"Glenmark Pharmaceuticals, Inc.",False,True,False,headings,7710,manufacturing only
+211950_2022_Orig1s000OtherActionLtrs.pdf,2019-10-18,"Clearside Biomedical, Inc.",False,True,False,body phrases,8460,manufacturing only
+211964_2021_Orig1s000OtherActionLtrs.pdf,2020-11-06,"Supernus Pharmaceuticals, Inc.",False,True,False,headings,6079,manufacturing only
+211970_2019_Orig1s000OtherActionLtrs.pdf,2019-08-19,"Sarepta Therapeutics, Inc.",True,False,False,headings,30131,clinical
+211988_2022_Orig1s000OtherActionLtrs.pdf,2019-04-30,"Heron Therapeutics, Inc.",False,True,True,headings,19692,manufacturing only
+211988_2022_Orig1s000OtherActionLtrs.pdf,2020-06-26,"Heron Therapeutics, Inc.",False,False,True,headings,11328,other / unclear
+212045_2021_Orig1s000OtherActionLtrs.pdf,2020-02-28,Hikma Pharmaceuticals USA Inc.,False,True,True,headings,21180,manufacturing only
+212097-s012_OtherActionLtrs.pdf,2024-02-09,"Xeris Pharmaceuticals, Inc.",False,True,True,headings,11898,manufacturing only
+212122_2021_Orig1s000OtherActionLtrs.pdf,2019-09-30,AstraZeneca AB,True,False,False,headings,7531,clinical
+212156_2021_Orig1s000OtherActionLtrs.pdf,2020-05-18,"Par Sterile Products, LLC",False,True,True,headings,11978,manufacturing only
+212304_2022_Orig1s000OtherActionLtrs.pdf,2020-07-23,"Corium, Inc.",False,True,False,body phrases,30554,manufacturing only
+"212479Orig1,Orig2,Orig3,Orig4s000OtherActionLtrs.pdf",2021-12-22,Therakind Limited,False,True,False,headings,9152,manufacturing only
+212501_2021_Orig1s000OtherActionLtrs.pdf,2019-07-18,"Ricon Pharma, LLC",False,True,False,headings,5416,manufacturing only
+212501_2021_Orig1s000OtherActionLtrs.pdf,2020-01-14,"Ingenus Pharmaceuticals, LLC",False,True,False,headings,8228,manufacturing only
+212782Orig1s000OtherActionLtrs.pdf,2020-03-10,Shilpa Medicare Limited,True,True,False,headings,8916,clinical
+212782Orig1s000OtherActionLtrs.pdf,2023-08-01,Shilpa Medicare Limited,False,True,False,headings,8368,manufacturing only
+212849_2024_Orig1s000OtherActionLtrs.pdf,2020-01-28,"Shandong Luye Pharmaceutical Co., Ltd.",True,True,True,headings,18882,clinical
+212849_2024_Orig1s000OtherActionLtrs.pdf,2022-02-18,"Shandong Luye Pharmaceutical Co., Ltd.",True,True,True,headings,10567,clinical
+212854_2022_Orig1s000OtherActionLtrs.pdf,2019-11-22,Adamis Pharmaceuticals Corporation,False,True,True,headings,13804,manufacturing only
+212854_2022_Orig1s000OtherActionLtrs.pdf,2020-11-13,Adamis Pharmaceuticals Corporation,True,False,True,headings,21057,clinical
+"212887Orig1s000,212888Orig1s000OtherActionLtrs.pdf",2019-12-19,ViiV Healthcare Company,False,True,False,headings,8546,manufacturing only
+212904Orig1s000OtherActionLtrs.pdf,2013-06-06,"AVEO Pharmaceuticals, Inc.",True,True,False,headings,7355,clinical
+212905_2024_Orig1s000OtherActionLtrs.pdf,2020-07-13,Verrica Pharmaceuticals Inc.,False,True,True,headings,14510,manufacturing only
+212905_2024_Orig1s000OtherActionLtrs.pdf,2021-09-16,Verrica Pharmaceuticals Inc.,False,True,False,headings,7024,manufacturing only
+212905_2024_Orig1s000OtherActionLtrs.pdf,2022-05-23,Verrica Pharmaceuticals Inc.,False,True,False,headings,6505,manufacturing only
+212937_2023_Orig1s000OtherActionLtrs.pdf,2020-08-10,"Fennec Pharmaceuticals, Inc.",False,True,False,headings,9957,manufacturing only
+212937_2023_Orig1s000OtherActionLtrs.pdf,2021-11-26,"Fennec Pharmaceuticals, Inc.",True,True,False,headings,8223,clinical
+213072_2021_Orig1s000OtherActionLtrs.pdf,2020-05-26,"Althera Life Sciences, LLC",True,True,False,headings,11160,clinical
+213135_2020_Orig1s000OtherActionLtrs.pdf,2020-03-13,"Braintree Laboratories, Inc.",False,True,False,headings,7050,manufacturing only
+213218_2022_Orig1s000OtherActionLtrs.pdf,2020-01-10,Sarfez Pharmaceuticals Inc.,False,True,False,headings,7936,manufacturing only
+213260_2023_Orig1s000OtherActionLtrs.pdf,2020-10-16,CMP Development LLC,False,True,True,headings,11527,manufacturing only
+213378Orig1Orig2s000OtherActionLtrs.pdf,2020-11-13,"Alkermes, Inc.",False,True,False,headings,7998,manufacturing only
+213426_2022_Orig1s000OtherActionLtrs.pdf,2020-06-15,"Esteve Pharmaceuticals, S.A.",False,True,False,headings,12553,manufacturing only
+213478_2022_Orig1s000OtherActionLtrs.pdf,2020-08-13,"Nobelpharma Co., Ltd.",False,True,False,headings,8567,manufacturing only
+213586_2024_Orig1s000OtherActionLtrs.pdf,2022-04-15,"Teva Neuroscience, Inc.",True,False,False,headings,12812,clinical
+213593_2023_Orig1s000OtherActionLtrs.pdf,2021-01-28,"Azurity Pharmaceuticals, Inc.",True,True,False,headings,12825,clinical
+213645_2022_Orig1s000OtherActionLtrs.pdf,2021-04-29,Baxter Healthcare Corporation,False,False,True,headings,9553,other / unclear
+213895_2022_Orig1s000OtherActionLtrs.pdf,2020-03-20,"Xellia Pharmaceuticals, ApS",False,True,False,body phrases,6265,manufacturing only
+213931_2024_Orig1s000OtherActionLtrs.pdf,2021-07-28,"Ardelyx, Inc.",True,False,False,headings,12966,clinical
+213953_2022_Orig1s000OtherActionLtrs.pdf,2021-10-22,"Marius Pharmaceuticals, LLC",True,False,True,headings,10109,clinical
+213972_2024_Orig1s000OtherActionLtrs.pdf,2021-07-23,lterum Therapeutics U.S. Ltd.,True,False,False,body phrases,12166,clinical
+213976_2024_Orig1s000OtherActionLtrs.pdf,2021-12-17,"Takeda Pharmaceuticals U.S.A., Inc.",True,False,False,body phrases,15596,clinical
+214012_2022_Orig1s000OtherActionLtrs.pdf,2020-12-18,Novartis Pharmaceuticals Corporation,False,True,False,headings,7072,manufacturing only
+214273_2023_Orig1s000OtherActionLtrs.pdf,2021-05-28,"Azurity Pharmaceuticals, Inc.",False,True,False,headings,8323,manufacturing only
+214324_2022_Orig1s000OtherActionLtrs.pdf,2021-10-15,United Therapeutics Corp.,False,True,False,headings,7440,manufacturing only
+214375_2023_Orig1s000OtherActionLtrs.pdf,2021-10-05,Polarean Inc.,False,True,False,headings,9937,manufacturing only
+214410Orig2s000OtherActionLtrs.pdf,2020-11-23,"Genentech, Incorporated",False,False,False,none found,9216,other / unclear
+214429_2021_Orig1s000OtherActionLtrs.pdf,2020-11-12,sanofi-aventis U.S. LLC,False,False,False,none found,7404,other / unclear
+214439_2022_Orig1s000OtherActionLtrs.pdf,2021-04-22,CMP Development LLC,False,True,False,headings,8930,manufacturing only
+214520_2023_Orig1s000OtherActionLtrs.pdf,2021-02-26,CorMedix Inc.,False,True,False,headings,10301,manufacturing only
+214520_2023_Orig1s000OtherActionLtrs.pdf,2022-08-04,CorMedix Inc.,False,True,False,headings,10121,manufacturing only
+214522_2023_Orig1s000OtherActionLtrs.pdf,2021-02-23,CMP Development LLC,False,True,False,headings,8051,manufacturing only
+214581_2022_Orig1s000OtherActionLtrs.pdf,2021-02-12,Novitium Pharma LLC,False,True,True,headings,6740,manufacturing only
+214628_2022_Orig1s000OtherActionLtrs.pdf,2021-06-14,"Nevakar, Inc.",False,True,False,headings,6114,manufacturing only
+214697_2025_Orig1s000OtherActionLtrs.pdf,2023-09-19,"ARS Pharmaceuticals, Inc.",True,True,True,headings,15362,clinical
+214759_2025_Orig1s000OtherActionLtrs.pdf,2021-07-30,medac Gesellschaft fur klinische Spezialpraparate mbH,True,False,True,headings,11158,clinical
+214860_2023_Orig1s000OtherActionLtrs.pdf,2022-06-15,Acer Therapeutics Inc.,False,True,True,headings,10062,manufacturing only
+214927_2024_Orig1s000OtherActionLtrs.pdf,2021-06-17,Orphazyme A/S,True,False,False,body phrases,24388,clinical
+214952_2024_Orig1s000OtherActionLtrs.pdf,2021-08-05,LLC,False,True,False,headings,8487,manufacturing only
+214952_2024_Orig1s000OtherActionLtrs.pdf,2022-04-28,CMP Development LLC,False,True,False,headings,6767,manufacturing only
+215000_2022_Orig1s000OtherActionLtrs.pdf,2021-04-30,"Accord Healthcare, Inc.",False,True,False,headings,6285,manufacturing only
+215040_2024_Orig1s000OtherActionLtrs.pdf,2023-05-05,Galephar Pharmaceutical Research Inc.,True,False,False,headings,10731,clinical
+215064_2024_Orig1s000OtherActionLtrs.pdf,2022-02-26,Amryt Pharmaceuticals DAC,True,False,False,headings,6883,clinical
+215092_2022_Orig1s000OtherActionLtrs.pdf,2021-11-09,"Santen, Inc.",False,True,False,body phrases,11205,manufacturing only
+215151_2024_Orig1s000OtherActionLtrs.pdf,2023-02-07,"Phathom Pharmaceuticals, Inc.",False,True,False,body phrases,9148,manufacturing only
+215179_2024_Orig1s000OtherActionLtrs.pdf,2021-06-24,Shilpa Medicare Limited,False,True,False,headings,6684,manufacturing only
+215179_2024_Orig1s000OtherActionLtrs.pdf,2022-04-14,Shilpa Medicare Limited,False,True,False,headings,7054,manufacturing only
+215192_2024_Orig1s000OtherActionLtrs.pdf,2022-03-29,"Akebia Therapeutics, Inc.",True,False,False,headings,15098,clinical
+215212_2024_Orig1s000OtherActionLtrs.pdf,2021-09-14,HQ Specialty Pharma Corporation,True,True,True,headings,9827,clinical
+215320_2024_Orig1s000OtherActionLtrs.pdf,2022-06-30,AFT Pharmaceuticals Ltd.,False,False,True,headings,11980,other / unclear
+215344_2024_Orig1s000OtherActionLtrs.pdf,2022-06-06,"Braintree Laboratories, Inc.",False,True,False,headings,7964,manufacturing only
+215352_2023_Orig1s000OtherActionLtrs.pdf,2021-10-22,"Eyenovia, Inc.",False,True,False,body phrases,14491,manufacturing only
+215559_2023_Orig1s000OtherActionLtrs.pdf,2022-12-23,lpsen Biopharmaceuticals Inc.,True,False,False,body phrases,20479,clinical
+215721_2024_Orig1s000OtherActionLtrs.pdf,2023-01-13,"Almatica Pharma, LLC",False,True,False,headings,6993,manufacturing only
+"215973,215974Orig1s000OtherActionLtrs.pdf",2022-02-28,"Gilead Sciences, Inc.",True,True,False,headings,11138,clinical
+216190Orig1s000OtherActionLtrs.pdf,2024-03-29,Fidelity BioPharma Co.,False,True,True,headings,7931,manufacturing only
+216482_2024_Orig1s000OtherActionLtrs.pdf,2023-01-06,Liqmeds Worldwide Limited,False,False,False,none found,8026,other / unclear
+216490_2024_Orig1s000OtherActionLtrs.pdf,2023-04-28,Ascendis Pharma Bone Diseases A/S,False,True,True,headings,16902,manufacturing only
+216686_2023_Orig1s000OtherActionLtrs.pdf,2022-10-19,Spes Pharmaceuticals Inc.,False,True,False,headings,10084,manufacturing only
+216962_2025_Orig1s000OtherActionLtrs.pdf,2023-03-17,AbbVie Inc.,True,False,True,headings,32802,clinical
+216962_2025_Orig1s000OtherActionLtrs.pdf,2024-06-18,AbbVie Inc.,False,True,False,headings,11574,manufacturing only
+217186Orig1s000OtherActionLtrs.pdf,2023-06-30,"Impax Laboratories, LLC",False,False,False,none found,9631,other / unclear
+217202_2024_Orig1s000OtherActionLtrs.pdf,2023-05-31,AOP Orphan Pharmaceuticals GmbH,False,True,False,headings,9521,manufacturing only
+217225-s001_OtherActionLtrs.pdf,2024-11-15,"Astellas Pharma US, Inc",True,False,False,body phrases,6940,clinical
+217347_2024_Orig1s000OtherActionLtrs.pdf,2023-09-22,Botanix SB Inc.,False,False,True,headings,8882,other / unclear
+218772_2025_Orig1s000OtherActionLtrs.pdf,2024-08-19,Scienture Inc.,False,True,False,headings,6579,manufacturing only
+219122Orig1s000OtherActionLtrs.pdf,2024-11-04,"Azurity Pharmaceuticals, Inc.",False,True,False,headings,8160,manufacturing only
+761039_2018_Orig1s000OtherActionLtrs.pdf,2017-06-09,"Coherus BioSciences, Inc.",False,True,True,headings,19874,manufacturing only
+761045_2019_Orig1s000OtherActionLtrs.pdf,2016-06-24,Sandoz Inc.,False,True,True,headings,12282,manufacturing only
+761062_2019_Orig1s000OtherActionLtrs.pdf,2017-07-13,Amgen Inc.,True,False,False,body phrases,8797,clinical
+761066_2019_Orig1s000OtherActionLtrs.pdf,2018-03-23,"Samsung Bioepis Co., Ltd.",False,True,False,headings,19035,manufacturing only
+761073_2019_Orig1s000OtherActionLtrs.pdf,2018-05-25,Amgen Inc.,False,True,False,headings,7920,manufacturing only
+761081_2019_Orig1s000OtherActionLtrs.pdf,2018-04-20,Pfizer Inc.,False,True,False,headings,21993,manufacturing only
+761082_2022_Orig1s000OtherActionLtrs.pdf,2018-05-10,"Adello Biologics, LLC",False,True,False,headings,42462,manufacturing only
+761082_2022_Orig1s000OtherActionLtrs.pdf,2019-06-11,"Kashiv BioSciences, LLC",False,True,False,body phrases,23696,manufacturing only
+761082_2022_Orig1s000OtherActionLtrs.pdf,2020-12-22,"Kashiv BioSciences, LLC",False,True,False,headings,18022,manufacturing only
+761082_2022_Orig1s000OtherActionLtrs.pdf,2021-08-02,"Kashiv BioSciences, LLC",False,True,False,headings,11161,manufacturing only
+761084_2022_Orig1s000OtherActionLtrs.pdf,2021-08-11,"Kashiv BioSciences, LLC",False,True,True,headings,23856,manufacturing only
+761085_2019_Orig1s000OtherActionLtrs.pdf,2018-05-15,"Evolus, Inc.",False,True,False,headings,18312,manufacturing only
+761088_2018_Orig1s000OtherActionLtrs.pdf,2018-02-28,"CELLTRION, Inc.",True,True,False,headings,15731,clinical
+761091_2018_Orig1s000OtherActionLtrs.pdf,2018-03-30,"CELLTRION, Inc.",False,True,True,headings,11830,manufacturing only
+761115_2020_Orig1s000OtherActionLtrs.pdf,2019-01-17,"Immunomedics, Inc",False,True,True,headings,13064,manufacturing only
+761126_2025_Orig1s000OtherActionLtrs.pdf,2019-09-24,"Tanvex BioPharma USA, Inc.",True,True,True,headings,31649,clinical
+761126_2025_Orig1s000OtherActionLtrs.pdf,2021-05-20,"Tanvex BioPharma USA, Inc.",False,True,False,headings,11678,manufacturing only
+761126_2025_Orig1s000OtherActionLtrs.pdf,2023-02-14,"Tanvex BioPharma USA, Inc.",False,True,False,headings,7374,manufacturing only
+761127_2022_Orig1s000OtherActionLtrs.pdf,2021-10-14,"Revance Therapeutics, Inc.",False,True,False,headings,7079,manufacturing only
+761133_2024_Orig1s000OtherActionLtrs.pdf,2019-12-17,"Takeda Pharmaceuticals, U.S.A., Inc.",False,True,True,headings,18344,manufacturing only
+761148_2022_Orig1s000OtherActionLtrs.pdf,2021-08-03,"Spectrum Pharmaceuticals, Inc.",False,True,False,headings,7141,manufacturing only
+761151_2023_Orig1s000OtherActionLtrs.pdf,2022-05-12,"UGB, Inc.",False,True,False,headings,5469,manufacturing only
+761161_2023_Orig1s000OtherActionLtrs.pdf,2021-04-27,Chiesi USA,False,True,False,body phrases,13014,manufacturing only
+761164_2022_Orig1s000OtherActionLtrs.pdf,2020-11-13,"Bioverativ USA, Inc.",False,True,False,headings,6972,manufacturing only
+761166_2021_Orig1s000OtherActionLtrs.pdf,2021-03-12,PharmaEssentia Corporation,False,True,True,headings,8767,manufacturing only
+761180_2022_Orig1s000OtherActionLtrs.pdf,2021-04-23,LEO Pharma A/S,False,True,False,headings,8942,manufacturing only
+761183_2023_Orig1s000OtherActionLtrs.pdf,2021-07-02,"Provention Bio, Inc.",True,True,True,headings,14473,clinical
+761184_2023_Orig1s000OtherActionLtrs.pdf,2022-01-21,Pfizer Ireland Pharmaceuticals,False,True,False,headings,11890,manufacturing only
+761192_2023_Orig1s000OtherActionLtrs.pdf,2021-06-25,"MediWound, Ltd.",False,True,True,headings,29850,manufacturing only
+761198_2024_Orig1s000OtherActionLtrs.pdf,2021-11-19,Bio-Thera Solutions Ltd.,False,True,True,headings,13541,manufacturing only
+761215Orig2s000OtherActionLtrs.pdf,2021-12-17,Eli Lilly and Company,False,False,False,none found,8902,other / unclear
+761219_2023_Orig1s000OtherActionLtrs.pdf,2021-11-24,"Celitrion, Inc.",False,True,True,headings,9702,manufacturing only
+761219_2023_Orig1s000OtherActionLtrs.pdf,2022-11-23,"Celitrion, Inc.",False,True,False,headings,7600,manufacturing only
+761225_2024_Orig1s000OtherActionLtrs.pdf,2022-03-31,"Hugel, Inc",False,True,False,headings,7831,manufacturing only
+761225_2024_Orig1s000OtherActionLtrs.pdf,2023-04-12,"Hugel, Inc",False,True,False,headings,6958,manufacturing only
+761240_2023_Orig1s000OtherActionLtrs.pdf,2022-04-29,"Coherus BioSciences, Inc.",True,True,True,headings,15832,clinical
+761248_2024_Orig1s000OtherActionLtrs.pdf,2023-01-18,Eli Lilly and Company,True,True,False,headings,11384,clinical
+761258_2025_Orig1s000OtherActionLtrs.pdf,2024-01-19,"Akeso Biopharma Co., Ltd.",True,True,False,headings,11529,clinical
+761275_2024_Orig1s000OtherActionLtrs.pdf,2023-05-31,"Fresenius Kabi USA, LLC",False,True,False,headings,7604,manufacturing only
+761279_2023_Orig1s000OtherActionLtrs.pdf,2023-03-30,Eli Lilly and Company,False,True,False,headings,8966,manufacturing only
+761297_2025_Orig1s000OtherActionLtrs.pdf,2023-12-15,"Checkpoint Therapeutics, Incorporated",False,True,False,headings,8427,manufacturing only
+761299_2024_Orig1s000OtherActionLtrs.pdf,2022-12-20,"Alvotech USA, Inc.",False,True,False,headings,7201,manufacturing only
+761299_2024_Orig1s000OtherActionLtrs.pdf,2023-06-28,"Alvotech USA, Inc.",False,True,False,headings,7119,manufacturing only
+761306_2024_Orig1s000OtherActionLtrs.pdf,2023-09-28,Eli Lilly and Company,False,True,False,headings,9192,manufacturing only
+761312Orig1s000OtherActionLtrs.pdf,2023-07-28,"Citius Pharmaceuticals, Inc.",False,True,False,headings,8609,manufacturing only
+761315_2025_Orig1s000OtherActionLtrs.pdf,2023-04-24,Novo Nordisk,True,True,True,headings,41058,clinical
+761338Orig1Orig2s000OtherActionLtrs.pdf,2024-09-30,Celltrion Inc.,False,True,False,headings,13388,manufacturing only
+761343_2024_Orig1s000OtherActionLtrs.pdf,2023-10-11,Alvotech USA Inc.,False,True,False,headings,8977,manufacturing only
+761355_2024_Orig1s000OtherActionLtrs.pdf,2023-06-27,"Regeneron Pharmaceuticals, Inc.",False,True,False,body phrases,4306,manufacturing only
+761365_2024_Orig1s000OtherActionLtrs.pdf,2024-01-04,"Astellas Pharma US, Inc.",False,True,False,headings,8338,manufacturing only
+761367Orig1s000OtherActionLtrs.pdf,2024-10-07,CSL Behring LLC,False,True,True,headings,14291,manufacturing only
+CRL_BLA125706_20230801.pdf,2023-08-01,"Mesoblast, Inc.",True,True,False,headings,17845,clinical
+CRL_BLA125713_20200803.pdf,2020-08-03,DBV Technologies S.A.,True,True,False,headings,13628,clinical
+CRL_BLA125734_20210818.pdf,2021-08-18,CellTrans Inc.,False,True,False,headings,9866,manufacturing only
+CRL_BLA125743_20220225.pdf,2022-02-25,Green Cross Corporation,False,True,False,headings,7195,manufacturing only
+CRL_BLA125745_20250115.pdf,2025-01-15,"Atara Biotherapeutics, Inc.",False,True,False,headings,2711,manufacturing only
+CRL_BLA125745_20260109.pdf,2026-01-09,Pierre Fabre Pharmaceuticals Inc.,True,True,False,headings,9751,clinical
+CRL_BLA125764_20230120.pdf,2023-01-20,"StemCyte, Inc.",False,True,False,headings,33830,manufacturing only
+CRL_BLA125806_20240614.pdf,2024-06-14,"Rocket Pharmaceuticals, Inc.",False,True,False,headings,3762,manufacturing only
+CRL_BLA125807_20240416.pdf,2024-04-16,"Abeona Therapeutics, Inc.",False,True,False,headings,16142,manufacturing only
+CRL_BLA125827_20250721.pdf,2025-07-21,"Replimune, Inc.",True,True,False,headings,5157,clinical
+CRL_BLA125827_20260410.pdf,2026-04-10,"Replimune, Inc.",True,False,False,headings,17671,clinical
+CRL_BLA125840_20260207.pdf,2026-02-07,"REGENXBIO, Inc.",True,False,False,body phrases,17738,clinical
+CRL_BLA125842_20250709.pdf,2025-07-09,"Capricor, Inc.",True,True,False,headings,6268,clinical
+CRL_BLA125845_20250707.pdf,2025-07-07,Ultragenyx Pharmaceutical Inc.,True,True,False,headings,6849,clinical
+CRL_BLA761027_20250626.pdf,2025-06-26,Accord BioPharma Inc.,False,True,False,headings,7267,manufacturing only
+CRL_BLA761147_20240405.pdf,2024-04-05,Accord BioPharma Inc.,False,True,False,headings,6989,manufacturing only
+CRL_BLA761147_20241029.pdf,2024-10-29,Accord BioPharma Inc.,False,True,False,headings,7023,manufacturing only
+CRL_BLA761147_20250805.pdf,2025-08-05,"Accord BioPharma, Inc.",False,True,False,headings,6868,manufacturing only
+CRL_BLA761152_20211015.pdf,2021-10-15,Omeros Corporation,True,True,True,headings,17935,clinical
+CRL_BLA761187_20240419.pdf,2024-04-19,Xbrane Biopharma AB,False,True,False,headings,9129,manufacturing only
+CRL_BLA761211_20250806.pdf,2025-08-06,Immedica Pharma AB,True,True,True,headings,11208,clinical
+CRL_BLA761212_20241114.pdf,2024-11-14,Lupin Limited (Biotech Division),False,True,False,headings,6667,manufacturing only
+CRL_BLA761253_20260227.pdf,2026-02-27,Ferring Pharmaceuticals Inc.,False,True,False,headings,6662,manufacturing only
+CRL_BLA761266_20250103.pdf,2025-01-03,"Tanvex BioPharma USA, Inc.",False,True,False,headings,8324,manufacturing only
+CRL_BLA761266_20260623_Redacted.pdf,2026-06-23,"Tanvex BioPharma USA, Inc.",False,True,False,headings,6982,manufacturing only
+CRL_BLA761271_20241205.pdf,2024-12-05,Sandoz Inc.,False,True,False,headings,7403,manufacturing only
+CRL_BLA761271_20251209.pdf,2025-12-09,Sandoz Inc.,False,True,False,headings,7322,manufacturing only
+CRL_BLA761290_20250131.pdf,2025-01-31,"SFJ Pharmaceuticals, Inc.",False,True,False,headings,7485,manufacturing only
+CRL_BLA761303Original1_20240322.pdf,2024-03-22,"Regeneron Pharmaceuticals, Inc.",True,True,False,headings,8291,clinical
+CRL_BLA761303Original2_20240322.pdf,2024-03-22,"Regeneron Pharmaceuticals, Inc.",True,True,False,headings,8119,clinical
+CRL_BLA761303_20250730.pdf,2025-07-30,"Regeneron Pharmaceuticals, Inc.",False,True,False,headings,8700,manufacturing only
+CRL_BLA761308_20240516.pdf,2024-05-16,"Jiangsu Hengrui Pharmaceuticals Co., Ltd.",True,True,False,headings,6556,clinical
+CRL_BLA761308_20250320.pdf,2025-03-20,"Jiangsu Hengrui Pharmaceuticals Co., Ltd",False,True,False,headings,7339,manufacturing only
+CRL_BLA761308_20260709_Redacted.pdf,2026-07-09,"Jiangsu Hengrui Pharmaceuticals Co., Ltd.",False,False,False,none found,6248,other / unclear
+CRL_BLA761311_20230929_Redacted.pdf,2023-09-29,"Galderma R&D, LLC",False,True,False,headings,10599,manufacturing only
+CRL_BLA761311_20260629_Redacted.pdf,2026-06-29,Ipsen Biopharm Ltd.,False,True,False,headings,7919,manufacturing only
+CRL_BLA761320_20250827.pdf,2025-08-27,"Outlook Therapeutics, Inc.",True,False,False,body phrases,6845,clinical
+CRL_BLA761320_20251230.pdf,2025-12-30,"Outlook Therapeutics, Inc.",True,False,False,body phrases,7045,clinical
+CRL_BLA761326_20240710.pdf,2024-07-10,Novo Nordisk Inc.,True,True,False,headings,11756,clinical
+CRL_BLA761356_20240412.pdf,2024-04-12,Gan & Lee Pharmaceuticals,False,True,False,headings,8058,manufacturing only
+CRL_BLA761357_20240326.pdf,2024-03-26,Gan & Lee Pharmaceuticals,False,True,False,headings,8460,manufacturing only
+CRL_BLA761366_20240626.pdf,2024-06-26,"Daiichi Sankyo, Inc.",True,True,False,headings,7750,clinical
+CRL_BLA761376_20240419.pdf,2024-04-19,Dr. Reddy’s Laboratories SA,False,True,False,headings,7764,manufacturing only
+CRL_BLA761376_20251016.pdf,2025-10-16,Dr. Reddy’s Laboratories SA,False,True,False,headings,7236,manufacturing only
+CRL_BLA761377_20240627.pdf,2024-06-27,"CELLTRION, Inc.",False,True,False,headings,10097,manufacturing only
+CRL_BLA761377_20250326.pdf,2025-03-26,"CELLTRION, Inc.",False,True,False,headings,8493,manufacturing only
+CRL_BLA761385_20250730.pdf,2025-07-30,"Teva Pharmaceuticals, Inc.",False,True,False,headings,9679,manufacturing only
+CRL_BLA761393_20250311.pdf,2025-03-11,Seikagaku Corporation,False,True,False,headings,6838,manufacturing only
+CRL_BLA761400_20240820.pdf,2024-08-20,"Regeneron Pharmaceuticals, Inc.",False,True,False,headings,9515,manufacturing only
+CRL_BLA761401_20260410.pdf,2026-04-10,Telix Pharmaceuticals (US) Inc.,False,True,True,headings,10439,manufacturing only
+CRL_BLA761403_20260226.pdf,2026-02-26,"Amphastar Pharmaceuticals, Inc.",False,True,True,headings,8646,manufacturing only
+CRL_BLA761424_20250313.pdf,2025-03-13,Accord BioPharma Inc.,False,True,False,headings,9727,manufacturing only
+CRL_BLA761427_20251212.pdf,2025-12-12,"LIB Therapeutics, Inc.",True,False,False,headings,7655,clinical
+CRL_BLA761433_20241213.pdf,2024-12-13,"Janssen Biotech, Inc.",False,True,True,headings,8871,manufacturing only
+CRL_BLA761435_20251124.pdf,2025-11-24,Alvotech USA Inc.,False,True,False,headings,6973,manufacturing only
+CRL_BLA761438_20260626_Redacted.pdf,2026-06-26,Swedish Orphan Biovitrum AB (publ),False,True,False,headings,12101,manufacturing only
+CRL_BLA761440_20251023.pdf,2025-10-23,GlaxoSmithKline LLC,True,False,False,body phrases,7265,clinical
+CRL_BLA761451_20251010.pdf,2025-10-10,AstraZeneca Pharmaceuticals LP,True,False,False,headings,3930,clinical
+CRL_BLA761458_20251216.pdf,2025-12-16,GlaxoSmithKline LLC,True,False,False,headings,9364,clinical
+CRL_BLA761459_20260422.pdf,2026-04-22,AbbVie Inc.,False,True,False,headings,7499,manufacturing only
+CRL_BLA761461_20251126.pdf,2025-11-26,Alvotech USA Inc.,False,True,False,headings,7013,manufacturing only
+CRL_BLA761462_20251031.pdf,2025-10-31,Alvotech USA Inc.,False,True,False,headings,8711,manufacturing only
+CRL_BLA761463_20250922.pdf,2025-09-22,"Scholar Rock, Inc.",False,True,False,headings,10773,manufacturing only
+CRL_BLA761471_20251230.pdf,2025-12-30,"Dr. Reddy’s Laboratories, Inc.",False,True,False,headings,9562,manufacturing only
+CRL_NDA 217711_20250827.pdf,2025-08-27,"Vyluma, Inc.",True,True,False,headings,10419,clinical
+CRL_NDA022377_20090515.pdf,2009-05-15,"King Pharmaceuticals, Inc.",False,False,False,none found,8828,other / unclear
+CRL_NDA202293_20120117.pdf,2012-01-17,Bristol-Myers Squibb,True,False,False,headings,15728,clinical
+CRL_NDA202971_20120726.pdf,2012-07-26,"Otsuka Pharmaceutical Company, Ltd.",False,True,False,headings,4120,manufacturing only
+CRL_NDA203202_20120328.pdf,2012-03-28,"Chelsea Therapeutics, Inc.",True,True,True,headings,13203,clinical
+CRL_NDA203856_20130503.pdf,2013-05-03,"Roxane Laboratories, Inc.",False,True,False,headings,5323,manufacturing only
+CRL_NDA204569_20130628.pdf,2013-06-28,"Merck & Co., Inc.",True,False,False,headings,13551,clinical
+CRL_NDA205508_20250728.pdf,2025-07-28,Heritage Pharmaceuticals Inc. d/b/a/ Avet Pharmaceuticals Inc.,False,True,False,headings,8487,manufacturing only
+CRL_NDA208082_20160527.pdf,2016-05-27,"Teva Pharmaceuticals, Inc.",False,True,True,headings,12362,manufacturing only
+CRL_NDA209531_20250922.pdf,2025-09-22,"Biogen, Inc.",False,True,True,headings,8768,manufacturing only
+CRL_NDA210168_20240322.pdf,2024-03-22,"Cipla USA, Inc.",False,True,False,headings,2597,manufacturing only
+CRL_NDA210168_20250620.pdf,2025-06-20,"Cipla USA, Inc.",False,True,False,headings,3339,manufacturing only
+CRL_NDA210862_20251104.pdf,2025-11-04,"Biohaven Therapeutics, Ltd.",True,False,True,headings,19672,clinical
+CRL_NDA210934_20241220.pdf,2024-12-20,"Lexicon Pharmaceuticals, Inc.",True,False,False,headings,12983,clinical
+CRL_NDA211241_20250930.pdf,2025-09-30,"Sentynl Therapeutics, Inc.",False,True,False,headings,8481,manufacturing only
+CRL_NDA212271_20241211.pdf,2024-12-11,Meitheal Pharmaceuticals Inc.,False,True,False,headings,7604,manufacturing only
+CRL_NDA214315_20240125.pdf,2024-01-25,"Defender Pharmaceuticals, Inc",False,True,True,headings,10024,manufacturing only
+CRL_NDA214610_20241211.pdf,2024-12-11,"Fresenius Kabi USA, LLC",False,False,True,headings,6496,other / unclear
+CRL_NDA214610_20260227.pdf,2026-02-27,"Fresenius Kabi USA, LLC",False,True,True,headings,7537,manufacturing only
+CRL_NDA215029_20240711.pdf,2024-07-11,"MEDRx USA, Inc.",False,False,True,headings,6062,other / unclear
+CRL_NDA215244_20250515.pdf,2025-05-15,Stealth BioTherapeutics Inc.,False,True,False,headings,21212,manufacturing only
+CRL_NDA215291_20240117.pdf,2024-01-17,BendaRx USA Corporation,True,False,True,headings,7595,clinical
+CRL_NDA215455_20240808.pdf,2024-08-08,Lykos Therapeutics,True,False,False,body phrases,23360,clinical
+CRL_NDA215644_20241025.pdf,2024-10-25,Sun Pharmaceutical Industries Limited,False,True,False,headings,8074,manufacturing only
+CRL_NDA215644_20250625.pdf,2025-06-25,Sun Pharmaceutical Industries Limited,False,True,False,headings,7858,manufacturing only
+CRL_NDA215749_20240307.pdf,2024-03-07,Accord Healthcare Inc.,False,True,False,body phrases,6045,manufacturing only
+CRL_NDA215818_20250425.pdf,2025-04-25,"Fresenius Kabi USA, LLC",False,True,True,headings,6595,manufacturing only
+CRL_NDA215818_20260227.pdf,2026-02-27,"Fresenius Kabi USA, LLC",False,True,True,headings,7467,manufacturing only
+CRL_NDA216195_20240725.pdf,2024-07-25,Xspray Pharma AB,True,True,False,headings,9024,clinical
+CRL_NDA216195_20251007.pdf,2025-10-07,Xspray Pharma AB,True,True,False,headings,10323,clinical
+CRL_NDA216442_20250402.pdf,2025-04-02,"Aldeyra Therapeutics, Inc.",True,False,False,body phrases,6548,clinical
+CRL_NDA216442_20260316.pdf,2026-03-16,"Aldeyra Therapeutics, Inc.",True,False,False,body phrases,5113,clinical
+CRL_NDA216586_20240516.pdf,2024-05-16,"Elevar Therapeutics, Inc.",False,False,False,none found,6152,other / unclear
+CRL_NDA216586_20250320.pdf,2025-03-20,"Elevar Therapeutics, Inc.",False,False,False,none found,4380,other / unclear
+CRL_NDA216586_20260709_Redacted.pdf,2026-07-09,Elevar Therapeutics Inc.,False,True,False,headings,6891,manufacturing only
+CRL_NDA216900_20260626_Redacted.pdf,2026-06-26,"Evergreen Theragnostics, Inc.",False,True,False,headings,5102,manufacturing only
+CRL_NDA216987_20240510.pdf,2024-05-10,Accord Healthcare Inc.,False,True,False,headings,6252,manufacturing only
+CRL_NDA216987_20251106.pdf,2025-11-06,Accord Healthcare Inc.,False,True,False,headings,8826,manufacturing only
+CRL_NDA217002_20240226.pdf,2024-02-26,"Minerva Neurosciences, Inc",True,True,True,headings,22422,clinical
+CRL_NDA217294_20240112.pdf,2024-01-12,"SQ Innovation, Inc.",False,True,False,headings,6984,manufacturing only
+CRL_NDA217338_20240726.pdf,2024-07-26,RB Health (US) LLC,True,False,False,headings,7982,clinical
+CRL_NDA217363_20260515_Redacted.pdf,2026-05-15,"Ocuvex Therapeutics, Inc.",False,True,False,headings,5667,manufacturing only
+CRL_NDA217379_20240614.pdf,2024-06-14,"Nanocopoeia, LLC",False,True,True,headings,8404,manufacturing only
+CRL_NDA217382_20250602.pdf,2025-06-02,ResQ Pharma,True,True,True,headings,21955,clinical
+CRL_NDA217433_20240715.pdf,2024-07-15,Orexo AB,False,True,True,headings,8549,manufacturing only
+CRL_NDA217556_20240222.pdf,2024-02-22,"Venatorx Pharmaceuticals, Inc.",False,True,True,headings,10451,manufacturing only
+CRL_NDA217644_20260604_Redacted.pdf,2026-06-04,Xspray Pharma AB,False,True,True,headings,9848,manufacturing only
+CRL_NDA217719_20250310.pdf,2025-03-10,"Laurus Generics, Inc.",False,True,False,headings,3409,manufacturing only
+CRL_NDA217724_20241008.pdf,2024-10-08,"Zealand Pharma US, Inc.",False,True,False,headings,12863,manufacturing only
+CRL_NDA218026_20240816.pdf,2024-08-16,"Antares Pharma, Inc.",False,False,False,none found,7560,other / unclear
+CRL_NDA218223_20240308.pdf,2024-03-08,Mapi Pharma Ltd.,True,True,True,headings,25601,clinical
+CRL_NDA218258_20240123.pdf,2024-01-23,"Hikma Pharmaceuticals USA, Inc.",True,True,True,headings,12299,clinical
+CRL_NDA218317_20240524.pdf,2024-05-24,"NeuroDerm, Ltd.",False,True,True,headings,9841,manufacturing only
+CRL_NDA218317_20251021.pdf,2025-10-21,"NeuroDerm, Ltd.",False,True,True,headings,7169,manufacturing only
+CRL_NDA218345_20240701.pdf,2024-07-01,"Amneal EU, Ltd.",False,True,True,headings,5893,manufacturing only
+CRL_NDA218345_20250402.pdf,2025-04-02,"Amneal EU, Limited",False,True,False,headings,6835,manufacturing only
+CRL_NDA218353_20250425.pdf,2025-04-25,University of California San Francisco,True,False,False,headings,7056,clinical
+CRL_NDA218408_20240327.pdf,2024-03-27,Baxter Healthcare Corporation,False,True,False,headings,6271,manufacturing only
+CRL_NDA218470_20240130.pdf,2024-01-30,Accord Healthcare Inc.,False,True,False,headings,5938,manufacturing only
+CRL_NDA218506_20240613.pdf,2024-06-13,Bayer HealthCare LLC,False,True,False,headings,6769,manufacturing only
+CRL_NDA218524_20240329.pdf,2024-03-29,Baxter Healthcare Corporation,False,True,False,headings,6937,manufacturing only
+CRL_NDA218528_20240125.pdf,2024-01-25,AFT Pharmaceuticals Ltd,True,True,False,headings,10048,clinical
+CRL_NDA218571_20250327.pdf,2025-03-27,"Milestone Pharmaceuticals USA, Inc.",False,True,False,headings,6879,manufacturing only
+CRL_NDA218592_20250425.pdf,2025-04-25,Telix Pharmaceuticals (US) Inc.,True,True,False,headings,7275,clinical
+CRL_NDA218600_20241021.pdf,2024-10-21,"Bridge Regulatory Affairs, LLC",False,True,False,headings,8886,manufacturing only
+CRL_NDA218600_20260610_Redacted.pdf,2026-06-10,"Bridge Regulatory Affairs, LLC",False,True,False,headings,6860,manufacturing only
+CRL_NDA218607_20250627.pdf,2025-06-27,Unicycive Therapeutics Inc.,False,True,False,headings,6941,manufacturing only
+CRL_NDA218607_20260629.pdf,2026-06-29,Unicycive Therapeutics Inc.,False,True,False,headings,7574,manufacturing only
+CRL_NDA218679_20250827.pdf,2025-08-27,Saol International Development Limited,False,False,True,headings,11114,other / unclear
+CRL_NDA218698_20240612.pdf,2024-06-12,XTM Consulting LLC,False,True,False,headings,5569,manufacturing only
+CRL_NDA218705_20260807.pdf,2026-08-07,ITM Solucin GmbH,False,True,False,headings,6712,manufacturing only
+CRL_NDA218762_20240417.pdf,2024-04-17,Accord Healthcare Inc.,False,True,False,headings,6233,manufacturing only
+CRL_NDA218762_20241205.pdf,2024-12-05,Accord Healthcare Inc.,False,True,False,headings,7869,manufacturing only
+CRL_NDA218828_20241219.pdf,2024-12-19,"Zealand Pharma US, Inc.",False,True,False,headings,20948,manufacturing only
+CRL_NDA218879_20250103.pdf,2025-01-03,"OWP Pharmaceuticals, Inc.",False,True,False,headings,7408,manufacturing only
+CRL_NDA218923_20241010.pdf,2024-10-10,"Conjupro Biotherapeutics, Inc.",True,True,False,headings,7210,clinical
+CRL_NDA218923_20250730.pdf,2025-07-30,Conjupro Biotherapeutics Inc.,True,True,False,headings,6785,clinical
+CRL_NDA218995_20260620_Redacted.pdf,2026-06-20,"Achieve Life Sciences, Inc.",False,True,False,headings,10587,manufacturing only
+CRL_NDA219029_20250529.pdf,2025-05-29,"Chemo Research, S.L.",True,False,False,body phrases,2432,clinical
+CRL_NDA219045_20241021.pdf,2024-10-21,Hikma Pharmaceuticals USA Inc.,True,False,False,headings,11505,clinical
+CRL_NDA219107_20260721.pdf,2026-07-21,Apiject Systems Corp.,False,True,True,headings,7971,manufacturing only
+CRL_NDA219112_20250117.pdf,2025-01-17,"Hospira, Inc.",False,True,True,headings,5242,manufacturing only
+CRL_NDA219195_20241127.pdf,2024-11-27,"Applied Therapeutics, Inc.",True,False,False,body phrases,14297,clinical
+CRL_NDA219357_20241223.pdf,2024-12-23,Hikma Pharmaceuticals USA Inc.,False,True,False,headings,5700,manufacturing only
+CRL_NDA219398_20260128.pdf,2026-01-28,Corcept Therapeutics,True,False,False,headings,14942,clinical
+CRL_NDA219624_20251223.pdf,2025-12-23,Genzyme Corporation,True,False,False,body phrases,23940,clinical
+CRL_NDA219694_20251022.pdf,2025-10-22,SYDNEXIS Inc.,True,False,False,headings,12073,clinical
+CRL_NDA219846_20251023.pdf,2025-10-23,"Shanghai Auzone Biological Technology Co., Ltd.",False,True,True,headings,6307,manufacturing only
+CRL_NDA219870_20260130.pdf,2026-01-30,Aquestive Therapeutics Inc.,True,False,True,headings,12508,clinical
+CRL_NDA220045_20260413_Redacted.pdf,2026-04-13,"Eagle Pharmaceuticals, Inc.",False,True,False,headings,8849,manufacturing only
+CRL_NDA220049_20250818.pdf,2025-08-18,"PTC Therapeutics, Inc.",True,True,True,headings,14405,clinical
+CRL_NDA220138_20260615_Redacted.pdf,2026-06-15,"Tris Pharma, Inc.",True,True,True,headings,11816,clinical
+CRL_NDA220140_20260305.pdf,2026-03-05,"Rosemont Pharmaceuticals Holdings, Inc.",False,True,False,headings,6077,manufacturing only
+CRL_NDA220184_20251222.pdf,2025-12-22,"MedicaSafe, Inc.",True,True,True,headings,17537,clinical
+CRL_NDA220283_20260529_Redacted.pdf,2026-05-29,"Cingulate Therapeutics, LLC",False,True,False,headings,7179,manufacturing only
+CRL_NDA220304_20260423_Redacted.pdf,2026-04-23,"Grace Therapeutics U.S., Inc.",False,True,True,headings,8011,manufacturing only
+CRL_NDA220544_20260702_Redacted.pdf,2026-07-02,Ascelia Pharma AB,True,True,False,headings,7667,clinical
+CRL_NDA220707_20260213.pdf,2026-02-13,"Disc Medicine, Inc.",True,False,False,headings,9626,clinical
+Pages from 214835Orig1s000_ORIGINAL_APPROVAL_PACKAGE.pdf,2021-09-24,"Laboratorios Farmaceuticos Rovi, S.A.",False,True,True,headings,15980,manufacturing only
+Pages from 214835Orig1s000_ORIGINAL_APPROVAL_PACKAGE.pdf,2022-07-15,"Laboratorios Farmaceuticos Rovi, S.A.",False,True,True,headings,11298,manufacturing only
+Pages from 214835Orig1s000_ORIGINAL_APPROVAL_PACKAGE.pdf,2023-07-27,"Laboratorios Farmacéuticos ROVI, S.A.",False,True,False,headings,7131,manufacturing only
+Pages from 761215Orig2s000.pdf,2021-12-17,Eli Lilly and Company,False,False,False,none found,8902,other / unclear

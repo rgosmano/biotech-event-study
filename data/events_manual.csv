@@ -1,0 +1,23 @@
+ticker,company,drug,event_date,outcome,notes
+BIIB,Biogen,Aduhelm (aducanumab),2021-06-07,approval,Accelerated approval for Alzheimer's; announced during market hours
+AMLX,Amylyx,Relyvrio,2022-09-29,approval,ALS
+AXSM,Axsome,Auvelity,2022-08-19,approval,Major depressive disorder; announced around Aug 18-19
+BIIB,Biogen,Leqembi (lecanemab),2023-01-06,approval,Accelerated approval; partnered with Eisai
+APLS,Apellis,Syfovre,2023-02-17,approval,Geographic atrophy
+KRYS,Krystal Biotech,Vyjuvek,2023-05-19,approval,Dystrophic epidermolysis bullosa gene therapy
+SRPT,Sarepta,Elevidys,2023-06-22,approval,Duchenne; label narrower than hoped (ages 4-5)
+ARDX,Ardelyx,Xphozah,2023-10-17,approval,Hyperphosphatemia in dialysis
+VRTX,Vertex,Casgevy,2023-12-08,approval,Sickle cell gene editing (with CRISPR Therapeutics)
+IOVA,Iovance,Amtagvi,2024-02-16,approval,Melanoma TIL therapy; announced Friday after close
+MDGL,Madrigal,Rezdiffra,2024-03-14,approval,First approved NASH/MASH drug
+GERN,Geron,Rytelo,2024-06-06,approval,Lower-risk MDS
+VRNA,Verona Pharma,Ohtuvayre,2024-06-26,approval,COPD; company later acquired so price data may be missing
+SAGE,Sage Therapeutics,Zurzuvae,2023-08-04,mixed,Approved for postpartum depression but CRL for major depression; Friday after close
+MESO,Mesoblast (ADR),Remestemcel-L,2020-10-01,crl,Pediatric GVHD
+FGEN,FibroGen,Roxadustat,2021-08-11,crl,Anemia in chronic kidney disease
+OTLK,Outlook Therapeutics,ONS-5010,2023-08-30,crl,Wet AMD; check exact date vs. 8-K filing
+ALDX,Aldeyra,Reproxalap,2023-11-27,crl,Dry eye disease
+APLT,Applied Therapeutics,Govorestat,2024-11-27,crl,Classic galactosemia
+ATRA,Atara Biotherapeutics,Tab-cel,2025-01-16,crl,EBV+ PTLD; third-party manufacturing issue
+CAPR,Capricor,Deramiocel,2025-07-11,crl,Duchenne cardiomyopathy
+REPL,Replimune,RP1 (vusolimogene),2025-07-22,crl,Advanced melanoma
