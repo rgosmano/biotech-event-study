@@ -5,8 +5,8 @@
 Outputs:
     docs/paper.tex                    LaTeX source. Compile with pdflatex, or upload to Overleaf.
     docs/paper_build/paper_overleaf.zip   paper.tex + figures, ready to upload to Overleaf.
-    docs/paper.pdf                    PDF printed from an HTML rendering by Microsoft Edge or Chrome
-                                      (skipped with a message if neither is installed).
+    docs/paper.pdf                    Typeset by pdflatex when LaTeX is installed (MiKTeX, TeX Live).
+                                      Otherwise printed from an HTML rendering by Edge or Chrome.
 
 docs/paper.md stays the single source: edit it (or re-run run.py and update its numbers),
 then run this again. Only the Markdown the paper uses is supported: headings, paragraphs,
@@ -122,7 +122,7 @@ def tex_table(header: list[str], rows: list[list[str]]) -> str:
     weight = []
     for k in range(n):
         longest = max([len(r[k]) for r in rows if k < len(r)] + [0])
-        weight.append(max(min(longest, 42), min(len(header[k]), 15), 5))
+        weight.append(max(min(longest, 42), min(len(header[k]), 15), 5) + 3)  # +3: room for padding
     total = sum(weight)
     spec = []
     for k in range(n):
@@ -157,7 +157,7 @@ def to_tex(blocks: list[tuple]) -> str:
             body.append("{\\small\n\\begin{verbatim}\n" + p + "\n\\end{verbatim}}")
         elif kind == "image":
             body.append("\n".join([r"\begin{figure}[H]", r"\centering",
-                                   rf"\includegraphics[width=0.92\linewidth]{{{p[1]}}}",
+                                   rf"\includegraphics[width=0.85\linewidth]{{{p[1]}}}",
                                    rf"\caption{{{tex_inline(p[0])}}}", r"\end{figure}"]))
         elif kind == "table":
             body.append(tex_table(*p))
@@ -176,6 +176,7 @@ def to_tex(blocks: list[tuple]) -> str:
 \graphicspath{{../output/}{figures/}{./}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6em}
+\setlength{\tabcolsep}{4pt}
 \setlist{itemsep=0.2em, topsep=0.3em}
 """
     head = (rf"\title{{{tex_inline(title)}{thanks}\\[0.4em]\large {tex_inline(subtitle)}}}" + "\n"
@@ -271,6 +272,26 @@ def print_pdf(html_file: Path, pdf_file: Path) -> bool:
     return pdf_file.exists()
 
 
+def latex_pdf(pdf_file: Path) -> bool:
+    """Compile docs/paper.tex with pdflatex, if a LaTeX installation can be found."""
+    local = Path.home() / "AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.exe"
+    engine = shutil.which("pdflatex") or (str(local) if local.exists() else None)
+    if not engine:
+        return False
+    out = BUILD / "latex"
+    out.mkdir(exist_ok=True)
+    for _ in range(2):  # twice, so PDF bookmarks and references settle
+        run = subprocess.run([engine, "-interaction=nonstopmode", "-halt-on-error",
+                              f"-output-directory={out}", "paper.tex"], cwd=DOCS, capture_output=True, timeout=600)
+    if run.returncode != 0 or not (out / "paper.pdf").exists():
+        print("pdflatex failed; see", out / "paper.log")
+        return False
+    shutil.copyfile(out / "paper.pdf", pdf_file)
+    log = (out / "paper.log").read_text(encoding="utf-8", errors="replace")
+    print(f"pdflatex: {log.count('Overfull')} overfull boxes, {log.count('LaTeX Warning')} warnings")
+    return True
+
+
 def main():
     blocks = parse((DOCS / "paper.md").read_text(encoding="utf-8"))
     BUILD.mkdir(exist_ok=True)
@@ -284,9 +305,9 @@ def main():
     html_file = BUILD / "paper.html"
     html_file.write_text(to_html(blocks, ROOT / "output"), encoding="utf-8")
     pdf = DOCS / "paper.pdf"
-    made = print_pdf(html_file, pdf)
+    how = "pdflatex" if latex_pdf(pdf) else "browser print" if print_pdf(html_file, pdf) else None
     print(f"docs/paper.tex ({len(tex):,} chars), {len(figures)} figures, Overleaf zip written"
-          + (f", docs/paper.pdf ({pdf.stat().st_size / 1024:.0f} KB)" if made else ""))
+          + (f", docs/paper.pdf via {how} ({pdf.stat().st_size / 1024:.0f} KB)" if how else ""))
 
 
 if __name__ == "__main__":
