@@ -164,7 +164,8 @@ def test_find_delisted_ciks_picks_the_filer_active_around_the_event():
         (root / "data").mkdir(); (root / "output").mkdir(); (sec / "submissions").mkdir(parents=True)
         # Two filers share the name: an old shell (CIK 1) and the real company (CIK 2).
         (sec / "cik-lookup-data.txt").write_text("OLDCO PHARMA INC:0000000001:\nOLDCO PHARMACEUTICALS INC.:0000000002:\n"
-                                                  "OTHER CO:0000000003:\n", encoding="latin-1")
+                                                  "OTHER CO:0000000003:\nSTATECO INC /DE/:0000000004:\n",
+                                                  encoding="latin-1")
 
         def sub(name, dates):
             n = len(dates)
@@ -185,6 +186,11 @@ def test_find_delisted_ciks_picks_the_filer_active_around_the_event():
         assert out.ticker.tolist() == ["OLDC"]               # only tickers missing from the current list
         assert int(out.cik.iloc[0]) == 2 and out.candidates.iloc[0] == 2
         assert out.filings_near_events.iloc[0] == 3
+        sd.SEC = sec
+        try:
+            assert sd._lookup_names({"STATECO"}) == {"STATECO": {4}}   # state tag in the SEC name
+        finally:
+            sd.SEC = old_sec
 
 
 if __name__ == "__main__":

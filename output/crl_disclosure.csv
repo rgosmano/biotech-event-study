@@ -1,4 +1,4 @@
 disclosure,n,mean_car,median_car,share_negative,share_within_5pct
-8-K or 6-K about the letter found,57,-0.27742700092162853,-0.24985982781931287,74%,19%
-"filings held, none mentions the letter",23,-0.05731326804560368,-0.04316427905680278,65%,43%
-company not in the SEC's current ticker list,25,-0.32392904181985116,-0.3080117761690244,92%,8%
+8-K or 6-K about the letter found,80,-0.29541677622813856,-0.2594352439040788,79%,15%
+"filings held, none mentions the letter",24,-0.06473743484457993,-0.04426680838163492,67%,42%
+no SEC filer found for the company,1,-0.042729728556985355,-0.042729728556985355,100%,100%

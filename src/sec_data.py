@@ -181,7 +181,7 @@ def _lookup_names(targets: set[str]) -> dict[str, set[int]]:
         for line in fh:
             parts = line.rstrip("\n").rsplit(":", 2)
             if len(parts) == 3 and parts[1].isdigit():
-                key = norm(parts[0])
+                key = norm(re.sub(r"/[A-Z]{2,3}/?", " ", parts[0]))  # "CELGENE CORP /DE/" -> "CELGENE"
                 if key in targets:
                     found.setdefault(key, set()).add(int(parts[1]))
     return found

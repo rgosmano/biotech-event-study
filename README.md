@@ -88,7 +88,7 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 ## What still needs doing
 
 1. **Check the hand-reviewed parts yourself.** One wrong ticker match (Evofem before 2018) was already found this way. Read `data/sponsor_aliases.csv` and spot-check ten rows against the companies' own history. Open ten rows of `output/results_by_event.csv` and confirm the date and the move against a news article or the company's 8-K.
-2. **Get SEC data for delisted companies.** SEC filings were searched only for companies in the SEC's current ticker list, so the 25 rejections at acquired or delisted companies have no 8-K timing or market cap. Their CIKs can be taken from CRSP or EDGAR company search.
+2. **Check `data/delisted_ciks.csv`.** SEC IDs for acquired and delisted companies are matched by name and by filing activity around each decision; all 59 were checked by eye on 2026-11-18. Celgene is still missing (its SEC name carries a state tag, now handled) and needs one more `python -m src.sec_data` run.
 3. **Use press-release timestamps.** 8-K acceptance times are now in (`src/announcements.py`), but a press release often precedes the 8-K. Wire-service timestamps would allow a clean one-day window.
 4. **Run the pre-registered drift test** (`python drift_test.py`) once 99 confirmed approvals after 2026-11-18 exist, around 2031. Do not change its rules first.
 5. **Cover ADS-listed companies.** Market cap is blank for them because the ADS-to-share ratio is not in the data.

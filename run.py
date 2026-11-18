@@ -378,7 +378,7 @@ def filing_sections(sm, rets, mkt, out):
     crl = k[k.outcome == "crl"]
     groups_ = (("8-K or 6-K about the letter found", crl[crl.found == True]),  # noqa: E712
                ("filings held, none mentions the letter", crl[(crl.found != True) & (crl.sec_filings_available == True)]),  # noqa: E712
-               ("company not in the SEC's current ticker list", crl[crl.sec_filings_available != True]))  # noqa: E712
+               ("no SEC filer found for the company", crl[crl.sec_filings_available != True]))  # noqa: E712
     disc = pd.DataFrame([{"disclosure": label, "n": len(g), "mean_car": g[PRIMARY].mean(), "median_car": g[PRIMARY].median(),
                           "share_negative": _share(g[PRIMARY] < 0), "share_within_5pct": _share(g[PRIMARY].abs() < 0.05)}
                          for label, g in groups_])
