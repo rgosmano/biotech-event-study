@@ -18,7 +18,7 @@ An event study of abnormal stock returns around 303 FDA approvals and Complete R
 - The FDA's reason matters: a clinical deficiency costs −32.5%, a manufacturing-only one −16.9% (p = 0.009). A clinical rejection at a company with no approved drug costs −39.9%.
 - Rejections the company reported in an 8-K cost −27.7%. Rejections it held filings for but did not report cost −5.7%.
 - There is no sign of leakage before the decision and no drift after a rejection.
-- After an approval the stock gives back 4.2% over the next month. It passes every test but is untested out of sample.
+- After an approval the stock gives back 4.2% over the next month. It passes every test, including a correction for decisions on nearby dates, and shows up in the 50 approvals added after it was first noticed. A forward test is pre-registered in `drift_test.py`.
 - The reaction arrives on day +1. Only 4% of rejection 8-Ks reach the market on the FDA's date. Anchoring on the 8-K instead gives the same loss (−27.8% vs −27.7% for the same events).
 - Survivorship bias is real: with free (still-listed) data alone the estimates would be +5.6% and −22.0%.
 - Falsification checks pass: no effect 60 trading days earlier, and no effect for large pharma.
@@ -69,6 +69,7 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 | `data/events_manual.csv` | 22 hand-collected events; 14 are not in the FDA datasets |
 | `data/sponsor_ticker_map.csv` | Every sponsor name and how it was matched (generated, for audit) |
 | `paper/main.tex` | The paper (LaTeX, working-paper layout in `paper/pennwp.sty`, references in `paper/references.bib`) |
+| `drift_test.py` | Pre-registered test of the post-approval drift on approvals after 2026-11-18; runs once 99 exist |
 | `tools/paper_inputs.py` | Writes every number and table the paper quotes from `output/`, so the text cannot drift from the results |
 | `tools/build_paper.py` | Compiles `docs/paper.pdf` and an Overleaf upload, `paper/build/overleaf.zip` |
 | `output/` | Tables (`results.md`, CSVs) and charts |
@@ -89,7 +90,7 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 1. **Check the hand-reviewed parts yourself.** One wrong ticker match (Evofem before 2018) was already found this way. Read `data/sponsor_aliases.csv` and spot-check ten rows against the companies' own history. Open ten rows of `output/results_by_event.csv` and confirm the date and the move against a news article or the company's 8-K.
 2. **Get SEC data for delisted companies.** SEC filings were searched only for companies in the SEC's current ticker list, so the 25 rejections at acquired or delisted companies have no 8-K timing or market cap. Their CIKs can be taken from CRSP or EDGAR company search.
 3. **Use press-release timestamps.** 8-K acceptance times are now in (`src/announcements.py`), but a press release often precedes the 8-K. Wire-service timestamps would allow a clean one-day window.
-4. **Test the post-approval drift on new data.** It passes every test in this sample. Fix the test now and run it on decisions after 2026, or on 2000–2011.
+4. **Run the pre-registered drift test** (`python drift_test.py`) once 99 confirmed approvals after 2026-11-18 exist, around 2031. Do not change its rules first.
 5. **Cover ADS-listed companies.** Market cap is blank for them because the ADS-to-share ratio is not in the data.
 
 ## Interview prep: questions to be ready for

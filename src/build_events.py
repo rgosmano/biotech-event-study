@@ -172,10 +172,11 @@ def listings() -> dict[str, str]:
     return dict(zip(L["key"], L["Symbol"]))
 
 
-def map_sponsors(names: pd.Series) -> pd.DataFrame:
+def map_sponsors(names: pd.Series, extra_aliases: dict[str, str] | None = None) -> pd.DataFrame:
     listed = listings()
     aliases = pd.read_csv(ROOT / "data" / "sponsor_aliases.csv").fillna("")
-    aliases = sorted(zip(aliases.prefix, aliases.ticker), key=lambda t: -len(t[0]))
+    aliases = list(zip(aliases.prefix, aliases.ticker)) + list((extra_aliases or {}).items())
+    aliases = sorted(aliases, key=lambda t: -len(t[0]))
     rows = []
     for name in sorted(set(names)):
         key = norm(name)
@@ -189,6 +190,54 @@ def map_sponsors(names: pd.Series) -> pd.DataFrame:
         rows.append({"sponsor": name, "normalised": key, "ticker": ticker,
                      "matched_by": how, "alias_rule": rule})
     return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------------ holdout ----
+# Approvals from before the main sample, used once to test the post-approval drift found
+# in 2012-2026 (see holdout.py). Fixed on 2026-11-18, before any holdout return was computed.
+HOLDOUT_YEARS = (2002, 2011)
+
+# Drug developers that were listed in 2002-2011 but have since been acquired or delisted, so
+# their names are not in today's listings. Prefix of the normalised Drugs@FDA sponsor name ->
+# ticker at the time. CRSP's security name is checked against these after download.
+HOLDOUT_ALIASES = {
+    "CUBIST": "CBST", "SALIX": "SLXP", "IMCLONE": "IMCL", "OSI": "OSIP",
+    "HUMAN GENOME SCIENCES": "HGSI", "AUXILIUM": "AUXL", "SUCAMPO": "SCMP", "VIVUS": "VVUS",
+    "CEPHALON": "CEPH", "SEATTLE GENETICS": "SGEN", "BIOMARIN": "BMRN", "ALLERGAN": "AGN",
+    "FOREST LABORATORIES": "FRX", "EMERGENT": "EBS", "AKORN": "AKRX", "HORIZON PHARMACEUTICALS": "HZNP",
+    "VICURON": "MICU", "EURAND": "EURX", "SCHERING": "SGP", "GENENTECH": "DNA", "GILEAD": "GILD",
+    "LILLY": "LLY", "PHARMACIA": "PHA", "CENTOCOR": "JNJ",
+}
+
+
+def build_holdout() -> pd.DataFrame:
+    """Novel approvals dated 2002-2011, matched to tickers -> data/events_holdout.csv.
+
+    Drugs@FDA names each application's current holder, which for an old approval is often a
+    later buyer of the drug. Holdout events are therefore used only when the company's own SEC
+    filing confirms the approval (holdout.py); this step only proposes candidates."""
+    fda = approval_events().dropna(subset=["event_date"])
+    lo, hi = HOLDOUT_YEARS
+    fda = fda[fda.event_date.dt.year.between(lo, hi)]
+    funnel = [(f"Novel approvals dated {lo}-{hi}", len(fda))]
+    smap = map_sponsors(fda.sponsor, extra_aliases=HOLDOUT_ALIASES)
+    fda = fda.merge(smap[["sponsor", "ticker", "alias_rule"]], on="sponsor", how="left")
+    for rule, (closed, buyer) in ACQUIRED.items():
+        fda.loc[(fda.alias_rule == rule) & (fda.event_date >= closed), "ticker"] = buyer
+    fda = fda[fda.ticker != ""].drop(columns="alias_rule")
+    funnel.append(("Sponsor matched to a ticker", len(fda)))
+    fda = fda.sort_values("event_date").drop_duplicates(["ticker", "event_date", "outcome"])
+    fda["large_pharma"] = fda.ticker.isin(LARGE_PHARMA)
+    cols = ["ticker", "sponsor", "drug", "event_date", "outcome", "large_pharma", "priority_review",
+            "application", "source", "source_ref"]
+    fda = fda[cols].reset_index(drop=True)
+    fda.to_csv(ROOT / "data" / "events_holdout.csv", index=False)
+    tickers = sorted(fda.ticker.unique())
+    (ROOT / "data" / "crsp_holdout_ticker_list.txt").write_text("\n".join(tickers) + "\n")
+    out = ROOT / "output" / "holdout"
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(funnel, columns=["step", "events"]).to_csv(out / "sample_funnel.csv", index=False)
+    return fda
 
 
 # ---------------------------------------------------------------------- main ----
@@ -271,7 +320,14 @@ def build(refresh: bool = False) -> pd.DataFrame:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true", help="re-download raw FDA files")
-    ev = build(ap.parse_args().refresh)
+    ap.add_argument("--holdout", action="store_true", help="build the 2002-2011 holdout candidates instead")
+    args = ap.parse_args()
+    if args.holdout:
+        h = build_holdout()
+        print(f"{len(h)} holdout candidates, {h.ticker.nunique()} tickers -> data/events_holdout.csv")
+        print(h.groupby("large_pharma").size().to_string())
+        raise SystemExit
+    ev = build(args.refresh)
     print(pd.read_csv(ROOT / "output" / "sample_funnel.csv").to_string(index=False))
     print(f"\n{len(ev)} events, {ev.ticker.nunique()} tickers -> data/events.csv")
     print(ev.groupby(["outcome", "large_pharma"]).size().to_string())

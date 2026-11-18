@@ -12,6 +12,8 @@ What it fetches, for every small/mid-cap company in data/events.csv:
   2. submissions/CIK##########.json  every filing: form, date, acceptance time
   3. the text of each 8-K / 6-K filed from 1 day before to 10 days after an FDA decision
   4. api/xbrl/companyfacts           shares outstanding, cash, operating cash flow
+  For companies no longer listed, CIKs are first looked up by name in the SEC's entity list
+  (cik-lookup-data.txt) and saved to data/delisted_ciks.csv; delete that file to redo it.
 
 It is safe to stop and re-run: anything already downloaded is skipped. It makes about
 1,500 requests at under 7 per second (the SEC's limit is 10), so allow 5-10 minutes.
@@ -149,16 +151,99 @@ def slim_facts(cik: int) -> dict | None:
     return slim
 
 
+def cik_map() -> dict[str, int]:
+    """ticker -> SEC CIK: the SEC's current list, plus data/delisted_ciks.csv for companies
+    that are no longer listed (found by find_delisted_ciks and checked by name)."""
+    out = {}
+    current = SEC / "company_tickers.json"
+    if current.exists():
+        out = {v["ticker"].upper(): int(v["cik_str"])
+               for v in json.loads(current.read_text(encoding="utf-8")).values()}
+    extra = ROOT / "data" / "delisted_ciks.csv"
+    if extra.exists():
+        for r in pd.read_csv(extra).dropna(subset=["cik"]).itertuples():
+            out.setdefault(r.ticker, int(r.cik))
+    return out
+
+
+def _lookup_names(targets: set[str]) -> dict[str, set[int]]:
+    """Scan the SEC's full entity list (every name a filer ever used) for the given normalised
+    names. Returns normalised name -> CIKs."""
+    from src.build_events import norm
+    path = SEC / "cik-lookup-data.txt"
+    if not path.exists():
+        r = _get("https://www.sec.gov/Archives/edgar/cik-lookup-data.txt")
+        if r is None:
+            return {}
+        path.write_bytes(r.content)
+    found: dict[str, set[int]] = {}
+    with path.open(encoding="latin-1") as fh:
+        for line in fh:
+            parts = line.rstrip("\n").rsplit(":", 2)
+            if len(parts) == 3 and parts[1].isdigit():
+                key = norm(parts[0])
+                if key in targets:
+                    found.setdefault(key, set()).add(int(parts[1]))
+    return found
+
+
+def find_delisted_ciks(events: pd.DataFrame, current: dict[str, int]) -> pd.DataFrame:
+    """CIKs for event tickers missing from the SEC's current list (acquired or delisted).
+
+    Names tried: the FDA sponsor name and the CRSP security name. A candidate CIK is scored by
+    how many 10-K, 10-Q, 8-K, 20-F or 6-K filings it made within a year of the company's FDA
+    decisions; the best-scoring candidate with at least one such filing is kept. The result is
+    written to data/delisted_ciks.csv for checking by eye."""
+    from src.build_events import norm
+    missing = sorted(set(events.ticker) - set(current))
+    names: dict[str, set[str]] = {t: set() for t in missing}
+    for t, sponsor in zip(events.ticker, events.sponsor):
+        if t in names and isinstance(sponsor, str):
+            names[t].add(sponsor)
+    matches = ROOT / "output" / "crsp_matches.csv"
+    if matches.exists():
+        m = pd.read_csv(matches).query("used")
+        for t, nm in zip(m.ticker, m.crsp_name):
+            if t in names and isinstance(nm, str):
+                names[t].add(nm.split(";")[0])
+    keys = {t: {norm(n) for n in ns} - {""} for t, ns in names.items()}
+    lookup = _lookup_names(set().union(*keys.values()) if keys else set())
+    rows = []
+    for t in missing:
+        dates = events.loc[events.ticker == t, "event_date"]
+        cands = sorted(set().union(*[lookup.get(k, set()) for k in keys[t]]) if keys[t] else set())
+        best = (0, None, "")
+        for cik in cands[:8]:
+            sub = _cached_json(SEC / "submissions" / f"CIK{cik:010d}.json",
+                               f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+            if not sub:
+                continue
+            f = filing_table(cik)
+            f = f[f.form.isin({"10-K", "10-Q", "8-K", "20-F", "6-K", "10-K405"})]
+            score = sum(int(((f.filingDate - d).abs() <= pd.Timedelta(days=365)).sum()) for d in dates)
+            if score > best[0]:
+                best = (score, cik, sub.get("name", ""))
+        rows.append({"ticker": t, "names_tried": " | ".join(sorted(names[t])), "candidates": len(cands),
+                     "cik": best[1], "edgar_name": best[2], "filings_near_events": best[0]})
+        print(f"  {t}: {len(cands)} candidate CIKs -> {best[1]} {best[2]}")
+    out = pd.DataFrame(rows)
+    out.to_csv(ROOT / "data" / "delisted_ciks.csv", index=False)
+    return out
+
+
 def main():
     events = pd.read_csv(ROOT / "data" / "events.csv", parse_dates=["event_date"])
     events = events[~events.large_pharma & events.outcome.isin(["approval", "crl"])]
     tickers = _cached_json(SEC / "company_tickers.json", "https://www.sec.gov/files/company_tickers.json")
-    cik_of = {v["ticker"].upper(): int(v["cik_str"]) for v in tickers.values()}
+    current = {v["ticker"].upper(): int(v["cik_str"]) for v in tickers.values()}
+    if not (ROOT / "data" / "delisted_ciks.csv").exists():
+        print("Finding CIKs for companies no longer listed (downloads the SEC's entity list once) ...")
+        find_delisted_ciks(events, current)
+    cik_of = cik_map()
 
     todo = sorted(t for t in events.ticker.unique() if t in cik_of)
     skipped = sorted(set(events.ticker) - set(todo))
-    print(f"{len(todo)} companies to fetch; {len(skipped)} tickers not in the SEC's current list "
-          f"(delisted or renamed): {' '.join(skipped)}")
+    print(f"{len(todo)} companies to fetch; no CIK found for {len(skipped)}: {' '.join(skipped)}")
 
     index_rows = []
     for n, ticker in enumerate(todo, 1):

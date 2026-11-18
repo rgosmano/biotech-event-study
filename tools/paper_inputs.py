@@ -247,6 +247,41 @@ m("NMcapCrl", count(fcv.loc["crl"].with_market_cap))
 m("MarketCapUnderTenAppr", pct(rrow("Market cap under", "approval").mean_car))
 m("MarketCapUnderTenCrl", pct(rrow("Market cap under", "crl").mean_car))
 
+# clustering-adjusted tests
+cl = read("clustering.csv").set_index(["sample", "outcome", "window"])
+for tag, outcome, wdw in (("KpCrl", "crl", P), ("KpAppr", "approval", P), ("KpDrift", "approval", "CAR[+4,+20]")):
+    r = cl.loc[("small/mid-cap", outcome, wdw)]
+    m(f"{tag}Z", num(r.kp_z)); m(f"{tag}P", pval(r.p_kp))
+    m(f"{tag}WeekT", num(r.t_week_clustered)); m(f"{tag}WeekP", pval(r.p_week_clustered))
+small = cl.loc["small/mid-cap"]
+m("KpMaxCorr", f"{small.avg_correlation.max():.4f}")
+m("KpPairsCrl", count(cl.loc[("small/mid-cap", "crl", P)].overlapping_pairs))
+
+# events confirmed by the company's own filing; drift in subsets
+conf = rrow("Confirmed by", "approval"); confc = rrow("Confirmed by", "crl")
+m("ConfAppr", pct(conf.mean_car)); m("ConfApprN", count(conf.n)); m("ConfCrl", pct(confc.mean_car))
+from scipy import stats as _st  # noqa: E402
+ca = sm[(sm.outcome == "approval") & (sm.found == True)]["CAR[+4,+20]"].dropna()  # noqa: E712
+m("ConfDrift", pct(ca.mean())); m("ConfDriftT", num(_st.ttest_1samp(ca, 0).statistic)); m("ConfDriftN", count(len(ca)))
+cr_ = sv.loc[("approval", "CRSP (later acquired or delisted)")]
+m("SurvDriftCrspApprT", num(cr_.t_drift)); m("SurvDriftCrspApprP", pval(cr_.p_drift))
+m("SurvDriftCrspApprPwil", pval(cr_.p_drift_wilcoxon))
+m("SurvDriftCrspApprN", count(sm[(sm.outcome == "approval") & sm.ticker.isin(set(used.ticker))]["CAR[+4,+20]"].notna().sum()))
+
+# forward test and power
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location("drift_test", ROOT / "drift_test.py"); _dt = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_dt)
+drift_all = sm[sm.outcome == "approval"]["CAR[+4,+20]"].dropna()
+m("DriftSD", pct(drift_all.std(), signed=False))
+m("ForwardN", count(_dt.MIN_EVENTS)); m("ForwardCutoff", f"{_dt.CUTOFF:%B} {_dt.CUTOFF.day}, {_dt.CUTOFF.year}")
+m("ForwardReview", str(_dt.REVIEW_DATE.year))
+z80 = _st.norm.ppf(0.95) + _st.norm.ppf(0.80)
+m("MdeSixty", pct(z80 * drift_all.std() / np.sqrt(60), signed=False))
+m("PowerSixty", f"{_st.norm.cdf(abs(drift_all.mean()) / (drift_all.std() / np.sqrt(60)) - _st.norm.ppf(0.95)) * 100:.0f}\\%")
+yrs = pd.to_datetime(sm[sm.outcome == "approval"].event_date).dt.year
+m("ApprPerYear", f"{(yrs.between(2020, 2025)).sum() / 6:.0f}")
+
 # ------------------------------------------------------------------ tables ----
 def table(rows, header, spec, caption, label, note=None, size=r"\small"):
     lines = [r"\begin{table}[t]", r"\centering", size, rf"\caption{{{caption}}}", rf"\label{{{label}}}",
@@ -412,11 +447,11 @@ rows = []
 for outcome in ("approval", "crl"):
     for r in surv[surv.outcome == outcome].itertuples():
         rows.append([OUTC[outcome] if r.price_source.startswith("Yahoo") else "", tex_esc(r.price_source.replace("all", "All")),
-                     count(r.n), pct(r.mean_car), pct(r.median_car), pct(getattr(r, "_8"))])
+                     count(r.n), pct(r.mean_car), pct(r.median_car), pct(getattr(r, "_8")), num(r.t_drift)])
     rows.append("MIDRULE")
 rows = rows[:-1]
-tables["tab_surv"] = table(rows, ["", "Price source", "$n$", "Mean CAR$[0,+3]$", "Median", "CAR$[+4,+20]$"],
-                           "llrrrr", "Companies still listed against companies later acquired or delisted.",
+tables["tab_surv"] = table(rows, ["", "Price source", "$n$", "Mean CAR$[0,+3]$", "Median", "CAR$[+4,+20]$", "$t$"],
+                           "llrrrrr", "Companies still listed against companies later acquired or delisted.",
                            "tab:surv", f"Welch $p$ for the difference: approvals {pval(sv.loc[('approval', 'all')].p_crsp_vs_yahoo)}, "
                            f"rejections {pval(sv.loc[('crl', 'all')].p_crsp_vs_yahoo)}.", size=r"\footnotesize")
 
@@ -427,6 +462,26 @@ for r in pd.concat([ext.head(8), ext.tail(8)]).itertuples():
     rows.append([tex_esc(r.ticker), tex_esc(str(drug)[:34]), str(r.day0), OUTC[r.outcome], pct(getattr(r, "_" + str(list(ext.columns).index(P) + 1)))])
 tables["tab_extremes"] = table(rows, ["Ticker", "Drug or application", "Day 0", "Outcome", "CAR$[0,+3]$"], "llllr",
                                "The eight largest moves in each direction.", "tab:extremes", size=r"\footnotesize")
+
+rows = []
+for sample in ("small/mid-cap", "large pharma"):
+    for outcome in ("approval", "crl"):
+        for wdw in ("CAR[0,+3]", "CAR[-10,-1]", "CAR[+4,+20]"):
+            r = cl.loc[(sample, outcome, wdw)]
+            rows.append([sample.capitalize() if (outcome, wdw) == ("approval", "CAR[0,+3]") else "",
+                         OUTC[outcome] if wdw == "CAR[0,+3]" else "", WIN[wdw], count(r.n), count(r.overlapping_pairs),
+                         f"{r.avg_correlation:.4f}", num(r.bmp_z), num(r.kp_z), pval(r.p_kp), num(r.t_week_clustered),
+                         pval(r.p_week_clustered)])
+    rows.append("MIDRULE")
+rows = rows[:-1]
+tables["tab_clustering"] = table(
+    rows, ["Sample", "", "Window", "$n$", "Overlaps", r"$\bar\rho$", "BMP $z$", "KP $z$", r"$p_{\text{KP}}$",
+           "Week $t$", "$p$"], "lllrrrrrrrr",
+    "Tests allowing for decisions on nearby dates.", "tab:clustering",
+    r"Overlaps: pairs of events whose windows share trading days. $\bar\rho$: average correlation over all pairs, "
+    "from estimation-window residuals of overlapping pairs, weighted by the share of the window they share. KP: "
+    "\\citet{kolari2010} adjustment of the BMP $z$. Week $t$: mean CAR with standard errors clustered by the calendar "
+    "week of day 0.", size=r"\footnotesize\setlength{\tabcolsep}{3.5pt}")
 
 # ------------------------------------------------------------------ write ----
 GEN.mkdir(parents=True, exist_ok=True)

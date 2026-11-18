@@ -135,13 +135,26 @@ def fetch_splits(tickers: list[str]) -> pd.DataFrame:
     return known
 
 
+def crsp_prices() -> dict[str, pd.Series]:
+    """Unadjusted CRSP closing prices for the security matched to each ticker (output/crsp_matches.csv)."""
+    path, matches = ROOT / "data" / "crsp_daily.csv", ROOT / "output" / "crsp_matches.csv"
+    if not (path.exists() and matches.exists()):
+        return {}
+    chosen = pd.read_csv(matches).query("used").drop_duplicates("ticker").set_index("permno")["ticker"]
+    d = pd.read_csv(path, usecols=["PERMNO", "DlyCalDt", "DlyPrc"], parse_dates=["DlyCalDt"])
+    d = d[d.PERMNO.isin(chosen.index)]
+    return {chosen[p]: g.set_index("DlyCalDt")["DlyPrc"].abs().sort_index() for p, g in d.groupby("PERMNO")}
+
+
 def build() -> pd.DataFrame:
     events = pd.read_csv(ROOT / "data" / "events.csv", parse_dates=["event_date"])
     events = events[~events.large_pharma & events.outcome.isin(["approval", "crl"])]
-    tickers_json = json.loads((SEC / "company_tickers.json").read_text(encoding="utf-8"))
-    cik_of = {v["ticker"].upper(): int(v["cik_str"]) for v in tickers_json.values()}
+    from src.sec_data import cik_map
+    cik_of = cik_map()
     px = pd.read_csv(ROOT / "data" / "prices.csv", index_col=0, parse_dates=True)
-    splits = fetch_splits(sorted(set(events.ticker) & set(cik_of)))
+    yahoo = {t for t in px.columns if px[t].notna().any()}
+    splits = fetch_splits(sorted(set(events.ticker) & set(cik_of) & yahoo))
+    crsp_px = crsp_prices()
     ads = ads_tickers()
     rows = []
     for ticker, ev in events.groupby("ticker"):
@@ -149,6 +162,9 @@ def build() -> pd.DataFrame:
         facts = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         sp = splits[splits.ticker == ticker].set_index("date")["ratio"]
         prices = px[ticker].dropna() if ticker in px else pd.Series(dtype=float)
+        if prices.empty and ticker in crsp_px:
+            # CRSP prices are not split-adjusted, and neither are the SEC share counts
+            prices, sp = crsp_px[ticker], None
         for _, e in ev.iterrows():
             before = prices.loc[:e.event_date - pd.Timedelta(days=1)]
             price = float(before.iloc[-1]) if len(before) else np.nan

@@ -79,9 +79,8 @@ def build(calendar: pd.DatetimeIndex) -> pd.DataFrame:
     events = pd.read_csv(ROOT / "data" / "events.csv", parse_dates=["event_date"])
     events = events[~events.large_pharma & events.outcome.isin(["approval", "crl"])]
     cands = pd.read_csv(SEC / "candidate_filings.csv", parse_dates=["event_date", "filing_date"])
-    listed = json.loads((SEC / "company_tickers.json").read_text(encoding="utf-8")).values()
-    fetched = {v["ticker"].upper() for v in listed
-               if (SEC / "submissions" / f"CIK{int(v['cik_str']):010d}.json").exists()}
+    from src.sec_data import cik_map
+    fetched = {t for t, cik in cik_map().items() if (SEC / "submissions" / f"CIK{cik:010d}.json").exists()}
 
     def read_text(accession):
         p = SEC / "filings" / f"{accession}.txt"

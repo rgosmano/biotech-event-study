@@ -156,6 +156,37 @@ def test_split_factor_and_market_cap():
     assert np.isnan(event_fundamentals({}, pd.Timestamp("2021-05-01"), 20.0, None)["market_cap"])
 
 
+def test_find_delisted_ciks_picks_the_filer_active_around_the_event():
+    import json
+    import src.sec_data as sd
+    with tempfile.TemporaryDirectory() as tmp:
+        root, sec = Path(tmp), Path(tmp) / "raw"
+        (root / "data").mkdir(); (root / "output").mkdir(); (sec / "submissions").mkdir(parents=True)
+        # Two filers share the name: an old shell (CIK 1) and the real company (CIK 2).
+        (sec / "cik-lookup-data.txt").write_text("OLDCO PHARMA INC:0000000001:\nOLDCO PHARMACEUTICALS INC.:0000000002:\n"
+                                                  "OTHER CO:0000000003:\n", encoding="latin-1")
+
+        def sub(name, dates):
+            n = len(dates)
+            return {"name": name, "filings": {"files": [], "recent": {
+                "form": ["10-Q"] * n, "filingDate": dates, "acceptanceDateTime": [""] * n,
+                "accessionNumber": [f"a-{k}" for k in range(n)], "items": [""] * n, "primaryDocument": [""] * n}}}
+        (sec / "submissions" / "CIK0000000001.json").write_text(json.dumps(sub("OLDCO PHARMA INC", ["2001-05-01"])))
+        (sec / "submissions" / "CIK0000000002.json").write_text(
+            json.dumps(sub("OLDCO PHARMACEUTICALS INC", ["2017-02-01", "2017-05-01", "2017-08-01"])))
+        events = pd.DataFrame({"ticker": ["OLDC", "LIVE"], "sponsor": ["Oldco Pharmaceuticals, Inc.", "Live Co"],
+                               "event_date": pd.to_datetime(["2017-06-15", "2017-06-15"])})
+        old_root, old_sec = sd.ROOT, sd.SEC
+        sd.ROOT, sd.SEC = root, sec
+        try:
+            out = sd.find_delisted_ciks(events, current={"LIVE": 99})
+        finally:
+            sd.ROOT, sd.SEC = old_root, old_sec
+        assert out.ticker.tolist() == ["OLDC"]               # only tickers missing from the current list
+        assert int(out.cik.iloc[0]) == 2 and out.candidates.iloc[0] == 2
+        assert out.filings_near_events.iloc[0] == 3
+
+
 if __name__ == "__main__":
     tests = [f for name, f in sorted(globals().items()) if name.startswith("test_")]
     for f in tests:

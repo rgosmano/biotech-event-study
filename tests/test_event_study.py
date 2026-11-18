@@ -9,7 +9,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.event_study import car, ols_cluster, run_event, scar, summarize  # noqa: E402
+from src.event_study import (car, kolari_pynnonen, ols_cluster, overlap_correlation,  # noqa: E402
+                             run_event, scar, summarize)
 
 
 def _simulate(seed, beta=1.3, jump=0.0, n=400, event_pos=320):
@@ -76,6 +77,31 @@ def test_clustered_ols_recovers_slope():
     y = 0.5 + 2.0 * x + pd.Series(rng.normal(0, 0.5, 300))
     out = ols_cluster(y, pd.DataFrame({"x": x}), pd.Series(np.arange(300) // 3))
     assert abs(out.loc["x", "coef"] - 2.0) < 0.1 and out.loc["x", "p"] < 0.001
+
+
+def test_kolari_pynnonen_shrinks_z_only_when_events_cluster():
+    rng = np.random.default_rng(11)
+    days = pd.bdate_range("2020-01-01", periods=600)
+    common = pd.Series(rng.normal(0, 0.02, len(days)), index=days)   # a shock all stocks share
+    market = pd.Series(rng.normal(0, 0.01, len(days)), index=days)
+
+    def events(dates):
+        out = []
+        for k, d in enumerate(dates):
+            stock = market + common + pd.Series(rng.normal(0, 0.01, len(days)), index=days)
+            r = run_event(stock, market, d)
+            out.append({"day0": r.day0, "resid": r.est_resid, "sigma": r.sigma})
+        return out
+
+    same_day = events([days[400]] * 20)                       # all on one date: highly correlated
+    spread = events([days[300 + 12 * k] for k in range(20)])   # windows never overlap
+    rho_same, pairs_same = overlap_correlation(same_day, (0, 3), days)
+    rho_spread, pairs_spread = overlap_correlation(spread, (0, 3), days)
+    assert rho_same > 0.5 and pairs_same == 190
+    assert rho_spread == 0.0 and pairs_spread == 0
+    z_same, _ = kolari_pynnonen(5.0, 20, rho_same)
+    assert abs(z_same) < 2.0                                   # correlation removes most of the evidence
+    assert kolari_pynnonen(5.0, 20, 0.0)[0] == 5.0             # no correlation, no change
 
 
 if __name__ == "__main__":

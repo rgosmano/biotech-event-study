@@ -23,7 +23,7 @@ import pandas as pd
 from scipy import stats
 
 from src.event_study import (load_prices, load_crsp, run_event, to_returns, car, scar,
-                             summarize, ols_cluster)
+                             summarize, ols_cluster, overlap_correlation, kolari_pynnonen)
 
 ROOT = Path(__file__).parent
 WINDOWS = {"CAR[0,+3]": (0, 3), "CAR[0,+1]": (0, 1), "CAR[-1,+1]": (-1, 1),
@@ -38,7 +38,7 @@ INK, MUTED, GRID = "#1f1f1e", "#6b6b68", "#e4e4e1"
 
 
 # ------------------------------------------------------------- compute ----
-def compute(events, rets, mkt, dollar_vol, model="market", shift=0):
+def compute(events, rets, mkt, dollar_vol, model="market", shift=0, aux=None):
     """One row per event. shift=-60 moves every event 60 trading days earlier (placebo)."""
     rows, paths = [], {}
     cal = mkt.dropna().index
@@ -73,6 +73,8 @@ def compute(events, rets, mkt, dollar_vol, model="market", shift=0):
         row["log_dollar_volume"] = np.log10(dv.mean()) if dv.notna().sum() > 60 and dv.mean() > 0 else np.nan
         rows.append(row)
         paths[i] = res.ar
+        if aux is not None:  # kept for the clustering-adjusted tests
+            aux[i] = {"day0": res.day0, "resid": res.est_resid, "sigma": res.sigma}
     return pd.DataFrame(rows), paths
 
 
@@ -134,7 +136,8 @@ def main():
             rets[t], dollar_vol[t] = c_ret[t], c_dv[t]
         print(f"CRSP: filled {c_ret.shape[1]} of {len(no_data)} tickers Yahoo does not carry")
 
-    res, paths = compute(events, rets, rets[args.market], dollar_vol)
+    aux = {}
+    res, paths = compute(events, rets, rets[args.market], dollar_vol, aux=aux)
     # Optional columns built from SEC filings (src/announcements.py, src/fundamentals.py).
     for name, dates in (("announcements", ["event_date", "accepted_et", "announce_day"]),
                         ("fundamentals", ["event_date", "shares_as_of"])):
@@ -191,6 +194,8 @@ def main():
     add("Events 2012-2019", res[res.event_date.dt.year <= 2019])
     add("Events 2020-2026", res[res.event_date.dt.year >= 2020])
     add("FDA-sourced events only", res[~res.source.str.startswith("manual")])
+    if "found" in res:  # guards against Drugs@FDA naming a later owner of the drug
+        add("Confirmed by the company's own 8-K or 6-K", res[res.found == True])  # noqa: E712
     if "market_cap" in res:
         add("Market cap under $10B at the event", res[res.market_cap < 10e9])
     placebo = compute(events, rets, rets[args.market], dollar_vol, shift=-60)[0]
@@ -300,6 +305,7 @@ def main():
     reason_reg.to_csv(out / "crl_reason_regression.csv", index=False)
 
     more = []  # extra report sections: (title, markdown)
+    more.append(clustering_section(res, aux, rets[args.market].dropna().index, out))
     if "announce_day" in sm:
         more.append(filing_sections(sm, rets, rets[args.market], out))
     if "market_cap" in sm:
@@ -393,6 +399,34 @@ def filing_sections(sm, rets, mkt, out):
     return "The company's own SEC filing: timing, filing-anchored returns, and disclosure", body
 
 
+def clustering_section(res, aux, calendar, out):
+    """Tests that allow for decisions falling on nearby dates.
+
+    Kolari-Pynnonen: the BMP z shrunk by the average correlation between events whose windows
+    overlap in calendar time. Week-clustered t: the mean CAR with standard errors clustered by
+    the calendar week of day 0, so decisions in the same week count as one draw.
+    """
+    rows = []
+    for size, outcome, g in groups(res):
+        for name, w in WINDOWS.items():
+            d = g.dropna(subset=[name])
+            evs = [aux[i] for i in d.index if i in aux]
+            rbar, pairs = overlap_correlation(evs, w, calendar)
+            s = summarize(d[name], d["S" + name], n_boot=0)
+            kz, kp = kolari_pynnonen(s.get("bmp_z", np.nan), len(d), rbar)
+            week = pd.to_datetime(d.day0).dt.strftime("%G-%V")
+            c = ols_cluster(d[name], pd.DataFrame(index=d.index), week)
+            rows.append({"sample": size, "outcome": outcome, "window": name, "n": len(d),
+                         "event_weeks": week.nunique(), "overlapping_pairs": pairs, "avg_correlation": rbar,
+                         "bmp_z": s.get("bmp_z"), "kp_z": kz, "p_kp": kp,
+                         "t_week_clustered": c.loc["const", "t"], "p_week_clustered": c.loc["const", "p"]})
+    t = pd.DataFrame(rows)
+    t.to_csv(out / "clustering.csv", index=False)
+    print("\n=== Clustering-adjusted tests ===\n" + t.to_string(index=False))
+    body = md_table(t, num=("avg_correlation", "bmp_z", "kp_z", "t_week_clustered"), p=("p_kp", "p_week_clustered"))
+    return "Tests allowing for decisions on nearby dates (Kolari-Pynnonen; week-clustered t)", body
+
+
 def survivorship_section(sm, out):
     """Compare companies still listed (Yahoo prices) with those later acquired or delisted (CRSP only)."""
     used = pd.read_csv(out / "crsp_matches.csv").query("used")
@@ -409,12 +443,15 @@ def survivorship_section(sm, out):
             rows.append({"outcome": outcome, "price_source": label, "n": len(x), "mean_car": x.mean(),
                          "median_car": x.median(), "welch_t_crsp_vs_yahoo": w.statistic,
                          "p_crsp_vs_yahoo": w.pvalue,
-                         "mean_drift_+4_+20": g.loc[x.index, "CAR[+4,+20]"].mean()})
+                         "mean_drift_+4_+20": g.loc[x.index, "CAR[+4,+20]"].mean(),
+                         "t_drift": stats.ttest_1samp(g.loc[x.index, "CAR[+4,+20]"].dropna(), 0).statistic,
+                         "p_drift": stats.ttest_1samp(g.loc[x.index, "CAR[+4,+20]"].dropna(), 0).pvalue,
+                         "p_drift_wilcoxon": stats.wilcoxon(g.loc[x.index, "CAR[+4,+20]"].dropna()).pvalue})
     t = pd.DataFrame(rows)
     t.to_csv(out / "survivorship.csv", index=False)
     print("\n=== Survivorship ===\n" + t.to_string(index=False))
-    body = md_table(t, pct=("mean_car", "median_car", "mean_drift_+4_+20"), num=("welch_t_crsp_vs_yahoo",),
-                    p=("p_crsp_vs_yahoo",))
+    body = md_table(t, pct=("mean_car", "median_car", "mean_drift_+4_+20"), num=("welch_t_crsp_vs_yahoo", "t_drift"),
+                    p=("p_crsp_vs_yahoo", "p_drift", "p_drift_wilcoxon"))
     return "Survivorship: still-listed companies vs companies later acquired or delisted", body
 
 

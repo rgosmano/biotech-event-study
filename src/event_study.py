@@ -158,6 +158,7 @@ class EventResult:
     n_est: int             # trading days used to estimate the model
     day0: pd.Timestamp     # actual trading day used as day 0
     est_slice: tuple[int, int]  # row positions of the estimation window
+    est_resid: pd.Series | None = None  # estimation-window residuals, indexed by date
 
 
 def run_event(stock: pd.Series, market: pd.Series, event_date,
@@ -196,7 +197,7 @@ def run_event(stock: pd.Series, market: pd.Series, event_date,
     win = df.iloc[a:b + 1]
     ar = win["r"] - (alpha + beta * win["m"])
     ar.index = np.arange(a - pos0, a - pos0 + len(win))
-    return EventResult(ar, alpha, beta, sigma, len(est), idx[pos0], (lo, hi))
+    return EventResult(ar, alpha, beta, sigma, len(est), idx[pos0], (lo, hi), resid)
 
 
 # --------------------------------------------------------- aggregation ----
@@ -231,10 +232,54 @@ def summarize(cars: pd.Series, scars: pd.Series | None = None,
         out.update(bmp_z=z, p_bmp=2 * stats.t.sf(abs(z), len(s) - 1))
     out["p_wilcoxon"] = stats.wilcoxon(c).pvalue
     out["p_sign"] = stats.binomtest(int((c < 0).sum()), n, 0.5).pvalue
-    rng = np.random.default_rng(seed)
-    boot = rng.choice(c.to_numpy(), size=(n_boot, n), replace=True).mean(axis=1)
-    out["ci95_low"], out["ci95_high"] = np.percentile(boot, [2.5, 97.5])
+    if n_boot:
+        rng = np.random.default_rng(seed)
+        boot = rng.choice(c.to_numpy(), size=(n_boot, n), replace=True).mean(axis=1)
+        out["ci95_low"], out["ci95_high"] = np.percentile(boot, [2.5, 97.5])
     return out
+
+
+def overlap_correlation(events: list[dict], window: tuple[int, int], calendar: pd.DatetimeIndex,
+                        min_common_days: int = 60) -> tuple[float, int]:
+    """Average cross-correlation between events, for the Kolari-Pynnonen adjustment.
+
+    Each element of `events` has keys day0 (Timestamp), resid (estimation residuals indexed by
+    date) and sigma. Two events can only be correlated through the days their event windows
+    share, so for each pair whose windows overlap in calendar time we take the correlation of
+    their estimation-window residuals (over at least `min_common_days` common dates) times the
+    share of the window that overlaps; pairs whose windows do not overlap contribute zero.
+    Returns (average correlation over all pairs, number of overlapping pairs).
+    """
+    n = len(events)
+    if n < 2:
+        return 0.0, 0
+    length = window[1] - window[0] + 1
+    pos = np.array([calendar.searchsorted(e["day0"]) for e in events])
+    order = np.argsort(pos)
+    total, overlapping = 0.0, 0
+    for a_i, i in enumerate(order):
+        for j in order[a_i + 1:]:
+            shared = length - abs(pos[j] - pos[i])
+            if shared <= 0:
+                break
+            ri, rj = events[i]["resid"], events[j]["resid"]
+            common = ri.index.intersection(rj.index)
+            if len(common) < min_common_days:
+                continue
+            rho = np.corrcoef(ri.loc[common], rj.loc[common])[0, 1]
+            if np.isfinite(rho):
+                total += rho * shared / length
+                overlapping += 1
+    return total / (n * (n - 1) / 2), overlapping
+
+
+def kolari_pynnonen(z: float, n: int, rbar: float) -> tuple[float, float]:
+    """Kolari and Pynnonen (2010) adjustment of the BMP z for cross-correlated abnormal returns.
+    Returns (adjusted z, two-sided p)."""
+    if not np.isfinite(z) or n < 2:
+        return np.nan, np.nan
+    adj = z * np.sqrt((1 - rbar) / (1 + (n - 1) * rbar))
+    return adj, 2 * stats.t.sf(abs(adj), n - 1)
 
 
 def ols_cluster(y: pd.Series, X: pd.DataFrame, groups: pd.Series) -> pd.DataFrame:
