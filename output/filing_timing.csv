@@ -1,3 +1,3 @@
 outcome,events,company_filings_held,filing_found,before_open,market_hours,after_close,same_day_as_fda,1_day_later,2_days_later,3+_days_later
-approval,143,142,98,29%,22%,49%,22%,55%,10%,12%
-crl,80,78,56,57%,7%,36%,4%,48%,34%,14%
+approval,198,145,98,29%,22%,49%,22%,55%,10%,12%
+crl,105,80,57,56%,7%,37%,4%,47%,35%,14%

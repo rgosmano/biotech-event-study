@@ -44,7 +44,19 @@ LARGE_PHARMA = {"ABBV", "AMGN", "AZN", "BMY", "GILD", "GSK", "JNJ", "LLY", "MRK"
 # Subsidiary / acquisition rules that only hold from a given date onwards.
 VALID_FROM = {("LOXO", "LLY"): "2019-02-15", ("ACTAVIS", "TEVA"): "2016-08-02",
               # Evofem was private until its reverse merger into Neothetics (then renamed EVFM).
-              ("EVOFEM", "EVFM"): "2018-01-18"}
+              ("EVOFEM", "EVFM"): "2018-01-18",
+              # Not yet listed: Agile's IPO; Melinta was private until its merger into Cempra.
+              ("AGILE THERAPEUTICS", "AGRX"): "2014-05-23", ("MELINTA", "MLNT"): "2017-11-03"}
+
+# Acquisitions: from the closing date on, an FDA letter still addressed to the old company
+# belongs to the buyer ("" = a buyer outside the sample: private, or listed only abroad).
+# Dates are the day after the target's last trading day in CRSP, or the announced closing date.
+ACQUIRED = {"ALEXION": ("2021-07-21", "AZN"), "CELGENE": ("2019-11-20", "BMY"),
+            "ANACOR": ("2016-06-24", "PFE"), "ANTARES": ("2022-05-24", "HALO"),
+            "CHIMERIX": ("2025-04-21", "JAZZ"), "PROGENICS": ("2020-06-22", "LNTH"),
+            "ENTASIS": ("2022-07-11", "INVA"), "DECIPHERA": ("2024-06-11", ""),
+            "INTERCEPT": ("2023-11-08", ""), "STEMLINE": ("2020-06-10", ""),
+            "CORIUM": ("2018-11-15", ""), "DYAX": ("2016-01-22", "")}
 
 _DROP = set("INC INCORPORATED CORP CORPORATION CO COMPANY LLC LTD LIMITED PLC AG SA NV "
             "AB SE USA US HOLDINGS HOLDING GROUP INTERNATIONAL INTL THE AND OF NORTH "
@@ -194,6 +206,8 @@ def build(refresh: bool = False) -> pd.DataFrame:
     for (rule, ticker), start in VALID_FROM.items():
         too_early = (fda.alias_rule == rule) & (fda.ticker == ticker) & (fda.event_date < start)
         fda.loc[too_early, "ticker"] = ""
+    for rule, (closed, buyer) in ACQUIRED.items():
+        fda.loc[(fda.alias_rule == rule) & (fda.event_date >= closed), "ticker"] = buyer
     # Every novel approval the same ticker ever received (any year), for prior_approvals below.
     history = fda[(fda.outcome == "approval") & (fda.ticker != "")][["ticker", "event_date"]]
 

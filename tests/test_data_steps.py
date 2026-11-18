@@ -72,6 +72,25 @@ def test_load_crsp_both_formats_and_delisting_return():
         assert ret2["ABC"].iloc[0] == 0.02
 
 
+def test_load_crsp_picks_the_security_that_traded_under_the_ticker_at_the_event():
+    # "RDUS" was one company until 2022, then a different one from 2023 (a reused ticker).
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "ciz.csv"
+        pd.DataFrame({"PERMNO": [1, 1, 2, 2, 3], "SecurityNm": ["RADIUS", "RADIUS", "STEEL", "STEEL", "OTHER"],
+                      "Ticker": ["RDUS", "RDUS", "RDUS", "RDUS", "ZZZ"],
+                      "DlyCalDt": ["2021-03-01", "2021-03-02", "2023-09-01", "2023-09-05", "2021-03-01"],
+                      "DlyRet": [0.01, 0.02, 0.50, 0.60, 0.9], "DlyPrc": [10, 10, 5, 5, 1],
+                      "DlyVol": [100, 100, 100, 100, 1]}).to_csv(f, index=False)
+        events = pd.DataFrame({"ticker": ["RDUS"], "event_date": pd.to_datetime(["2021-03-01"])})
+        audit = Path(tmp) / "audit.csv"
+        ret, _ = load_crsp(f, ["RDUS"], events, audit=audit)
+        assert ret["RDUS"].dropna().tolist() == [0.01, 0.02]          # the steel company is left out
+        a = pd.read_csv(audit)
+        assert a.permno.tolist() == [1] and a.crsp_name.tolist() == ["RADIUS"] and bool(a.used.iloc[0])
+        late = pd.DataFrame({"ticker": ["RDUS"], "event_date": pd.to_datetime(["2019-01-01"])})
+        assert "RDUS" not in load_crsp(f, ["RDUS"], late)[0].columns   # no security traded as RDUS then
+
+
 def test_announcement_day_rules():
     cal = pd.bdate_range("2024-03-11", "2024-03-22")   # Mon 11th .. Fri 22nd
     assert announcement_day(pd.Timestamp("2024-03-14 07:05"), cal) == pd.Timestamp("2024-03-14")   # pre-market

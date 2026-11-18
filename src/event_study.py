@@ -74,20 +74,28 @@ def load_prices(tickers: list[str], start: str, end: str, cache: Path,
     return px.reindex(columns=tickers), vol.reindex(columns=tickers)
 
 
-def load_crsp(path: Path, tickers: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+def load_crsp(path: Path, tickers: list[str], events: pd.DataFrame | None = None,
+              audit: Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Daily returns and dollar volume from a CRSP daily stock file saved as CSV.
 
     Used for stocks Yahoo no longer carries (acquired or delisted). Accepts the column
-    names of both CRSP formats: date/ticker/ret/prc/vol (legacy) and
-    DlyCalDt/Ticker/DlyRet/DlyPrc/DlyVol (current, where the return already includes
-    the delisting return). Rows are matched on the ticker the stock had on that day,
-    so a ticker later reused by another company is not mixed in.
+    names of both CRSP formats: date/ticker/ret/prc/vol (legacy, delisting return in DLRET)
+    and DlyCalDt/Ticker/DlyRet/DlyPrc/DlyVol (current CIZ format, where the return on the
+    last day already includes the delisting return).
+
+    Tickers get reused: RDUS was Radius Health, then a steel company. When the file has a
+    PERMNO column and `events` (columns ticker, event_date) is given, each ticker is tied to
+    the PERMNO that traded under it on its event dates, and only that security's history is
+    used. A ticker whose events fall on two different securities keeps the one with more
+    events; the others get no CRSP data. `audit`, if given, receives one row per event with
+    the PERMNO and CRSP security name chosen, so the matches can be checked by eye.
     Returns (returns, dollar_volume), each indexed by date with one column per ticker.
     """
     raw = pd.read_csv(path, low_memory=False)
     raw.columns = [c.lower() for c in raw.columns]
     names = {"date": ("date", "dlycaldt"), "ticker": ("ticker", "tsymbol"), "ret": ("ret", "dlyret"),
-             "prc": ("prc", "dlyprc"), "vol": ("vol", "dlyvol"), "dlret": ("dlret",)}
+             "prc": ("prc", "dlyprc"), "vol": ("vol", "dlyvol"), "dlret": ("dlret",),
+             "permno": ("permno",), "name": ("securitynm", "comnam", "issuernm")}
     col = {k: next((c for c in v if c in raw.columns), None) for k, v in names.items()}
     missing = [k for k in ("date", "ticker", "ret") if col[k] is None]
     if missing:
@@ -95,6 +103,8 @@ def load_crsp(path: Path, tickers: list[str]) -> tuple[pd.DataFrame, pd.DataFram
     d = pd.DataFrame({"date": pd.to_datetime(raw[col["date"]]),
                       "ticker": raw[col["ticker"]].astype(str).str.upper().str.strip(),
                       "ret": pd.to_numeric(raw[col["ret"]], errors="coerce")})  # CRSP codes like 'C' -> NaN
+    d["permno"] = raw[col["permno"]] if col["permno"] else d["ticker"]
+    d["name"] = raw[col["name"]].astype(str) if col["name"] else ""
     if col["dlret"]:  # legacy format keeps the delisting return in its own column
         dl = pd.to_numeric(raw[col["dlret"]], errors="coerce")
         d["ret"] = np.where(dl.notna(), (1 + d["ret"].fillna(0)) * (1 + dl) - 1, d["ret"])
@@ -103,7 +113,32 @@ def load_crsp(path: Path, tickers: list[str]) -> tuple[pd.DataFrame, pd.DataFram
                    * pd.to_numeric(raw[col["vol"]], errors="coerce"))
     else:
         d["dv"] = np.nan
-    d = d[d.ticker.isin(tickers)].drop_duplicates(["date", "ticker"])
+    every = d  # all rows, before matching on ticker (a security may change ticker over time)
+    d = d[d.ticker.isin(tickers)]
+
+    choice = {}  # ticker -> permno
+    if col["permno"] and events is not None:
+        span = d.groupby(["ticker", "permno"]).agg(first=("date", "min"), last=("date", "max"),
+                                                    name=("name", "first")).reset_index()
+        rows = []
+        for _, e in events[events.ticker.isin(tickers)].iterrows():
+            day = pd.Timestamp(e.event_date)
+            hit = span[(span.ticker == e.ticker) & (span["first"] <= day) & (span["last"] >= day)]
+            rows.append({"ticker": e.ticker, "event_date": day.date(),
+                         "permno": hit.permno.iloc[0] if len(hit) else None,
+                         "crsp_name": hit.name.iloc[0] if len(hit) else "",
+                         "crsp_first_day": hit["first"].iloc[0].date() if len(hit) else None})
+        matches = pd.DataFrame(rows)
+        for t, g in matches.dropna(subset=["permno"]).groupby("ticker"):
+            choice[t] = g.permno.value_counts().index[0]
+        if len(matches):
+            matches["used"] = [choice.get(t) == p for t, p in zip(matches.ticker, matches.permno)]
+            if audit is not None:
+                matches.to_csv(audit, index=False)
+        # the chosen security's whole history, also on days it traded under another ticker
+        label = {p: t for t, p in choice.items()}
+        d = every[every.permno.isin(label)].assign(ticker=lambda x: x.permno.map(label))
+    d = d.drop_duplicates(["date", "ticker"])
     return (d.pivot(index="date", columns="ticker", values="ret"),
             d.pivot(index="date", columns="ticker", values="dv"))
 

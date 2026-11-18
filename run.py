@@ -31,6 +31,7 @@ WINDOWS = {"CAR[0,+3]": (0, 3), "CAR[0,+1]": (0, 1), "CAR[-1,+1]": (-1, 1),
 # The FDA's letter date can be 1-2 trading days before the company tells the market
 # (see output/manual_date_check.csv), so the headline window runs to day +3.
 PRIMARY = "CAR[0,+3]"
+PRIMARY_DAYS = WINDOWS[PRIMARY]
 COLORS = {"approval": "#2a78d6", "crl": "#e34948"}
 LABELS = {"approval": "Approval", "crl": "Complete Response Letter"}
 INK, MUTED, GRID = "#1f1f1e", "#6b6b68", "#e4e4e1"
@@ -60,6 +61,14 @@ def compute(events, rets, mkt, dollar_vol, model="market", shift=0):
         for name, w in WINDOWS.items():
             row[name] = car(res.ar, w)
             row["S" + name] = scar(row[name], res.sigma, w)
+        # Buy-and-hold abnormal return over the headline window: compounded stock return minus
+        # compounded predicted return. Unlike a sum of daily ARs it cannot fall below -100%.
+        p0 = cal.get_loc(res.day0)
+        days = cal[p0:p0 + PRIMARY_DAYS[1] + 1]
+        r, m = rets[e.ticker].reindex(days), mkt.reindex(days)
+        bhar = ((1 + r).prod() - (1 + res.alpha + res.beta * m).prod()
+                if len(days) == PRIMARY_DAYS[1] + 1 and r.notna().all() else np.nan)
+        row["BHAR[0,+3]"], row["SBHAR[0,+3]"] = bhar, scar(bhar, res.sigma, PRIMARY_DAYS)
         dv = dollar_vol[e.ticker].loc[:res.day0].iloc[-251:-30]
         row["log_dollar_volume"] = np.log10(dv.mean()) if dv.notna().sum() > 60 and dv.mean() > 0 else np.nan
         rows.append(row)
@@ -118,7 +127,7 @@ def main():
     (ROOT / "data" / "crsp_ticker_list.txt").write_text("\n".join(no_data) + "\n")
     crsp_file = ROOT / "data" / "crsp_daily.csv"
     if crsp_file.exists():
-        c_ret, c_dv = load_crsp(crsp_file, no_data)
+        c_ret, c_dv = load_crsp(crsp_file, no_data, events, audit=ROOT / "output" / "crsp_matches.csv")
         rets = rets.reindex(rets.index.union(c_ret.index)).sort_index()
         dollar_vol = dollar_vol.reindex(rets.index)
         for t in c_ret.columns:
@@ -146,7 +155,7 @@ def main():
     # ---- sample funnel -----------------------------------------------------------
     funnel = pd.read_csv(out / "sample_funnel.csv")
     funnel = funnel[~funnel.step.str.startswith(("with price", "small/mid", "with a complete"))]
-    extra = [("with price history on Yahoo Finance (120+ days before the event)", ok),
+    extra = [("with price history: Yahoo Finance, or CRSP for delisted stocks (120+ days before the event)", ok),
              ("small/mid-cap sponsors (the main sample)", sm),
              (f"with a complete {PRIMARY} window", sm.dropna(subset=[PRIMARY]))]
     funnel = pd.concat([funnel, pd.DataFrame(
@@ -168,6 +177,7 @@ def main():
     add(f"Market-adjusted (stock minus {args.market})",
         compute(events, rets, rets[args.market], dollar_vol, model="adjusted")[0])
     add("Narrow window CAR[0,+1]", res, "CAR[0,+1]")
+    add("Buy-and-hold abnormal return BHAR[0,+3]", res, "BHAR[0,+3]")
     w = res.copy()
     for o in ("approval", "crl"):
         m = (w.outcome == o) & ~w.large_pharma & (w.status == "ok")
@@ -236,7 +246,8 @@ def main():
     for outcome in ("approval", "crl"):
         ids = [i for i in sm[sm.outcome == outcome].index if i in paths]
         ar = pd.concat([paths[i] for i in ids], axis=1).loc[-2:6]
-        big = ar.loc[0:5].abs().idxmax()  # day with the largest move, days 0..5
+        first_days = ar.loc[0:5].dropna(axis=1, how="all")  # a stock delisted on day 0 has none
+        big = first_days.abs().idxmax()  # day with the largest move, days 0..5
         for day in ar.index:
             timing.append({"outcome": outcome, "day": int(day), "mean_ar": ar.loc[day].mean(),
                            "median_ar": ar.loc[day].median(),

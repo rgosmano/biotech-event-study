@@ -10,31 +10,31 @@ Benchmark: XBI. Headline window: CAR[0,+3] (trading days after the FDA decision 
 |---|---|---|---|
 | FDA decisions downloaded (CRLs + novel approvals) | 2452 | 445 | 2007 |
 | dated 2012 or later | 1248 | 439 | 809 |
-| sponsor matched to a US-listed ticker | 651 | 178 | 473 |
-| after de-duplication, plus hand-collected events | 649 | 178 | 470 |
-| with price history on Yahoo Finance (120+ days before the event) | 540 | 143 | 397 |
-| small/mid-cap sponsors (the main sample) | 223 | 80 | 143 |
-| with a complete CAR[0,+3] window | 223 | 80 | 143 |
+| sponsor matched to a US-listed ticker | 642 | 175 | 467 |
+| after de-duplication, plus hand-collected events | 640 | 175 | 464 |
+| with price history: Yahoo Finance, or CRSP for delisted stocks (120+ days before the event) | 623 | 168 | 455 |
+| small/mid-cap sponsors (the main sample) | 303 | 105 | 198 |
+| with a complete CAR[0,+3] window | 303 | 105 | 198 |
 
 ## 2. Mean cumulative abnormal return, by group and window
 
 | sample | outcome | window | n | mean_car | median_car | share_negative | t_stat | bmp_z | p_bmp | p_wilcoxon | ci95_low | ci95_high |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| small/mid-cap | approval | CAR[0,+3] | 143 | +5.6% | +1.8% | 36% | 3.94 | 4.77 | <0.001 | <0.001 | +2.9% | +8.4% |
-| small/mid-cap | approval | CAR[0,+1] | 143 | +5.2% | +1.5% | 35% | 4.39 | 5.10 | <0.001 | <0.001 | +3.0% | +7.6% |
-| small/mid-cap | approval | CAR[-1,+1] | 143 | +5.2% | +2.1% | 32% | 4.34 | 4.94 | <0.001 | <0.001 | +3.0% | +7.7% |
-| small/mid-cap | approval | CAR[-10,-1] | 143 | +0.8% | -0.2% | 51% | 0.86 | 1.33 | 0.187 | 0.826 | -1.0% | +2.7% |
-| small/mid-cap | approval | CAR[+4,+20] | 143 | -3.3% | -4.3% | 61% | -2.77 | -1.76 | 0.080 | 0.002 | -5.7% | -1.0% |
-| small/mid-cap | crl | CAR[0,+3] | 80 | -22.3% | -13.7% | 74% | -6.77 | -6.35 | <0.001 | <0.001 | -28.5% | -16.1% |
-| small/mid-cap | crl | CAR[0,+1] | 80 | -17.6% | -5.2% | 71% | -5.73 | -5.66 | <0.001 | <0.001 | -23.5% | -11.8% |
-| small/mid-cap | crl | CAR[-1,+1] | 80 | -17.8% | -6.6% | 69% | -5.61 | -5.57 | <0.001 | <0.001 | -23.9% | -11.8% |
-| small/mid-cap | crl | CAR[-10,-1] | 80 | -1.3% | -0.6% | 55% | -0.45 | -1.19 | 0.237 | 0.352 | -6.6% | +4.5% |
-| small/mid-cap | crl | CAR[+4,+20] | 80 | +0.9% | +0.3% | 49% | 0.40 | 0.41 | 0.685 | 0.992 | -3.6% | +5.6% |
-| large pharma | approval | CAR[0,+3] | 254 | +0.3% | +0.2% | 46% | 1.50 | 1.40 | 0.163 | 0.116 | -0.1% | +0.7% |
-| large pharma | approval | CAR[0,+1] | 254 | +0.1% | +0.2% | 47% | 0.63 | 1.03 | 0.303 | 0.412 | -0.2% | +0.4% |
-| large pharma | approval | CAR[-1,+1] | 254 | +0.2% | +0.2% | 46% | 0.82 | 1.03 | 0.303 | 0.312 | -0.2% | +0.7% |
-| large pharma | approval | CAR[-10,-1] | 254 | -0.3% | -0.6% | 54% | -1.16 | -1.13 | 0.258 | 0.182 | -0.9% | +0.2% |
-| large pharma | approval | CAR[+4,+20] | 252 | +0.1% | +0.2% | 49% | 0.34 | 0.28 | 0.782 | 0.597 | -0.7% | +0.9% |
+| small/mid-cap | approval | CAR[0,+3] | 198 | +7.0% | +2.0% | 38% | 4.46 | 4.93 | <0.001 | <0.001 | +4.1% | +10.2% |
+| small/mid-cap | approval | CAR[0,+1] | 198 | +6.4% | +1.3% | 38% | 4.40 | 4.84 | <0.001 | <0.001 | +3.8% | +9.4% |
+| small/mid-cap | approval | CAR[-1,+1] | 198 | +6.5% | +2.1% | 36% | 4.46 | 4.90 | <0.001 | <0.001 | +3.9% | +9.5% |
+| small/mid-cap | approval | CAR[-10,-1] | 198 | +1.1% | -0.2% | 51% | 1.36 | 1.96 | 0.051 | 0.852 | -0.4% | +2.7% |
+| small/mid-cap | approval | CAR[+4,+20] | 196 | -4.2% | -4.2% | 62% | -3.52 | -2.55 | 0.011 | <0.001 | -6.6% | -2.0% |
+| small/mid-cap | crl | CAR[0,+3] | 105 | -24.0% | -17.7% | 76% | -8.38 | -7.92 | <0.001 | <0.001 | -29.6% | -18.7% |
+| small/mid-cap | crl | CAR[0,+1] | 105 | -19.3% | -6.9% | 74% | -7.35 | -7.13 | <0.001 | <0.001 | -24.5% | -14.2% |
+| small/mid-cap | crl | CAR[-1,+1] | 105 | -19.0% | -8.4% | 73% | -7.16 | -6.93 | <0.001 | <0.001 | -24.2% | -13.7% |
+| small/mid-cap | crl | CAR[-10,-1] | 105 | +1.2% | -0.8% | 54% | 0.30 | -0.13 | 0.896 | 0.253 | -5.3% | +9.7% |
+| small/mid-cap | crl | CAR[+4,+20] | 105 | +0.2% | +0.3% | 50% | 0.10 | 0.30 | 0.764 | 0.902 | -3.8% | +4.3% |
+| large pharma | approval | CAR[0,+3] | 257 | +0.3% | +0.2% | 46% | 1.55 | 1.46 | 0.144 | 0.096 | -0.1% | +0.7% |
+| large pharma | approval | CAR[0,+1] | 257 | +0.1% | +0.2% | 47% | 0.67 | 1.08 | 0.282 | 0.383 | -0.2% | +0.4% |
+| large pharma | approval | CAR[-1,+1] | 257 | +0.2% | +0.2% | 46% | 0.87 | 1.11 | 0.270 | 0.276 | -0.2% | +0.6% |
+| large pharma | approval | CAR[-10,-1] | 257 | -0.3% | -0.5% | 54% | -0.95 | -0.88 | 0.379 | 0.266 | -0.8% | +0.3% |
+| large pharma | approval | CAR[+4,+20] | 255 | +0.2% | +0.2% | 49% | 0.40 | 0.32 | 0.749 | 0.602 | -0.7% | +1.0% |
 | large pharma | crl | CAR[0,+3] | 63 | -0.3% | -0.4% | 56% | -0.83 | -1.17 | 0.247 | 0.443 | -1.1% | +0.4% |
 | large pharma | crl | CAR[0,+1] | 63 | -0.3% | -0.1% | 52% | -0.90 | -1.05 | 0.300 | 0.507 | -1.0% | +0.3% |
 | large pharma | crl | CAR[-1,+1] | 63 | -0.1% | +0.1% | 49% | -0.32 | -0.35 | 0.725 | 0.967 | -0.9% | +0.7% |
@@ -45,120 +45,122 @@ Benchmark: XBI. Headline window: CAR[0,+3] (trading days after the FDA decision 
 
 | check | outcome | n | mean_car | median_car | t_stat | bmp_z |
 |---|---|---|---|---|---|---|
-| Baseline: market model vs XBI | approval | 143 | +5.6% | +1.8% | 3.94 | 4.77 |
-| Baseline: market model vs XBI | crl | 80 | -22.3% | -13.7% | -6.77 | -6.35 |
-| Market model vs SPY | approval | 143 | +5.6% | +2.3% | 3.80 | 4.46 |
-| Market model vs SPY | crl | 80 | -21.8% | -15.7% | -6.60 | -6.37 |
-| Market-adjusted (stock minus XBI) | approval | 143 | +6.0% | +2.4% | 4.23 | 4.89 |
-| Market-adjusted (stock minus XBI) | crl | 80 | -21.3% | -13.4% | -6.50 | -6.22 |
-| Narrow window CAR[0,+1] | approval | 143 | +5.2% | +1.5% | 4.39 | 5.10 |
-| Narrow window CAR[0,+1] | crl | 80 | -17.6% | -5.2% | -5.73 | -5.66 |
-| Winsorised at 5% / 95% | approval | 143 | +5.0% | +1.8% | 4.68 | 4.77 |
-| Winsorised at 5% / 95% | crl | 80 | -21.7% | -13.7% | -7.23 | -6.35 |
-| Drop the 5 largest moves per outcome | approval | 138 | +3.5% | +1.5% | 3.25 | 4.12 |
-| Drop the 5 largest moves per outcome | crl | 75 | -17.8% | -13.0% | -6.31 | -6.00 |
-| Original applications only (no supplements) | approval | 143 | +5.6% | +1.8% | 3.94 | 4.77 |
-| Original applications only (no supplements) | crl | 79 | -22.7% | -14.1% | -6.88 | -6.44 |
-| One event per company (its first) | approval | 78 | +5.2% | +1.3% | 2.33 | 2.83 |
-| One event per company (its first) | crl | 53 | -21.3% | -15.4% | -5.35 | -4.87 |
-| Events 2012-2019 | approval | 38 | +6.7% | +1.3% | 2.20 | 2.76 |
-| Events 2012-2019 | crl | 12 | -20.0% | -14.2% | -3.04 | -3.26 |
-| Events 2020-2026 | approval | 105 | +5.1% | +2.1% | 3.25 | 3.87 |
-| Events 2020-2026 | crl | 68 | -22.7% | -13.7% | -6.12 | -5.61 |
-| FDA-sourced events only | approval | 136 | +4.8% | +1.5% | 3.48 | 4.35 |
-| FDA-sourced events only | crl | 77 | -21.4% | -13.3% | -6.61 | -6.24 |
-| Market cap under $10B at the event | approval | 86 | +7.3% | +2.7% | 3.26 | 3.64 |
-| Market cap under $10B at the event | crl | 67 | -23.8% | -16.6% | -6.42 | -6.02 |
-| PLACEBO: same stocks, 60 trading days earlier | approval | 142 | +0.7% | -0.4% | 0.52 | 0.51 |
-| PLACEBO: same stocks, 60 trading days earlier | crl | 80 | +1.3% | +0.8% | 0.80 | 0.61 |
+| Baseline: market model vs XBI | approval | 198 | +7.0% | +2.0% | 4.46 | 4.93 |
+| Baseline: market model vs XBI | crl | 105 | -24.0% | -17.7% | -8.38 | -7.92 |
+| Market model vs SPY | approval | 198 | +7.3% | +2.3% | 4.52 | 4.92 |
+| Market model vs SPY | crl | 105 | -23.7% | -17.9% | -8.21 | -7.94 |
+| Market-adjusted (stock minus XBI) | approval | 198 | +7.4% | +2.4% | 4.73 | 4.99 |
+| Market-adjusted (stock minus XBI) | crl | 105 | -23.4% | -18.2% | -8.20 | -7.86 |
+| Narrow window CAR[0,+1] | approval | 198 | +6.4% | +1.3% | 4.40 | 4.84 |
+| Narrow window CAR[0,+1] | crl | 105 | -19.3% | -6.9% | -7.35 | -7.13 |
+| Buy-and-hold abnormal return BHAR[0,+3] | approval | 198 | +7.0% | +1.8% | 4.38 | 4.85 |
+| Buy-and-hold abnormal return BHAR[0,+3] | crl | 105 | -23.8% | -19.7% | -9.05 | -8.46 |
+| Winsorised at 5% / 95% | approval | 198 | +5.6% | +2.0% | 5.88 | 4.93 |
+| Winsorised at 5% / 95% | crl | 105 | -23.4% | -17.7% | -8.95 | -7.92 |
+| Drop the 5 largest moves per outcome | approval | 193 | +4.5% | +1.8% | 4.50 | 5.13 |
+| Drop the 5 largest moves per outcome | crl | 100 | -20.4% | -16.8% | -8.17 | -7.63 |
+| Original applications only (no supplements) | approval | 198 | +7.0% | +2.0% | 4.46 | 4.93 |
+| Original applications only (no supplements) | crl | 104 | -24.4% | -18.1% | -8.49 | -8.01 |
+| One event per company (its first) | approval | 123 | +7.9% | +2.0% | 3.37 | 3.64 |
+| One event per company (its first) | crl | 75 | -23.1% | -18.5% | -6.83 | -6.41 |
+| Events 2012-2019 | approval | 60 | +8.7% | +1.3% | 2.28 | 2.50 |
+| Events 2012-2019 | crl | 23 | -20.3% | -24.3% | -4.07 | -3.97 |
+| Events 2020-2026 | approval | 138 | +6.2% | +2.2% | 4.11 | 4.72 |
+| Events 2020-2026 | crl | 82 | -25.1% | -17.5% | -7.38 | -6.83 |
+| FDA-sourced events only | approval | 189 | +6.4% | +1.8% | 4.03 | 4.45 |
+| FDA-sourced events only | crl | 101 | -23.6% | -17.7% | -8.25 | -7.84 |
+| Market cap under $10B at the event | approval | 88 | +7.3% | +2.7% | 3.35 | 3.77 |
+| Market cap under $10B at the event | crl | 68 | -23.4% | -16.0% | -6.38 | -5.97 |
+| PLACEBO: same stocks, 60 trading days earlier | approval | 196 | +1.0% | +0.2% | 1.08 | 1.27 |
+| PLACEBO: same stocks, 60 trading days earlier | crl | 104 | +0.7% | +0.4% | 0.56 | 0.57 |
 
 ## 4. Is a rejection a bigger move than an approval?
 
 | test | crl | approval | stat | p |
 |---|---|---|---|---|
-| mean of -CAR(CRL) vs mean of CAR(approval), Welch t | +22.3% | +5.6% | 4.67 | <0.001 |
-| same comparison, Mann-Whitney U | +13.7% | +1.8% | 7600.00 | <0.001 |
-| mean |CAR|, Welch t | +26.1% | +10.5% | 4.95 | <0.001 |
+| mean of -CAR(CRL) vs mean of CAR(approval), Welch t | +24.0% | +7.0% | 5.22 | <0.001 |
+| same comparison, Mann-Whitney U | +17.7% | +2.0% | 14244.00 | <0.001 |
+| mean |CAR|, Welch t | +27.8% | +11.9% | 5.53 | <0.001 |
 
 ## 5. What explains the size of the reaction? (OLS of CAR[0,+3], errors clustered by company)
 
 | outcome | term | coef | se | t | p | n | companies | r2 |
 |---|---|---|---|---|---|---|---|---|
-| approval | const | 0.07 | 0.03 | 2.47 | 0.015 | 143 | 80 | 0.00 |
-| approval | log10_dollar_volume | 0.01 | 0.02 | 0.36 | 0.721 | 143 | 80 | 0.00 |
-| approval | has_prior_approval | -0.01 | 0.03 | -0.24 | 0.809 | 143 | 80 | 0.00 |
-| approval | priority_review | -0.02 | 0.03 | -0.70 | 0.485 | 143 | 80 | 0.00 |
-| crl | const | -0.30 | 0.05 | -5.59 | <0.001 | 80 | 55 | 0.15 |
-| crl | log10_dollar_volume | 0.00 | 0.03 | 0.02 | 0.981 | 80 | 55 | 0.15 |
-| crl | has_prior_approval | 0.25 | 0.07 | 3.38 | 0.001 | 80 | 55 | 0.15 |
+| approval | const | 0.13 | 0.04 | 3.06 | 0.003 | 198 | 125 | 0.03 |
+| approval | log10_dollar_volume | 0.02 | 0.02 | 0.96 | 0.338 | 198 | 125 | 0.03 |
+| approval | has_prior_approval | -0.05 | 0.03 | -1.61 | 0.110 | 198 | 125 | 0.03 |
+| approval | priority_review | -0.06 | 0.04 | -1.65 | 0.102 | 198 | 125 | 0.03 |
+| crl | const | -0.30 | 0.04 | -7.07 | <0.001 | 105 | 78 | 0.13 |
+| crl | log10_dollar_volume | 0.01 | 0.03 | 0.34 | 0.737 | 105 | 78 | 0.13 |
+| crl | has_prior_approval | 0.23 | 0.06 | 3.68 | <0.001 | 105 | 78 | 0.13 |
 
 ## 6. Reaction by company size (average daily dollar volume before the event)
 
 | outcome | size_tercile | n | median_daily_dollar_volume_musd | mean_car | median_car | t_stat |
 |---|---|---|---|---|---|---|
-| approval | smallest third | 48 | 4.85 | +5.0% | +1.9% | 1.69 |
-| approval | middle third | 47 | 46.72 | +8.4% | +2.5% | 3.02 |
-| approval | largest third | 48 | 170.47 | +3.3% | +1.5% | 2.79 |
-| crl | smallest third | 27 | 0.92 | -32.3% | -21.0% | -4.96 |
-| crl | middle third | 26 | 4.78 | -22.7% | -14.8% | -3.65 |
-| crl | largest third | 27 | 36.35 | -11.9% | -4.5% | -3.54 |
+| approval | smallest third | 66 | 4.42 | +8.9% | +3.0% | 2.36 |
+| approval | middle third | 66 | 36.01 | +8.4% | +3.1% | 3.74 |
+| approval | largest third | 66 | 134.94 | +3.6% | +1.3% | 2.20 |
+| crl | smallest third | 35 | 0.83 | -31.4% | -32.7% | -6.11 |
+| crl | middle third | 35 | 3.24 | -24.4% | -15.4% | -4.47 |
+| crl | largest third | 35 | 33.77 | -16.3% | -11.7% | -4.09 |
 
 ## 7. Reaction by whether the company already had an approved novel drug
 
 | outcome | company | n | mean_car | median_car | t_stat | bmp_z |
 |---|---|---|---|---|---|---|
-| approval | no prior approval | 69 | +5.7% | +1.4% | 2.26 | 2.45 |
-| approval | has a prior approval | 74 | +5.4% | +1.9% | 3.88 | 4.64 |
-| crl | no prior approval | 56 | -29.7% | -23.3% | -7.09 | -6.24 |
-| crl | has a prior approval | 24 | -4.9% | -0.2% | -1.83 | -2.14 |
+| approval | no prior approval | 111 | +8.7% | +2.4% | 3.36 | 3.44 |
+| approval | has a prior approval | 87 | +4.8% | +1.9% | 3.67 | 4.24 |
+| crl | no prior approval | 78 | -30.2% | -26.4% | -8.66 | -7.86 |
+| crl | has a prior approval | 27 | -6.1% | -0.3% | -2.33 | -2.44 |
 
 ## 8. Abnormal return by day (small/mid-cap): when does the reaction arrive?
 
 | outcome | day | mean_ar | median_ar | share_with_biggest_move_this_day |
 |---|---|---|---|---|
-| approval | -2 | +0.4% | -0.0% |  |
-| approval | -1 | +0.1% | +0.1% |  |
-| approval | 0 | +2.3% | +0.7% | 19% |
-| approval | 1 | +2.9% | +0.5% | 45% |
-| approval | 2 | +0.5% | +0.1% | 10% |
-| approval | 3 | -0.2% | -0.1% | 9% |
-| approval | 4 | -0.4% | -0.5% | 5% |
-| approval | 5 | +0.1% | -0.2% | 11% |
-| approval | 6 | -0.4% | -0.4% |  |
-| crl | -2 | -1.2% | -0.5% |  |
-| crl | -1 | -0.2% | +0.4% |  |
-| crl | 0 | -2.9% | -0.8% | 15% |
-| crl | 1 | -14.7% | -2.8% | 46% |
-| crl | 2 | -2.1% | +0.1% | 14% |
-| crl | 3 | -2.6% | -1.2% | 12% |
-| crl | 4 | -0.4% | -0.1% | 4% |
-| crl | 5 | -0.2% | -0.2% | 9% |
-| crl | 6 | -0.0% | -0.1% |  |
+| approval | -2 | +0.4% | +0.1% |  |
+| approval | -1 | +0.1% | +0.0% |  |
+| approval | 0 | +2.5% | +0.6% | 20% |
+| approval | 1 | +3.9% | +0.8% | 44% |
+| approval | 2 | +0.7% | +0.1% | 12% |
+| approval | 3 | -0.1% | -0.1% | 10% |
+| approval | 4 | -0.3% | -0.4% | 5% |
+| approval | 5 | -0.3% | -0.4% | 10% |
+| approval | 6 | -0.5% | -0.5% |  |
+| crl | -2 | -1.1% | -0.3% |  |
+| crl | -1 | +0.4% | +0.3% |  |
+| crl | 0 | -2.4% | -0.9% | 14% |
+| crl | 1 | -16.9% | -5.9% | 50% |
+| crl | 2 | -2.3% | -0.4% | 13% |
+| crl | 3 | -2.4% | -1.4% | 13% |
+| crl | 4 | -0.1% | -0.1% | 3% |
+| crl | 5 | -0.3% | -0.2% | 7% |
+| crl | 6 | -0.1% | -0.2% |  |
 
 ## 9. Rejections by the reason the FDA gave (read from the letter text)
 
 | fda_reason | company | n | mean_car | median_car | share_negative | t_stat | bmp_z |
 |---|---|---|---|---|---|---|---|
-| clinical | all companies | 31 | -32.3% | -25.7% | 81% | -5.45 | -4.74 |
-| clinical | no prior approval | 22 | -43.6% | -44.9% | 95% | -6.36 | -4.96 |
-| clinical | has a prior approval | 9 | -4.5% | +0.2% | 44% | -1.14 | -1.27 |
-| manufacturing only | all companies | 45 | -14.1% | -6.8% | 69% | -4.14 | -4.11 |
-| manufacturing only | no prior approval | 30 | -18.5% | -13.6% | 73% | -4.04 | -3.81 |
-| manufacturing only | has a prior approval | 15 | -5.2% | -1.9% | 60% | -1.40 | -1.66 |
+| clinical | all companies | 45 | -32.5% | -25.7% | 82% | -6.63 | -5.79 |
+| clinical | no prior approval | 35 | -39.9% | -34.7% | 91% | -7.14 | -5.91 |
+| clinical | has a prior approval | 10 | -6.4% | +0.0% | 50% | -1.60 | -1.45 |
+| manufacturing only | all companies | 54 | -16.9% | -13.1% | 72% | -5.33 | -5.34 |
+| manufacturing only | no prior approval | 38 | -21.2% | -19.2% | 76% | -5.27 | -5.08 |
+| manufacturing only | has a prior approval | 16 | -6.4% | -3.2% | 62% | -1.74 | -1.99 |
 
 | test | clinical | manufacturing_only | stat | p |
 |---|---|---|---|---|
-| clinical vs manufacturing only, Welch t | -32.3% | -14.1% | -2.66 | 0.011 |
-| same comparison, Mann-Whitney U | -25.7% | -6.8% | 464.00 | 0.014 |
+| clinical vs manufacturing only, Welch t | -32.5% | -16.9% | -2.68 | 0.009 |
+| same comparison, Mann-Whitney U | -25.7% | -13.1% | 873.00 | 0.016 |
 
 OLS of CAR[0,+3] for rejections, errors clustered by company:
 
 | term | coef | se | t | p | n | companies | r2 |
 |---|---|---|---|---|---|---|---|
-| const | -0.20 | 0.05 | -4.26 | <0.001 | 76 | 55 | 0.25 |
-| clinical_deficiency | -0.19 | 0.07 | -2.72 | 0.009 | 76 | 55 | 0.25 |
-| has_prior_approval | 0.20 | 0.08 | 2.59 | 0.012 | 76 | 55 | 0.25 |
-| log10_dollar_volume | 0.03 | 0.04 | 0.86 | 0.394 | 76 | 55 | 0.25 |
+| const | -0.22 | 0.04 | -5.56 | <0.001 | 99 | 76 | 0.20 |
+| clinical_deficiency | -0.15 | 0.06 | -2.67 | 0.009 | 99 | 76 | 0.20 |
+| has_prior_approval | 0.19 | 0.07 | 2.90 | 0.005 | 99 | 76 | 0.20 |
+| log10_dollar_volume | 0.03 | 0.03 | 0.88 | 0.383 | 99 | 76 | 0.20 |
 
 ## 10. The company's own SEC filing: timing, filing-anchored returns, and disclosure
 
@@ -166,25 +168,25 @@ When the company's own filing reached the market, relative to the FDA's date:
 
 | outcome | events | company_filings_held | filing_found | before_open | market_hours | after_close | same_day_as_fda | 1_day_later | 2_days_later | 3+_days_later |
 |---|---|---|---|---|---|---|---|---|---|---|
-| approval | 143 | 142 | 98 | 29% | 22% | 49% | 22% | 55% | 10% | 12% |
-| crl | 80 | 78 | 56 | 57% | 7% | 36% | 4% | 48% | 34% | 14% |
+| approval | 198 | 145 | 98 | 29% | 22% | 49% | 22% | 55% | 10% | 12% |
+| crl | 105 | 80 | 57 | 56% | 7% | 37% | 4% | 47% | 35% | 14% |
 
 Abnormal returns anchored on the filing day (day 0 = first trading day the filing could move the price):
 
 | outcome | n | mean_ar_filing_day | median_ar_filing_day | mean_car_filing[-1,+1] | median_car_filing[-1,+1] | t_stat | bmp_z | same_events_CAR[0,+3]_from_fda_date |
 |---|---|---|---|---|---|---|---|---|
 | approval | 98 | +3.4% | +1.4% | +5.0% | +1.4% | 2.82 | 3.03 | +6.2% |
-| crl | 56 | -20.6% | -12.6% | -28.2% | -21.2% | -6.87 | -6.22 | -28.5% |
+| crl | 57 | -20.1% | -12.2% | -27.8% | -21.0% | -6.84 | -6.21 | -27.7% |
 
 Rejections by whether the company filed an 8-K / 6-K about the letter (CAR[0,+3] from the FDA date):
 
 | disclosure | n | mean_car | median_car | share_negative | share_within_5pct |
 |---|---|---|---|---|---|
-| 8-K or 6-K about the letter found | 56 | -28.5% | -25.1% | 75% | 20% |
-| filings held, none mentions the letter | 22 | -6.1% | -4.4% | 68% | 41% |
-| company not in the SEC's current ticker list | 2 | -26.6% | -26.6% | 100% | 50% |
+| 8-K or 6-K about the letter found | 57 | -27.7% | -25.0% | 74% | 19% |
+| filings held, none mentions the letter | 23 | -5.7% | -4.3% | 65% | 43% |
+| company not in the SEC's current ticker list | 25 | -32.4% | -30.8% | 92% | 8% |
 
-Filing found vs filings held but none mentions the letter: Welch t = -4.44, p < 0.001.
+Filing found vs filings held but none mentions the letter: Welch t = -4.42, p < 0.001.
 
 ## 11. Market cap and cash runway before the decision
 
@@ -192,19 +194,19 @@ Coverage (US filers with XBRL data; ADS tickers have no market cap):
 
 | outcome | events | with_market_cap | with_runway | median_market_cap_musd | median_runway_years |
 |---|---|---|---|---|---|
-| approval | 143 | 119 | 107 | 3871.47 | 4.00 |
-| crl | 80 | 68 | 56 | 492.95 | 2.22 |
+| approval | 198 | 121 | 109 | 3871.47 | 4.10 |
+| crl | 105 | 69 | 57 | 497.90 | 2.24 |
 
 OLS of CAR[0,+3], errors clustered by company (market cap and runway are centred):
 
 | outcome | term | coef | se | t | p | n | companies | r2 |
 |---|---|---|---|---|---|---|---|---|
-| approval | const | 0.01 | 0.04 | 0.18 | 0.859 | 91 | 60 | 0.08 |
-| approval | has_prior_approval | 0.09 | 0.03 | 2.73 | 0.008 | 91 | 60 | 0.08 |
-| approval | log10_market_cap | 0.01 | 0.02 | 0.51 | 0.613 | 91 | 60 | 0.08 |
-| approval | runway_years | -0.03 | 0.02 | -1.96 | 0.054 | 91 | 60 | 0.08 |
-| approval | priority_review | -0.01 | 0.04 | -0.32 | 0.751 | 91 | 60 | 0.08 |
-| crl | const | -0.24 | 0.06 | -4.10 | <0.001 | 49 | 40 | 0.26 |
+| approval | const | 0.00 | 0.04 | 0.10 | 0.920 | 93 | 60 | 0.08 |
+| approval | has_prior_approval | 0.09 | 0.03 | 2.83 | 0.006 | 93 | 60 | 0.08 |
+| approval | log10_market_cap | 0.01 | 0.02 | 0.34 | 0.733 | 93 | 60 | 0.08 |
+| approval | runway_years | -0.03 | 0.01 | -1.92 | 0.060 | 93 | 60 | 0.08 |
+| approval | priority_review | -0.01 | 0.04 | -0.25 | 0.805 | 93 | 60 | 0.08 |
+| crl | const | -0.24 | 0.06 | -4.03 | <0.001 | 49 | 40 | 0.26 |
 | crl | clinical_deficiency | -0.16 | 0.09 | -1.83 | 0.074 | 49 | 40 | 0.26 |
 | crl | has_prior_approval | 0.21 | 0.09 | 2.19 | 0.035 | 49 | 40 | 0.26 |
 | crl | log10_market_cap | 0.06 | 0.07 | 0.79 | 0.432 | 49 | 40 | 0.26 |
@@ -214,34 +216,34 @@ Reaction by market cap the day before the decision:
 
 | outcome | market_cap_tercile | n | median_market_cap_musd | mean_car | median_car | t_stat |
 |---|---|---|---|---|---|---|
-| approval | smallest third | 40 | 494.12 | +8.2% | +3.7% | 1.96 |
-| approval | middle third | 39 | 3871.47 | +6.6% | +2.5% | 2.74 |
+| approval | smallest third | 41 | 533.87 | +8.4% | +3.8% | 2.07 |
+| approval | middle third | 40 | 3922.51 | +6.4% | +2.3% | 2.72 |
 | approval | largest third | 40 | 16173.19 | +3.6% | +1.7% | 2.61 |
 | crl | smallest third | 23 | 148.82 | -33.4% | -21.0% | -4.93 |
-| crl | middle third | 22 | 492.95 | -28.9% | -28.5% | -3.97 |
-| crl | largest third | 23 | 2704.80 | -8.4% | -4.3% | -2.64 |
+| crl | middle third | 23 | 497.90 | -27.7% | -28.1% | -3.93 |
+| crl | largest third | 23 | 2756.47 | -8.2% | -4.3% | -2.56 |
 
 ## 12. The ten largest moves in each direction (small/mid-cap)
 
 | ticker | drug | day0 | outcome | CAR[0,+3] | source |
 |---|---|---|---|---|---|
+| APLT | NDA 219195 | 2024-11-27 | crl | -111.9% | openFDA CRL |
 | OTLK | ONS-5010 | 2023-08-30 | crl | -96.7% | manual (company press release) |
 | OTLK | BLA 761320 | 2025-12-30 | crl | -95.1% | openFDA CRL |
 | AKBA | NDA 215192 | 2022-03-29 | crl | -92.0% | openFDA CRL |
 | OTLK | BLA 761320 | 2025-08-27 | crl | -87.5% | openFDA CRL |
+| ORPH | NDA 214927 | 2021-06-17 | crl | -79.4% | openFDA CRL |
 | NERV | NDA 217002 | 2024-02-26 | crl | -73.2% | openFDA CRL |
 | TLPH | NDA 209128 | 2017-10-11 | crl | -71.3% | openFDA CRL |
 | VRCA | NDA 212905 | 2022-05-23 | crl | -70.6% | openFDA CRL |
 | FENC | NDA 212937 | 2021-11-26 | crl | -69.3% | openFDA CRL |
-| REPL | BL 125827 | 2025-07-21 | crl | -66.3% | openFDA CRL |
-| CRMD | NDA 214520 | 2021-02-26 | crl | -65.7% | openFDA CRL |
-| TGTX | BRIUMVI (ublituximab-xiiy) | 2022-12-28 | approval | +34.3% | openFDA Drugs@FDA |
-| VNDA | BYSANTI (milsaperidone) | 2026-02-20 | approval | +35.6% | openFDA Drugs@FDA |
-| BCRX | ORLADEYO (berotralstat dihydrochloride) | 2020-12-03 | approval | +36.1% | openFDA Drugs@FDA |
-| RIGL | REZLIDHIA (olutasidenib) | 2022-12-01 | approval | +39.1% | openFDA Drugs@FDA |
 | BIIB | ADUHELM (aducanumab-avwa) | 2021-06-07 | approval | +39.1% | openFDA Drugs@FDA |
 | EOLS | JEUVEAU (prabotulinumtoxina-xvfs) | 2019-02-01 | approval | +41.0% | openFDA Drugs@FDA |
+| PTLA | BEVYXXA (betrixaban) | 2017-06-23 | approval | +44.7% | openFDA Drugs@FDA |
 | AXSM | Auvelity | 2022-08-19 | approval | +47.5% | manual (company press release) |
 | IOVA | Amtagvi | 2024-02-16 | approval | +54.1% | manual (company press release) |
+| AVEO | FOTIVDA (tivozanib hydrochloride) | 2021-03-10 | approval | +64.5% | openFDA Drugs@FDA |
 | OMER | YARTEMLEA (narsoplimab-wuug) | 2025-12-23 | approval | +78.4% | openFDA Drugs@FDA |
 | SRPT | EXONDYS 51 (eteplirsen) | 2016-09-19 | approval | +89.7% | openFDA Drugs@FDA |
+| CCXI | TAVNEOS (avacopan) | 2021-10-07 | approval | +95.5% | openFDA Drugs@FDA |
+| ITCI | CAPLYTA (lumateperone tosylate) | 2019-12-20 | approval | +193.1% | openFDA Drugs@FDA |

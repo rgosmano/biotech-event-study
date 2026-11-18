@@ -1,24 +1,26 @@
 # How Do Biotech Stocks Price FDA Decisions?
 
-An event study of abnormal stock returns around 223 FDA approvals and Complete Response Letters (CRLs), 2012–2026.
+An event study of abnormal stock returns around 303 FDA approvals and Complete Response Letters (CRLs), 2012–2026, including companies later acquired or delisted (CRSP data).
 
 **Write-up: [docs/paper.pdf](docs/paper.pdf)** ([Markdown](docs/paper.md), [LaTeX](docs/paper.tex)). All tables: [output/results.md](output/results.md).
 
 ## Findings
 
-| | Approval (n = 143) | CRL (n = 80) |
+| | Approval (n = 198) | CRL (n = 105) |
 |---|---|---|
-| Mean abnormal return, days 0 to +3 | **+5.6%** (t = 3.9) | **−22.3%** (t = −6.8) |
-| Median | +1.8% | −13.7% |
-| Run-up, days −10 to −1 | +0.8% (t = 0.9) | −1.3% (t = −0.4) |
-| Drift, days +4 to +20 | −3.3% (t = −2.8, not robust) | +0.9% (t = 0.4) |
+| Mean abnormal return, days 0 to +3 | **+7.0%** (t = 4.5) | **−24.0%** (t = −8.4) |
+| Median | +2.0% | −17.7% |
+| Run-up, days −10 to −1 | +1.1% (t = 1.4) | +1.2% (t = 0.3) |
+| Drift, days +4 to +20 | −4.2% (t = −3.5) | +0.2% (t = 0.1) |
 
-- A rejection moves the stock four times as much as an approval.
-- The rejection effect is concentrated in companies with no approved drug: −29.7% for them, −4.9% for companies that already had one. Market cap and cash runway add nothing once that is controlled.
-- The FDA's reason matters: a clinical deficiency costs −32.3%, a manufacturing-only one −14.1% (p = 0.011). A clinical rejection at a company with no approved drug costs −43.6%.
-- Rejections the company reported in an 8-K cost −28.5%. Rejections it did not file about cost −6.1%.
+- A rejection moves the stock more than three times as much as an approval.
+- The rejection effect is concentrated in companies with no approved drug: −30.2% for them, −6.1% for companies that already had one. Market cap and cash runway add nothing once that is controlled.
+- The FDA's reason matters: a clinical deficiency costs −32.5%, a manufacturing-only one −16.9% (p = 0.009). A clinical rejection at a company with no approved drug costs −39.9%.
+- Rejections the company reported in an 8-K cost −27.7%. Rejections it held filings for but did not report cost −5.7%.
 - There is no sign of leakage before the decision and no drift after a rejection.
-- The reaction arrives on day +1. Only 4% of rejection 8-Ks reach the market on the FDA's date. Anchoring on the 8-K instead gives the same loss (−28.2% vs −28.5% for the same events).
+- After an approval the stock gives back 4.2% over the next month. It passes every test but is untested out of sample.
+- The reaction arrives on day +1. Only 4% of rejection 8-Ks reach the market on the FDA's date. Anchoring on the 8-K instead gives the same loss (−27.8% vs −27.7% for the same events).
+- Survivorship bias is real: with free (still-listed) data alone the estimates would be +5.6% and −22.0%.
 - Falsification checks pass: no effect 60 trading days earlier, and no effect for large pharma.
 
 ![Mean cumulative abnormal return around FDA decisions](output/fig_car_paths.png)
@@ -47,7 +49,7 @@ python -m src.sec_data
 
 Then `python -m src.announcements` and `python -m src.fundamentals` turn the download into `data/announcements.csv` and `data/fundamentals.csv`.
 
-**CRSP (prices for acquired and delisted companies).** `python run.py` writes `data/crsp_ticker_list.txt`, the 68 tickers Yahoo no longer carries. In WRDS, open CRSP → Stock / Security Files → Daily Stock File, upload that list as ticker codes, choose 2011-01-01 to today, select ticker, return, delisting return (if offered), price and volume, and download as CSV. Save it as `data/crsp_daily.csv` and re-run `python run.py`. The file is licensed to you: it is in `.gitignore` and must not be published.
+**CRSP (prices for acquired and delisted companies).** `python run.py` writes `data/crsp_ticker_list.txt`, the tickers Yahoo no longer carries. In WRDS, open CRSP → Annual Update → Stock - Version 2 (CIZ) → Daily Stock File, upload that list as ticker codes, choose 2011-01-01 to the latest date, select `PERMNO`, `DlyCalDt`, `Ticker`, `DlyRet`, `DlyPrc`, `DlyVol` and `SecurityNm`, and download as CSV. PERMNO lets the loader skip tickers that were later reused by another company; the matches are written to `output/crsp_matches.csv`. Save it as `data/crsp_daily.csv` and re-run `python run.py`. The file is licensed to you: it is in `.gitignore` and must not be published.
 
 ## Layout
 
@@ -83,25 +85,27 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 ## What still needs doing
 
 1. **Check the hand-reviewed parts yourself.** One wrong ticker match (Evofem before 2018) was already found this way. Read `data/sponsor_aliases.csv` and spot-check ten rows against the companies' own history. Open ten rows of `output/results_by_event.csv` and confirm the date and the move against a news article or the company's 8-K.
-2. **Fix survivorship with CRSP.** 98 events were dropped because Yahoo has no prices for acquired or delisted companies. CRSP daily returns (WRDS, free through Penn) include them and their delisting returns.
+2. **Get SEC data for delisted companies.** SEC filings were searched only for companies in the SEC's current ticker list, so the 25 rejections at acquired or delisted companies have no 8-K timing or market cap. Their CIKs can be taken from CRSP or EDGAR company search.
 3. **Use press-release timestamps.** 8-K acceptance times are now in (`src/announcements.py`), but a press release often precedes the 8-K. Wire-service timestamps would allow a clean one-day window.
-4. **Test the post-approval reversal on new data.** It is borderline here. A pre-registered test on CRSP data would settle it.
+4. **Test the post-approval drift on new data.** It passes every test in this sample. Fix the test now and run it on decisions after 2026, or on 2000–2011.
 5. **Cover ADS-listed companies.** Market cap is blank for them because the ADS-to-share ratio is not in the data.
 
 ## Interview prep: questions to be ready for
 
 - Why a market model against XBI and not the S&P 500? What changes if you switch? (Section 5 of the paper: almost nothing.)
 - Why is the window [0,+3] and not [0,+1]? (The FDA's date leads the announcement. See the timing table.)
-- The mean is −21.9% but the median is −13.3%. Which one do you quote, and why are they different?
+- The mean is −24.0% but the median is −17.7%. Which one do you quote, and why are they different?
+- One CAR is −112%. How can a stock lose more than 100%? (It can't: summing daily returns overstates a crash. The BHAR check compounds instead.)
 - Why four significance tests? What does the BMP test fix that a t-test does not?
 - What is the placebo test and what would it have meant if it had failed?
 - What is survivorship bias here, and which way does it push the result?
-- Is this a trading strategy? (No. You cannot know the outcome in advance. The only tradeable-looking pattern is not robust.)
+- Is this a trading strategy? (Not the main result: you cannot know the outcome in advance. The post-approval drift is a candidate, but it is untested out of sample and shorting small biotechs is costly.)
 - Why cluster standard errors by company?
 - Unfiled rejections lose 6% and filed ones 28%. Does that mean companies should not file? (No. Filing is required when news is material, so the unfiled ones are the immaterial ones. That is selection, not an effect.)
 - Small companies lose more, yet market cap is not significant in the regression. How can both be true?
 - How did you find the wrong Evofem match, and what does that say about the other matches?
+- A ticker can be reused by another company. How did you avoid mixing their prices? (CRSP PERMNO, checked by name.)
 
 ## Resume bullet
 
-> **Biotech FDA Event Study** — Built a Python pipeline that assembles 650+ FDA approval and rejection decisions (2012–2026) from openFDA records, matches sponsors to tickers, and measures abnormal returns with a market model vs. XBI. Found rejections cost small and mid-cap sponsors a mean 22.3% over four days (t = −6.8, n = 80) vs. +5.6% for approvals (n = 143), with the loss concentrated in companies with no approved product (−30% vs. −5%) and in rejections citing clinical rather than manufacturing deficiencies (−32% vs. −14%, coded from the FDA letter text); confirmed timing against SEC 8-K acceptance times and validated with placebo dates and a large-pharma control group.
+> **Biotech FDA Event Study** — Built a Python pipeline that assembles 600+ FDA approval and rejection decisions (2012–2026) from openFDA records, links them to CRSP and SEC EDGAR data, and measures abnormal returns with a market model vs. XBI. Found rejections cost small and mid-cap sponsors a mean 24.0% over four days (t = −8.4, n = 105) vs. +7.0% for approvals (n = 198), with the loss concentrated in companies with no approved product (−30% vs. −6%) and in rejections citing clinical rather than manufacturing deficiencies (−33% vs. −17%, coded from the FDA letter text); corrected survivorship bias with CRSP delisted-stock returns and validated with placebo dates and a large-pharma control group.
