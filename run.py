@@ -304,6 +304,8 @@ def main():
         more.append(filing_sections(sm, rets, rets[args.market], out))
     if "market_cap" in sm:
         more.append(fundamentals_sections(sm, out))
+    if (out / "crsp_matches.csv").exists() and crsp_file.exists():
+        more.append(survivorship_section(sm, out))
 
     write_markdown(out / "results.md", args.market, funnel, summ, rob, asym, reg, terc, sm, timing, prior,
                    reason, reason_test, reason_reg, more)
@@ -389,6 +391,31 @@ def filing_sections(sm, rets, mkt, out):
     print("\n=== 8-K timing ===\n" + timing.to_string(index=False) + "\n" + cars.to_string(index=False)
           + "\n" + disc.to_string(index=False) + f"\nWelch t={w.statistic:.2f} p={w.pvalue:.4f}")
     return "The company's own SEC filing: timing, filing-anchored returns, and disclosure", body
+
+
+def survivorship_section(sm, out):
+    """Compare companies still listed (Yahoo prices) with those later acquired or delisted (CRSP only)."""
+    used = pd.read_csv(out / "crsp_matches.csv").query("used")
+    crsp = set(zip(used.ticker, pd.to_datetime(used.event_date)))
+    is_crsp = [(t, d) in crsp or t in set(used.ticker) for t, d in zip(sm.ticker, sm.event_date)]
+    d = sm.assign(price_source=np.where(is_crsp, "CRSP (later acquired or delisted)", "Yahoo (still listed)"))
+    rows = []
+    for outcome in ("approval", "crl"):
+        g = d[d.outcome == outcome]
+        a = g[g.price_source.str.startswith("CRSP")][PRIMARY].dropna()
+        b = g[g.price_source.str.startswith("Yahoo")][PRIMARY].dropna()
+        w = stats.ttest_ind(a, b, equal_var=False)
+        for label, x in (("Yahoo (still listed)", b), ("CRSP (later acquired or delisted)", a), ("all", g[PRIMARY].dropna())):
+            rows.append({"outcome": outcome, "price_source": label, "n": len(x), "mean_car": x.mean(),
+                         "median_car": x.median(), "welch_t_crsp_vs_yahoo": w.statistic,
+                         "p_crsp_vs_yahoo": w.pvalue,
+                         "mean_drift_+4_+20": g.loc[x.index, "CAR[+4,+20]"].mean()})
+    t = pd.DataFrame(rows)
+    t.to_csv(out / "survivorship.csv", index=False)
+    print("\n=== Survivorship ===\n" + t.to_string(index=False))
+    body = md_table(t, pct=("mean_car", "median_car", "mean_drift_+4_+20"), num=("welch_t_crsp_vs_yahoo",),
+                    p=("p_crsp_vs_yahoo",))
+    return "Survivorship: still-listed companies vs companies later acquired or delisted", body
 
 
 def fundamentals_sections(sm, out):

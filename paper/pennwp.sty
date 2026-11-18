@@ -1,0 +1,70 @@
+% pennwp.sty -- working-paper layout modelled on the ICLR conference style:
+% Times, a 5.5in text block, small-caps headings, a running header with a rule,
+% unindented paragraphs, author-year citations and boxed links.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pennwp}[2026/11/17 working-paper layout]
+
+\RequirePackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,headheight=12pt,headsep=25pt,hcentering]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{times}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage[round,authoryear]{natbib}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage[pdfborder={0 0 1}]{hyperref}
+\RequirePackage{url}
+
+% paragraphs
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\setlength{\emergencystretch}{1.5em}
+
+% running header
+\newcommand{\@runninghead}{Working paper}
+\newcommand{\runninghead}[1]{\renewcommand{\@runninghead}{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\@runninghead}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\@runninghead}\fancyfoot[C]{\thepage}}
+
+% headings in small caps
+\titleformat{\section}{\large\scshape}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\scshape}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{6pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt plus 1pt}
+
+% captions
+\captionsetup{font=small,labelsep=colon,skip=6pt}
+\captionsetup[table]{position=top}
+
+% title block
+\renewcommand{\@maketitle}{%
+  \vbox{\hsize\textwidth
+    \vspace*{0.3in}
+    {\LARGE\scshape\raggedright \@title\par}
+    \vskip 0.25in
+    {\raggedright\@author\par}
+    \vskip 0.1in}}
+\renewcommand{\maketitle}{\par\begingroup\@maketitle\endgroup
+  \thispagestyle{plain}\setcounter{footnote}{0}}
+
+% abstract: centred small-caps heading, indented block
+\renewenvironment{abstract}{%
+  \vskip 0.15in
+  \centerline{\large\scshape Abstract}
+  \vspace{0.5ex}
+  \begin{list}{}{\setlength{\leftmargin}{0.5in}\setlength{\rightmargin}{0.5in}\setlength{\parsep}{5.5pt}}
+  \item\relax}{\end{list}\vskip 0.1in}
+
+\endinput

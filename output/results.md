@@ -223,7 +223,18 @@ Reaction by market cap the day before the decision:
 | crl | middle third | 23 | 497.90 | -27.7% | -28.1% | -3.93 |
 | crl | largest third | 23 | 2756.47 | -8.2% | -4.3% | -2.56 |
 
-## 12. The ten largest moves in each direction (small/mid-cap)
+## 12. Survivorship: still-listed companies vs companies later acquired or delisted
+
+| outcome | price_source | n | mean_car | median_car | welch_t_crsp_vs_yahoo | p_crsp_vs_yahoo | mean_drift_+4_+20 |
+|---|---|---|---|---|---|---|---|
+| approval | Yahoo (still listed) | 146 | +5.6% | +1.8% | 1.16 | 0.252 | -3.2% |
+| approval | CRSP (later acquired or delisted) | 52 | +11.0% | +4.2% | 1.16 | 0.252 | -7.0% |
+| approval | all | 198 | +7.0% | +2.0% | 1.16 | 0.252 | -4.2% |
+| crl | Yahoo (still listed) | 81 | -22.0% | -13.3% | -1.33 | 0.191 | +0.9% |
+| crl | CRSP (later acquired or delisted) | 24 | -31.0% | -28.7% | -1.33 | 0.191 | -2.3% |
+| crl | all | 105 | -24.0% | -17.7% | -1.33 | 0.191 | +0.2% |
+
+## 13. The ten largest moves in each direction (small/mid-cap)
 
 | ticker | drug | day0 | outcome | CAR[0,+3] | source |
 |---|---|---|---|---|---|

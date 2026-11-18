@@ -2,7 +2,7 @@
 
 An event study of abnormal stock returns around 303 FDA approvals and Complete Response Letters (CRLs), 2012–2026, including companies later acquired or delisted (CRSP data).
 
-**Write-up: [docs/paper.pdf](docs/paper.pdf)** ([Markdown](docs/paper.md), [LaTeX](docs/paper.tex)). All tables: [output/results.md](output/results.md).
+**Write-up: [docs/paper.pdf](docs/paper.pdf)** (LaTeX source in [paper/](paper/main.tex)). All tables: [output/results.md](output/results.md).
 
 ## Findings
 
@@ -34,6 +34,7 @@ python run.py                          # prices, statistics, tables, charts
 python run.py --market SPY             # same study against the S&P 500
 python tests/test_event_study.py       # checks the maths on simulated data
 python tests/test_data_steps.py        # checks the data steps on made-up inputs
+python tools/build_paper.py            # paper PDF (needs MiKTeX or TeX Live)
 ```
 
 Prices download from Yahoo Finance the first time and are cached in `data/prices.csv`. Use `python run.py --retry-missing` to ask again for tickers that returned nothing.
@@ -67,8 +68,9 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 | `data/sponsor_aliases.csv` | Hand-reviewed sponsor → ticker rules (subsidiaries, renamed and acquired companies) |
 | `data/events_manual.csv` | 22 hand-collected events; 14 are not in the FDA datasets |
 | `data/sponsor_ticker_map.csv` | Every sponsor name and how it was matched (generated, for audit) |
-| `docs/paper.md` | The write-up (the source for the PDF and LaTeX versions) |
-| `tools/build_paper.py` | Turns `docs/paper.md` into `docs/paper.tex` and `docs/paper.pdf` |
+| `paper/main.tex` | The paper (LaTeX, working-paper layout in `paper/pennwp.sty`, references in `paper/references.bib`) |
+| `tools/paper_inputs.py` | Writes every number and table the paper quotes from `output/`, so the text cannot drift from the results |
+| `tools/build_paper.py` | Compiles `docs/paper.pdf` and an Overleaf upload, `paper/build/overleaf.zip` |
 | `output/` | Tables (`results.md`, CSVs) and charts |
 
 ## Method in one table (MacKinlay 1997)

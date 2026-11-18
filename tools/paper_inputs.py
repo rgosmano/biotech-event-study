@@ -1,0 +1,438 @@
+"""Turn the result files in output/ into LaTeX inputs for the paper.
+
+    python tools/paper_inputs.py      (also run by tools/build_paper.py)
+
+Writes paper/generated/numbers.tex (one macro per number quoted in the text) and
+paper/generated/tab_*.tex (the tables). The paper never contains a hand-typed result:
+re-run run.py, then rebuild the paper, and every number follows.
+"""
+from __future__ import annotations
+
+import math
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "output"
+GEN = ROOT / "paper" / "generated"
+sys.path.insert(0, str(ROOT))
+
+P = "CAR[0,+3]"
+
+
+# ------------------------------------------------------------------ formatting ----
+def tex_esc(s) -> str:
+    rep = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
+           "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
+    return "".join(rep.get(c, c) for c in str(s))
+
+
+def neg(text: str) -> str:
+    """Typeset a leading minus sign as a real minus."""
+    return text.replace("-", r"\ensuremath{-}", 1) if text.startswith("-") else text
+
+
+def pct(v, signed=True, digits=1) -> str:
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return "--"
+    s = f"{v * 100:+.{digits}f}" if signed else f"{v * 100:.{digits}f}"
+    return neg(s) + r"\%"
+
+
+def num(v, digits=2) -> str:
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return "--"
+    return neg(f"{v:.{digits}f}")
+
+
+def pval(v) -> str:
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return "--"
+    return r"$<$0.001" if v < 0.001 else f"{v:.3f}"
+
+
+def count(v) -> str:
+    return f"{int(v):,}".replace(",", "{,}")
+
+
+def points(v) -> str:
+    """A coefficient on CAR (a return) as percentage points, unsigned."""
+    return f"{abs(v) * 100:.0f}"
+
+
+# ------------------------------------------------------------------ inputs ----
+def read(name):
+    return pd.read_csv(OUT / name)
+
+
+summary = read("summary.csv")
+rob = read("robustness.csv")
+asym = read("asymmetry.csv")
+reg = read("regression.csv")
+prior = read("prior_approval_split.csv")
+timing = read("timing.csv")
+reason = read("crl_reason_split.csv")
+reason_test = read("crl_reason_test.csv")
+reason_reg = read("crl_reason_regression.csv")
+funnel = read("sample_funnel.csv")
+res = read("results_by_event.csv")
+surv = read("survivorship.csv")
+filing_timing = read("filing_timing.csv")
+filing_car = read("filing_car.csv")
+disc = read("crl_disclosure.csv")
+f_cov = read("fundamentals_coverage.csv")
+f_reg = read("fundamentals_regression.csv")
+mcap = read("market_cap_terciles.csv")
+matches = read("crsp_matches.csv")
+
+ok = res[(res.status == "ok") & res.outcome.isin(["approval", "crl"])]
+sm = ok[~ok.large_pharma]
+
+
+def srow(sample, outcome, window):
+    return summary[(summary["sample"] == sample) & (summary.outcome == outcome) & (summary.window == window)].iloc[0]
+
+
+def rrow(check, outcome):
+    return rob[rob.check.str.startswith(check) & (rob.outcome == outcome)].iloc[0]
+
+
+macros: dict[str, str] = {}
+
+
+def m(name: str, value: str):
+    assert re.fullmatch(r"[A-Za-z]+", name), name
+    macros[name] = value
+
+
+# sample
+f = funnel.set_index("step")
+m("NFdaDecisions", count(funnel.events.iloc[0]))
+m("NFdaCrl", count(funnel.crl.iloc[0]))
+m("NFdaApproval", count(funnel.approval.iloc[0]))
+m("NMain", count(len(sm)))
+m("NMainCrl", count((sm.outcome == "crl").sum()))
+m("NMainAppr", count((sm.outcome == "approval").sum()))
+m("NCompanies", count(sm.ticker.nunique()))
+m("NLargeEvents", count(ok.large_pharma.sum()))
+m("NLargeCos", count(ok[ok.large_pharma].ticker.nunique()))
+m("NUnpriced", count((res.status != "ok").sum()))
+used = matches[matches.used == True]  # noqa: E712
+m("NCrspMatched", count(len(used)))
+m("NCrspStocks", count(used.ticker.nunique()))
+from src.build_events import ACQUIRED  # noqa: E402
+m("NAcquisitions", count(len(ACQUIRED)))
+m("FirstYear", str(pd.to_datetime(sm.event_date).dt.year.min()))
+m("LastYear", str(pd.to_datetime(sm.event_date).dt.year.max()))
+
+# headline
+for tag, outcome in (("Appr", "approval"), ("Crl", "crl")):
+    r = srow("small/mid-cap", outcome, P)
+    m(f"{tag}Mean", pct(r.mean_car)); m(f"{tag}Med", pct(r.median_car))
+    m(f"{tag}T", num(r.t_stat)); m(f"{tag}BMP", num(r.bmp_z))
+    m(f"{tag}CIlo", pct(r.ci95_low)); m(f"{tag}CIhi", pct(r.ci95_high))
+    m(f"{tag}N", count(r.n))
+    u = srow("small/mid-cap", outcome, "CAR[-10,-1]")
+    m(f"{tag}Runup", pct(u.mean_car)); m(f"{tag}RunupT", num(u.t_stat))
+    m(f"{tag}RunupPbmp", pval(u.p_bmp)); m(f"{tag}RunupPwil", pval(u.p_wilcoxon))
+    d = srow("small/mid-cap", outcome, "CAR[+4,+20]")
+    m(f"{tag}Drift", pct(d.mean_car)); m(f"{tag}DriftT", num(d.t_stat)); m(f"{tag}DriftPt", pval(d.p_ttest))
+    m(f"{tag}DriftZ", num(d.bmp_z)); m(f"{tag}DriftPbmp", pval(d.p_bmp)); m(f"{tag}DriftPwil", pval(d.p_wilcoxon))
+    m(f"{tag}DriftCIlo", pct(d.ci95_low)); m(f"{tag}DriftCIhi", pct(d.ci95_high))
+    lg = srow("large pharma", outcome, P)
+    m(f"Large{tag}", pct(lg.mean_car)); m(f"Large{tag}T", num(lg.t_stat)); m(f"Large{tag}N", count(lg.n))
+    pl = rrow("PLACEBO", outcome)
+    m(f"Placebo{tag}", pct(pl.mean_car)); m(f"Placebo{tag}T", num(pl.t_stat))
+    bh = rrow("Buy-and-hold", outcome)
+    m(f"Bhar{tag}", pct(bh.mean_car)); m(f"Bhar{tag}T", num(bh.t_stat))
+    nar = rrow("Narrow window", outcome)
+    m(f"Narrow{tag}", pct(nar.mean_car))
+
+appr_mean = srow("small/mid-cap", "approval", P).mean_car
+crl_mean = srow("small/mid-cap", "crl", P).mean_car
+m("AsymRatio", f"{abs(crl_mean) / appr_mean:.1f}")
+a0 = asym.iloc[0]
+m("AsymT", num(a0.stat)); m("AsymP", pval(a0.p)); m("AsymMWp", pval(asym.iloc[1].p))
+crl_cars = sm[sm.outcome == "crl"][P]
+m("CrlShareBelowTen", f"{(crl_cars < -0.10).mean() * 100:.0f}\\%")
+m("CrlSharePositive", f"{(crl_cars > 0).mean() * 100:.0f}\\%")
+m("CrlShareRecent", f"{(pd.to_datetime(sm[sm.outcome == 'crl'].event_date).dt.year >= 2020).mean() * 100:.0f}\\%")
+worst = sm.loc[sm[P].idxmin()]
+m("WorstCar", pct(worst[P])); m("WorstBhar", pct(worst["BHAR[0,+3]"]))
+m("WorstName", tex_esc(worst.sponsor.title()) if isinstance(worst.sponsor, str) else tex_esc(worst.ticker))
+
+# prior approval
+pp = prior.set_index(["outcome", "company"])
+for tag, outcome in (("Crl", "crl"), ("Appr", "approval")):
+    a = pp.loc[(outcome, "no prior approval")]; b = pp.loc[(outcome, "has a prior approval")]
+    m(f"{tag}NoPrior", pct(a.mean_car)); m(f"{tag}NoPriorN", count(a.n)); m(f"{tag}NoPriorT", num(a.t_stat))
+    m(f"{tag}Prior", pct(b.mean_car)); m(f"{tag}PriorN", count(b.n)); m(f"{tag}PriorT", num(b.t_stat))
+rg = reg.set_index(["outcome", "term"])
+m("PriorCoef", points(rg.loc[("crl", "has_prior_approval")].coef))
+m("PriorT", num(rg.loc[("crl", "has_prior_approval")].t)); m("PriorP", pval(rg.loc[("crl", "has_prior_approval")].p))
+m("VolumeT", num(rg.loc[("crl", "log10_dollar_volume")].t))
+m("ApprPriorRegT", num(rg.loc[("approval", "has_prior_approval")].t))
+
+# FDA reason
+rs = reason.set_index(["fda_reason", "company"])
+for tag, label in (("Clin", "clinical"), ("Mfg", "manufacturing only")):
+    a = rs.loc[(label, "all companies")]
+    m(f"{tag}Mean", pct(a.mean_car)); m(f"{tag}N", count(a.n))
+    m(f"{tag}NoPrior", pct(rs.loc[(label, "no prior approval")].mean_car))
+    m(f"{tag}NoPriorN", count(rs.loc[(label, "no prior approval")].n))
+    m(f"{tag}Prior", pct(rs.loc[(label, "has a prior approval")].mean_car))
+m("ReasonGap", points(rs.loc[("clinical", "all companies")].mean_car - rs.loc[("manufacturing only", "all companies")].mean_car))
+m("ReasonWelchT", num(reason_test.iloc[0].stat)); m("ReasonP", pval(reason_test.iloc[0].p))
+m("ReasonMWp", pval(reason_test.iloc[1].p))
+rr = reason_reg.set_index("term")
+m("ReasonCoefClin", points(rr.loc["clinical_deficiency"].coef)); m("ReasonTClin", num(rr.loc["clinical_deficiency"].t))
+m("ReasonPClin", pval(rr.loc["clinical_deficiency"].p))
+m("ReasonCoefPrior", points(rr.loc["has_prior_approval"].coef)); m("ReasonTPrior", num(rr.loc["has_prior_approval"].t))
+m("ReasonPPrior", pval(rr.loc["has_prior_approval"].p))
+m("ReasonRsq", f"{rr.r2.iloc[0]:.2f}"); m("ReasonRegN", count(rr.n.iloc[0]))
+cr = pd.read_csv(ROOT / "data" / "crl_reasons.csv")
+fda_crl = sm[(sm.outcome == "crl") & (sm.source == "openFDA CRL")].merge(cr, on=["source_ref", "event_date"])
+m("NCrlFda", count(len(fda_crl)))
+m("NCrlOther", count((fda_crl.reason == "other / unclear").sum()))
+m("NCrlHeadings", count((fda_crl.method == "headings").sum()))
+m("NCrlBody", count((fda_crl.method == "body phrases").sum()))
+m("NCrlManual", count(((sm.outcome == "crl") & sm.source.str.startswith("manual")).sum()))
+
+# timing
+tt = timing.set_index(["outcome", "day"])
+m("CrlDayOneShare", f"{tt.loc[('crl', 1)].share_with_biggest_move_this_day * 100:.0f}\\%")
+m("CrlDayOneAR", pct(tt.loc[("crl", 1)].mean_ar)); m("CrlDayZeroAR", pct(tt.loc[("crl", 0)].mean_ar))
+
+# SEC filings
+ft = filing_timing.set_index("outcome"); fc = filing_car.set_index("outcome")
+m("NFilingCrl", count(ft.loc["crl"].filing_found)); m("NFilingAppr", count(ft.loc["approval"].filing_found))
+m("CrlSameDayShare", tex_esc(ft.loc["crl"].same_day_as_fda))
+m("CrlNextDayShare", tex_esc(ft.loc["crl"]["1_day_later"]))
+m("CrlTwoDayShare", tex_esc(ft.loc["crl"]["2_days_later"]))
+m("CrlFilingCar", pct(fc.loc["crl"]["mean_car_filing[-1,+1]"])); m("CrlFilingCarT", num(fc.loc["crl"].t_stat))
+m("CrlFilingDayAR", pct(fc.loc["crl"].mean_ar_filing_day))
+m("CrlSameEventsCar", pct(fc.loc["crl"][f"same_events_{P}_from_fda_date"]))
+m("ApprFilingCar", pct(fc.loc["approval"]["mean_car_filing[-1,+1]"]))
+dd = disc.set_index("disclosure")
+filed = dd[dd.index.str.startswith("8-K")].iloc[0]; quiet = dd[dd.index.str.startswith("filings held")].iloc[0]
+m("DiscFiled", pct(filed.mean_car)); m("DiscFiledN", count(filed.n))
+m("DiscQuiet", pct(quiet.mean_car)); m("DiscQuietN", count(quiet.n))
+w = re.search(r"Welch t = (-?[\d.]+), p ([^.]+)", (OUT / "results.md").read_text(encoding="utf-8"))
+m("DiscT", neg(w.group(1)) if w else "--")
+
+# survivorship
+sv = surv.set_index(["outcome", "price_source"])
+for tag, outcome in (("Appr", "approval"), ("Crl", "crl")):
+    y = sv.loc[(outcome, "Yahoo (still listed)")]; c = sv.loc[(outcome, "CRSP (later acquired or delisted)")]
+    m(f"SurvYahoo{tag}", pct(y.mean_car)); m(f"SurvYahoo{tag}N", count(y.n))
+    m(f"SurvCrsp{tag}", pct(c.mean_car)); m(f"SurvCrsp{tag}N", count(c.n)); m(f"SurvP{tag}", pval(c.p_crsp_vs_yahoo))
+    m(f"SurvDriftCrsp{tag}", pct(c["mean_drift_+4_+20"])); m(f"SurvDriftYahoo{tag}", pct(y["mean_drift_+4_+20"]))
+
+# market cap and runway
+fr = f_reg.set_index(["outcome", "term"])
+m("McapT", num(fr.loc[("crl", "log10_market_cap")].t)); m("RunwayT", num(fr.loc[("crl", "runway_years")].t))
+m("McapPriorCoef", points(fr.loc[("crl", "has_prior_approval")].coef)); m("McapPriorP", pval(fr.loc[("crl", "has_prior_approval")].p))
+m("McapRegN", count(fr.loc[("crl", "const")].n)); m("McapRegNAppr", count(fr.loc[("approval", "const")].n))
+mc = mcap[mcap.outcome == "crl"].reset_index(drop=True)
+for i, tag in enumerate(("Small", "Mid", "Large")):
+    m(f"McapCrl{tag}", pct(mc.loc[i].mean_car))
+    v = mc.loc[i].median_market_cap_musd
+    m(f"McapCrl{tag}Size", f"\\${v / 1000:.1f}~billion" if v >= 1000 else f"\\${v:.0f}~million")
+fcv = f_cov.set_index("outcome")
+m("NMcapCrl", count(fcv.loc["crl"].with_market_cap))
+m("MarketCapUnderTenAppr", pct(rrow("Market cap under", "approval").mean_car))
+m("MarketCapUnderTenCrl", pct(rrow("Market cap under", "crl").mean_car))
+
+# ------------------------------------------------------------------ tables ----
+def table(rows, header, spec, caption, label, note=None, size=r"\small"):
+    lines = [r"\begin{table}[t]", r"\centering", size, rf"\caption{{{caption}}}", rf"\label{{{label}}}",
+             rf"\begin{{tabular}}{{{spec}}}", r"\toprule", " & ".join(header) + r" \\", r"\midrule"]
+    for r in rows:
+        lines.append(r"\midrule" if r == "MIDRULE" else " & ".join(r) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    if note:
+        lines.append(rf"\par\smallskip\parbox{{\linewidth}}{{\footnotesize {note}}}")
+    lines.append(r"\end{table}")
+    return "\n".join(lines) + "\n"
+
+
+tables = {}
+WIN = {"CAR[0,+3]": r"$[0,+3]$", "CAR[0,+1]": r"$[0,+1]$", "CAR[-1,+1]": r"$[-1,+1]$",
+       "CAR[-10,-1]": r"$[-10,-1]$", "CAR[+4,+20]": r"$[+4,+20]$"}
+OUTC = {"approval": "Approval", "crl": "CRL"}
+
+rows = []
+for outcome in ("approval", "crl"):
+    for wdw in ("CAR[0,+3]", "CAR[-10,-1]", "CAR[+4,+20]"):
+        r = srow("small/mid-cap", outcome, wdw)
+        rows.append([OUTC[outcome], WIN[wdw], count(r.n), pct(r.mean_car), pct(r.median_car), num(r.t_stat),
+                     num(r.bmp_z), f"{pct(r.ci95_low)} to {pct(r.ci95_high)}"])
+    if outcome == "approval":
+        rows.append("MIDRULE")
+tables["tab_main"] = table(
+    rows, ["Outcome", "Window", "$n$", "Mean", "Median", "$t$", "BMP $z$", "95\\% CI"], "llrrrrrc",
+    "Cumulative abnormal returns around FDA decisions, small and mid-cap sponsors.", "tab:main",
+    "Market model against XBI, estimated over trading days $-250$ to $-30$. Day 0 is the first trading day on or "
+    "after the FDA decision date. CI: bootstrap, 5{,}000 draws.")
+
+rows = [["All rejections", count(srow("small/mid-cap", "crl", P).n), pct(crl_mean),
+         pct(srow("small/mid-cap", "crl", P).median_car), f"{srow('small/mid-cap', 'crl', P).pct_negative * 100:.0f}\\%"]]
+for label, outcome in (("No prior novel approval", "no prior approval"), ("Has a prior novel approval", "has a prior approval")):
+    r = pp.loc[("crl", outcome)]
+    sub = sm[(sm.outcome == "crl") & ((sm.prior_approvals > 0) == (outcome == "has a prior approval"))][P]
+    rows.append([r"\quad " + label, count(r.n), pct(r.mean_car), pct(r.median_car), f"{(sub < 0).mean() * 100:.0f}\\%"])
+rows.append("MIDRULE")
+for label, key in (("Clinical deficiency", "clinical"), ("Manufacturing only", "manufacturing only")):
+    for who, comp in (("", "all companies"), (r"\quad no prior approval", "no prior approval"), (r"\quad has a prior approval", "has a prior approval")):
+        r = rs.loc[(key, comp)]
+        rows.append([label if not who else who, count(r.n), pct(r.mean_car), pct(r.median_car),
+                     f"{r.share_negative * 100:.0f}\\%"])
+tables["tab_crl"] = table(
+    rows, ["Rejections", "$n$", "Mean CAR$[0,+3]$", "Median", "Negative"], "lrrrr",
+    "Who loses on a rejection: by prior approval and by the reason the FDA gave.", "tab:crl",
+    "Prior approval: the company already had an approved novel drug (Drugs@FDA) under the same ticker. Reason: "
+    "coded from the section headings of the FDA letter (Appendix~\\ref{app:reasons}).")
+
+steps = ["FDA decisions downloaded (CRLs and novel approvals)", "Dated 2012 or later",
+         "Sponsor matched to a US-listed ticker", "After de-duplication, plus hand-collected events",
+         "With 120+ days of price history (Yahoo, or CRSP if delisted)", r"\textbf{Small/mid-cap sponsors (main sample)}"]
+rows = [[s, count(r.events), count(r.crl), count(r.approval)] for s, r in zip(steps, funnel.head(6).itertuples())]
+tables["tab_funnel"] = table(rows, ["Step", "Events", "CRLs", "Approvals"], "lrrr",
+                             "From FDA records to the estimation sample.", "tab:funnel")
+
+rows = []
+for sample in ("small/mid-cap", "large pharma"):
+    for outcome in ("approval", "crl"):
+        for wdw in ("CAR[0,+3]", "CAR[0,+1]", "CAR[-1,+1]", "CAR[-10,-1]", "CAR[+4,+20]"):
+            r = srow(sample, outcome, wdw)
+            rows.append([sample.capitalize() if wdw == "CAR[0,+3]" else "", OUTC[outcome] if wdw == "CAR[0,+3]" else "",
+                         WIN[wdw], count(r.n), pct(r.mean_car), pct(r.median_car), num(r.t_stat), num(r.bmp_z),
+                         pval(r.p_bmp), pval(r.p_wilcoxon)])
+        rows.append("MIDRULE")
+rows = rows[:-1]
+tables["tab_windows"] = table(
+    rows, ["Sample", "Outcome", "Window", "$n$", "Mean", "Median", "$t$", "BMP $z$", "$p_{\\text{BMP}}$",
+           "$p_{\\text{Wilcoxon}}$"], "lllrrrrrrr",
+    "All event windows, main sample and large-pharma control group.", "tab:windows", size=r"\footnotesize")
+
+rows = []
+for check in rob.check.unique():
+    a = rob[(rob.check == check) & (rob.outcome == "approval")].iloc[0]
+    c = rob[(rob.check == check) & (rob.outcome == "crl")].iloc[0]
+    label = check.replace("PLACEBO: ", "Placebo: ")
+    label = tex_esc((lambda x: x[0].upper() + x[1:])(label.replace("Baseline: ", "")) + " (baseline)" if label.startswith("Baseline") else label)
+    rows.append([label, pct(a.mean_car), num(a.t_stat), pct(c.mean_car), num(c.t_stat)])
+tables["tab_robust"] = table(rows, ["Specification", "Approval", "$t$", "CRL", "$t$"], "lrrrr",
+                             f"Robustness of the headline CAR$[0,+3]$, small and mid-cap sponsors.", "tab:robust",
+                             size=r"\footnotesize")
+
+rows = []
+for day in range(-2, 7):
+    a = tt.loc[("approval", day)]; c = tt.loc[("crl", day)]
+    sh = c.share_with_biggest_move_this_day
+    rows.append([f"{day:+d}" if day else "0", pct(a.mean_ar), pct(c.mean_ar), pct(c.median_ar),
+                 "" if pd.isna(sh) else f"{sh * 100:.0f}\\%"])
+tables["tab_timing"] = table(rows, ["Day", "Approval mean AR", "CRL mean AR", "CRL median AR", "CRL: biggest move"],
+                             "rrrrr", "Abnormal return by trading day relative to the FDA decision date.", "tab:timing",
+                             "Last column: share of rejections whose largest absolute move in days 0--5 fell on that day.")
+
+rows = []
+for outcome in ("approval", "crl"):
+    r = ft.loc[outcome]
+    rows.append([OUTC[outcome], count(r.events), count(r.filing_found),
+                 tex_esc(f"{r.before_open} / {r.market_hours} / {r.after_close}"), tex_esc(r.same_day_as_fda),
+                 tex_esc(r["1_day_later"]), tex_esc(r["2_days_later"]), tex_esc(r["3+_days_later"])])
+tables["tab_filing_timing"] = table(
+    rows, ["", "Events", "Filing found", "Pre-open / hours / after", "Same day", "+1", "+2", "+3 or more"],
+    "lrrcrrrr", "When the company's own 8-K or 6-K reached the market, relative to the FDA's date.",
+    "tab:filingtiming", "Trading days between the FDA decision date and the first trading day the filing could "
+    "move the price (accepted after 16:00 ET counts for the next day).", size=r"\footnotesize")
+
+rows = []
+for outcome in ("approval", "crl"):
+    r = fc.loc[outcome]
+    rows.append([OUTC[outcome], count(r.n), pct(r.mean_ar_filing_day), pct(r["mean_car_filing[-1,+1]"]),
+                 pct(r["median_car_filing[-1,+1]"]), num(r.t_stat), num(r.bmp_z),
+                 pct(r[f"same_events_{P}_from_fda_date"])])
+tables["tab_filing_car"] = table(
+    rows, ["", "$n$", "AR, filing day", "CAR$[-1,+1]$", "Median", "$t$", "BMP $z$", "FDA-dated CAR$[0,+3]$"],
+    "lrrrrrrr", "Abnormal returns anchored on the day the company's filing reached the market.", "tab:filingcar",
+    "Last column: the same events measured from the FDA decision date.", size=r"\footnotesize")
+
+rows = []
+for label, r in dd.iterrows():
+    rows.append([tex_esc(label[0].upper() + label[1:]), count(r.n), pct(r.mean_car), pct(r.median_car), tex_esc(r.share_negative),
+                 tex_esc(r.share_within_5pct)])
+tables["tab_disclosure"] = table(rows, ["Rejections", "$n$", "Mean", "Median", "Negative", "Within $\\pm$5\\%"],
+                                 "p{5.2cm}rrrrr", "Rejections by whether the company filed about the letter "
+                                 "(CAR$[0,+3]$ from the FDA date).", "tab:disclosure", size=r"\footnotesize")
+
+rows = []
+for outcome in ("approval", "crl"):
+    for r in mcap[mcap.outcome == outcome].itertuples():
+        rows.append([OUTC[outcome] if r.market_cap_tercile == "smallest third" else "", tex_esc(r.market_cap_tercile.capitalize()),
+                     count(r.n), f"{r.median_market_cap_musd:,.0f}".replace(",", "{,}"), pct(r.mean_car),
+                     pct(r.median_car), num(r.t_stat)])
+    if outcome == "approval":
+        rows.append("MIDRULE")
+tables["tab_mcap"] = table(rows, ["", "Market cap", "$n$", "Median (\\$m)", "Mean", "Median", "$t$"], "llrrrrr",
+                           "Reaction by market capitalisation the day before the decision.", "tab:mcap",
+                           size=r"\footnotesize")
+
+TERM = {"const": "Constant", "has_prior_approval": "Has a prior approval", "log10_market_cap": "log$_{10}$ market cap",
+        "runway_years": "Cash runway (years)", "priority_review": "Priority review",
+        "clinical_deficiency": "Clinical deficiency", "log10_dollar_volume": "log$_{10}$ dollar volume"}
+
+
+def reg_rows(df, outcome=None):
+    d = df if outcome is None else df[df.outcome == outcome]
+    return [[TERM.get(r.term, tex_esc(r.term)), num(r.coef), num(r.se), num(r.t), pval(r.p)] for r in d.itertuples()]
+
+
+rows = reg_rows(f_reg, "crl") + ["MIDRULE"] + reg_rows(f_reg, "approval")
+note = (f"OLS of CAR$[0,+3]$ with standard errors clustered by company. Top: rejections "
+        f"($n={count(fr.loc[('crl', 'const')].n)}$, $R^2={fr.loc[('crl', 'const')].r2:.2f}$). Bottom: approvals "
+        f"($n={count(fr.loc[('approval', 'const')].n)}$, $R^2={fr.loc[('approval', 'const')].r2:.2f}$). "
+        "Market cap and runway are centred.")
+tables["tab_mcap_reg"] = table(rows, ["Term", "Coef.", "SE", "$t$", "$p$"], "lrrrr",
+                               "What explains the size of the reaction, with SEC fundamentals.", "tab:mcapreg", note,
+                               size=r"\footnotesize")
+
+rows = reg_rows(reason_reg)
+tables["tab_reason_reg"] = table(
+    rows, ["Term", "Coef.", "SE", "$t$", "$p$"], "lrrrr", "Rejection CAR$[0,+3]$ on the FDA's reason.", "tab:reasonreg",
+    f"OLS, standard errors clustered by company; $n={count(rr.n.iloc[0])}$ rejections at "
+    f"{count(rr.companies.iloc[0])} companies, $R^2={rr.r2.iloc[0]:.2f}$.", size=r"\footnotesize")
+
+rows = []
+for outcome in ("approval", "crl"):
+    for r in surv[surv.outcome == outcome].itertuples():
+        rows.append([OUTC[outcome] if r.price_source.startswith("Yahoo") else "", tex_esc(r.price_source.replace("all", "All")),
+                     count(r.n), pct(r.mean_car), pct(r.median_car), pct(getattr(r, "_8"))])
+    rows.append("MIDRULE")
+rows = rows[:-1]
+tables["tab_surv"] = table(rows, ["", "Price source", "$n$", "Mean CAR$[0,+3]$", "Median", "CAR$[+4,+20]$"],
+                           "llrrrr", "Companies still listed against companies later acquired or delisted.",
+                           "tab:surv", f"Welch $p$ for the difference: approvals {pval(sv.loc[('approval', 'all')].p_crsp_vs_yahoo)}, "
+                           f"rejections {pval(sv.loc[('crl', 'all')].p_crsp_vs_yahoo)}.", size=r"\footnotesize")
+
+ext = sm.dropna(subset=[P]).sort_values(P)
+rows = []
+for r in pd.concat([ext.head(8), ext.tail(8)]).itertuples():
+    drug = r.drug if isinstance(r.drug, str) and not r.drug.startswith(("NDA", "BLA", "BL ")) else r.application
+    rows.append([tex_esc(r.ticker), tex_esc(str(drug)[:34]), str(r.day0), OUTC[r.outcome], pct(getattr(r, "_" + str(list(ext.columns).index(P) + 1)))])
+tables["tab_extremes"] = table(rows, ["Ticker", "Drug or application", "Day 0", "Outcome", "CAR$[0,+3]$"], "llllr",
+                               "The eight largest moves in each direction.", "tab:extremes", size=r"\footnotesize")
+
+# ------------------------------------------------------------------ write ----
+GEN.mkdir(parents=True, exist_ok=True)
+(GEN / "numbers.tex").write_text(
+    "% Generated by tools/paper_inputs.py from output/. Do not edit.\n"
+    + "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(macros.items())), encoding="utf-8")
+for name, body in tables.items():
+    (GEN / f"{name}.tex").write_text("% Generated by tools/paper_inputs.py. Do not edit.\n" + body, encoding="utf-8")
+print(f"{len(macros)} numbers and {len(tables)} tables -> {GEN.relative_to(ROOT)}")

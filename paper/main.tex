@@ -1,0 +1,143 @@
+\documentclass[10pt]{article}
+\usepackage{pennwp}
+\runninghead{Working paper, University of Pennsylvania, November 2026}
+\input{generated/numbers}
+\graphicspath{{../output/}{figures/}{./}}
+
+\title{How Do Biotech Stocks Price\\FDA Decisions?}
+\author{\textbf{Renat Gosmanov}\\
+University of Pennsylvania\\
+Philadelphia, PA 19104, USA}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We measure how small and mid-cap drug developers' stock prices react to U.S.\ Food and Drug Administration decisions, using \NMain{} approvals and Complete Response Letters (rejections) from \FirstYear{} to \LastYear{} assembled directly from FDA records. A rejection costs the stock \CrlMean{} over four trading days relative to the biotech sector ($t=\CrlT$), while an approval adds \ApprMean{} ($t=\ApprT$). Reading the text of each FDA letter, we find that the loss depends on what the FDA asked for: rejections citing clinical deficiencies cost \ClinMean{} (\ClinNoPrior{} at companies with no approved drug), while manufacturing-only rejections cost \MfgMean{}. Timing against each company's SEC filing confirms that the price moves when the company discloses the letter, and not before. Including stocks that were later acquired or delisted, through CRSP, enlarges both effects, which shows that free price data understate them.
+\end{abstract}
+
+\section{Introduction}
+
+A Complete Response Letter (CRL) is the FDA's formal refusal to approve a drug application in its current form. For a company whose value rests on one product, the FDA's decision is the largest scheduled news event it will face, which makes these decisions a clean setting for studying how markets price binary, value-relevant news \citep{ffjr1969,mackinlay1997}. Earlier work finds positive reactions to approvals \citep{boschlee1994} and losses on failures that exceed gains on successes \citep{sharmalacey2004}, and asks whether prices move before announcements \citep{rothenstein2011}. These studies rely on hand-collected samples of announcements.
+
+We build the sample from primary sources instead. The FDA now publishes its Complete Response Letters with their full text, and Drugs@FDA lists every novel approval \citep{openfda}. We match \NFdaDecisions{} FDA decisions to listed sponsors, price them with CRSP for companies that no longer trade \citep{crsp}, and time each one against the company's own SEC filing \citep{edgar}. Three findings stand out:
+
+\begin{itemize}
+\item \textbf{Rejections dominate.} A rejection moves the stock \AsymRatio{} times as much as an approval, and the loss falls almost entirely on companies with no approved drug (\CrlNoPrior{} against \CrlPrior{}).
+\item \textbf{The FDA's reason matters.} Coded from the letters themselves, a clinical deficiency costs \ReasonGap{} percentage points more than a manufacturing-only one ($p=\ReasonP$), and the gap survives controls for prior approval and size.
+\item \textbf{The market reacts when the company tells it.} Only \CrlSameDayShare{} of rejections are disclosed on the FDA's date. Anchoring each event on the company's 8-K gives the same loss, and there is no run-up before the decision.
+\end{itemize}
+
+Data, related work and further results are in Appendices~\ref{app:data}--\ref{app:results}.
+
+\section{Data and Method}
+
+\textbf{Sample.} Events are the \NFdaCrl{} CRLs and \NFdaApproval{} novel-drug and biologic approvals in openFDA. Sponsors are matched to tickers through exchange listings and a reviewed list of subsidiaries, renamings and acquisitions (Appendix~\ref{app:sample}). Prices come from Yahoo Finance for listed stocks and from CRSP, including delisting returns, for \NCrspStocks{} stocks that were later acquired or delisted. The main sample is \NMain{} decisions (\NMainCrl{} rejections, \NMainAppr{} approvals) at \NCompanies{} small and mid-cap companies. Decisions at \NLargeCos{} large pharmaceutical companies, where one drug is a small part of firm value, form a control group (Table~\ref{tab:funnel}).
+
+\textbf{Abnormal returns.} We follow the market-model event study \citep{mackinlay1997,brownwarner1985}. For each event we regress the stock's daily return on the biotech ETF XBI over trading days $-250$ to $-30$; the abnormal return $AR_t$ is the actual return minus the model's prediction, and the cumulative abnormal return $CAR[a,b]=\sum_{t=a}^{b} AR_t$. Day 0 is the first trading day on or after the FDA decision date. The headline window is $[0,+3]$, because companies typically disclose a letter one or two days after the FDA dates it; this was fixed before returns were computed (Section~\ref{sec:timing}).
+
+\textbf{Inference.} Biotech returns are fat-tailed and volatilities differ widely across stocks, so each mean is tested with a cross-sectional $t$-test, the standardised test of \citet{bmp1991}, a Wilcoxon signed-rank test and a bootstrap interval, and a result is treated as reliable only when they agree. Cross-sectional regressions cluster standard errors by company. Because a sum of daily returns overstates a crash (\WorstName{}'s CAR is \WorstCar{}), every headline number is also computed as a buy-and-hold abnormal return \citep{barberlyon1997}.
+
+\section{Results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_car_paths.png}
+\caption{Mean cumulative abnormal return from 10 trading days before to 20 after the FDA decision, small and mid-cap sponsors. Shaded: 95\% confidence band. The rejection loss arrives within four days, with no run-up beforehand and no further drift.}
+\label{fig:paths}
+\end{figure}
+
+\input{generated/tab_main}
+
+\textbf{The reaction.} Table~\ref{tab:main} and Figure~\ref{fig:paths} report the main result. A rejection costs \CrlMean{} over days 0 to $+3$ (median \CrlMed{}; BMP $z=\CrlBMP$) and an approval adds \ApprMean{} (median \ApprMed{}). The rejection is \AsymRatio{} times the approval (Welch $t=\AsymT$ on the sign-flipped CARs), consistent with approval being the expected outcome and rejection the surprise. \CrlShareBelowTen{} of rejections cost more than 10\%, yet \CrlSharePositive{} are followed by a positive abnormal return. The buy-and-hold version gives \BharCrl{} and \BharAppr{}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_car_by_prior_approval.png}
+\caption{CAR$[0,+3]$ for every decision, by outcome and by whether the company already had an approved novel drug. Bar: group mean.}
+\label{fig:prior}
+\end{figure}
+
+\input{generated/tab_crl}
+
+\textbf{Who loses on a rejection.} Companies with no approved drug lose \CrlNoPrior{} on a rejection; companies that already sell one lose \CrlPrior{} (Figure~\ref{fig:prior}, Table~\ref{tab:crl}). Reading the section headings of each letter, \ClinN{} rejections cite a clinical deficiency and \MfgN{} cite manufacturing only. Clinical rejections cost \ClinMean{} against \MfgMean{} (Welch $p=\ReasonP$, Mann--Whitney $p=\ReasonMWp$); controlling for prior approval and size, the clinical deficiency is worth \ReasonCoefClin{} percentage points ($t=\ReasonTClin$, Table~\ref{tab:reasonreg}). A manufacturing problem can often be fixed within months, while a clinical deficiency usually means a new trial. Smaller companies also lose more (Table~\ref{tab:mcap}), but once prior approval is controlled, neither market capitalisation ($t=\McapT$) nor cash runway ($t=\RunwayT$) adds explanatory power (Table~\ref{tab:mcapreg}): small companies lose more because they have nothing else to sell.
+
+\textbf{Timing and disclosure.}\label{sec:timing} Most of the rejection loss arrives on day $+1$ (\CrlDayOneAR{}, against \CrlDayZeroAR{} on day 0), and \CrlDayOneShare{} of rejections have their largest move that day (Table~\ref{tab:timing}). The SEC stamps every filing with its acceptance time, and the company's own 8-K or 6-K reaches the market on the FDA's date for only \CrlSameDayShare{} of rejections (Table~\ref{tab:filingtiming}). Re-anchoring each rejection on its filing gives a CAR$[-1,+1]$ of \CrlFilingCar{}, against \CrlSameEventsCar{} for the same events dated by the FDA (Table~\ref{tab:filingcar}). Rejections that the company filed about cost \DiscFiled{}; those it held filings for but never named cost \DiscQuiet{} (Table~\ref{tab:disclosure}). Filing is required when news is material, so this gap reflects which letters mattered, not an effect of disclosure.
+
+\textbf{Survivorship and falsification.} Companies that were later acquired or delisted, priced only through CRSP, reacted more strongly: \SurvCrspCrl{} on rejections and \SurvCrspAppr{} on approvals, against \SurvYahooCrl{} and \SurvYahooAppr{} for companies still listed (Table~\ref{tab:surv}). Neither difference is significant alone, but a study on free price data would understate both effects, as \citet{shumway1997} warns. Moving every event 60 trading days earlier gives \PlaceboCrl{} for rejections and \PlaceboAppr{} for approvals, and large pharmaceutical companies show \LargeCrl{} and \LargeAppr{} (Tables~\ref{tab:windows} and~\ref{tab:robust}).
+
+\section{Discussion}
+
+The main effects are reactions to news that cannot be known in advance, so they are not a trading strategy. One pattern could be: after an approval the stock gives back \ApprDrift{} over days $+4$ to $+20$, which passes every test in our sample ($t=\ApprDriftT$, BMP $p=\ApprDriftPbmp$) but not a Bonferroni correction for the ten windows tested on the BMP statistic. It is larger at companies later delisted, and shorting small biotech stocks is costly; like post-announcement drift elsewhere \citep{bernardthomas1989}, it needs an out-of-sample test before it is called an inefficiency. Our results rest on the letters the FDA has published, \CrlShareRecent{} of which are from 2020 or later, on dates set by the FDA rather than by the first press release, and on rule-based coding of letter headings. Future work should add press-release timestamps, correct for clustered event dates \citep{kolari2010}, and extend the sample as the FDA releases older letters.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Data and Sample Construction}\label{app:data}
+
+\subsection{Sources}
+
+\begin{table}[h]
+\centering\small
+\caption{Data sources.}
+\label{tab:sources}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.7in}>{\raggedright\arraybackslash}p{3.3in}}
+\toprule
+Source & What it provides \\
+\midrule
+openFDA Complete Response Letters & \NFdaCrl{} letters, with issue date and full text \\
+openFDA Drugs@FDA & \NFdaApproval{} original approvals of new molecular entities and biologics \\
+Nasdaq Trader symbol directory & current listings, for sponsor-to-ticker matching \\
+Yahoo Finance & daily adjusted prices and volume for listed stocks \\
+CRSP daily stock file (WRDS) & daily returns, with delisting returns, for stocks later acquired or delisted \\
+SEC EDGAR & 8-K and 6-K filings with acceptance times; share counts, cash and cash flow (XBRL) \\
+Company press releases & \NCrlManual{} rejections and a few gene and cell therapy approvals missing from the FDA files \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{generated/tab_funnel}
+
+\subsection{Matching sponsors to stocks}\label{app:sample}
+
+FDA letters are addressed to legal entities, not tickers. Names are normalised (legal suffixes and abbreviations removed) and matched to exchange listings, and a reviewed list of rules covers subsidiaries, renamed companies and acquired companies. Three kinds of error were found and corrected:
+\begin{itemize}
+\item \textbf{Pre-listing events.} Letters to a company before it was listed (for example Evofem before its 2018 reverse merger) are dropped through rules with start dates.
+\item \textbf{Reused tickers.} RDUS was Radius Health and later a steel company; ANAC was Anacor and later a blank-check company. CRSP's permanent security number is used to take the security that traded under the ticker on the event date. All \NCrspMatched{} CRSP matches were checked by company name.
+\item \textbf{Acquired companies.} A letter addressed to Alexion in 2024 concerns AstraZeneca. \NAcquisitions{} acquisitions are mapped to the buyer from the closing date, or dropped when the buyer is private or listed only abroad.
+\end{itemize}
+Only \NUnpriced{} events could not be priced, almost all from before the company listed. Eight hand-collected events also appear in the FDA data: five dates match exactly, and three rejections were announced one or two days after the FDA's date, which motivates the four-day window.
+
+\subsection{Coding the FDA's reason}\label{app:reasons}
+
+Each letter lists its deficiencies under section headings. A rejection is coded \emph{clinical} if any heading covers clinical, statistical, efficacy or safety findings, and \emph{manufacturing only} if the only substantive headings concern product quality, chemistry and manufacturing controls, or facility inspections. Standard sections present in every letter (labeling, safety update, proprietary name) are ignored. Of the \NCrlFda{} FDA-sourced rejections, \NCrlHeadings{} are coded from headings and \NCrlBody{} from phrases in the body where the section is redacted, such as ``substantial evidence of effectiveness''; \NCrlOther{} fit neither category. Every coded letter was checked by eye.
+
+\subsection{Related work}
+
+Event studies measure how quickly and fully prices absorb news \citep{ffjr1969,brownwarner1985,mackinlay1997}. With volatile stocks and event-induced variance, standardised tests are more reliable than the raw $t$-test \citep{bmp1991}, and clustering of event dates can inflate rejection rates \citep{kolari2010}. Long-window returns are better measured by compounding \citep{barberlyon1997}, and omitted delisting returns bias samples of surviving firms \citep{shumway1997}. For drug developers, \citet{boschlee1994} report positive returns to FDA approvals, \citet{sharmalacey2004} find that losses from failed applications exceed gains from approvals, and \citet{rothenstein2011} study price movements around oncology trial results and regulatory decisions. Our contribution is a sample built from the FDA's own records, the coding of the FDA's stated reasons, and timing against SEC filings.
+
+\section{Additional Results}\label{app:results}
+
+\input{generated/tab_windows}
+\input{generated/tab_robust}
+\input{generated/tab_timing}
+\input{generated/tab_filing_timing}
+\input{generated/tab_filing_car}
+\input{generated/tab_disclosure}
+\input{generated/tab_reason_reg}
+\input{generated/tab_mcap}
+\input{generated/tab_mcap_reg}
+\input{generated/tab_surv}
+\input{generated/tab_extremes}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_car_distribution.png}
+\caption{Distribution of CAR$[0,+3]$ by outcome. Dashed line: mean. Values beyond $\pm$100\% are drawn at the edge.}
+\label{fig:dist}
+\end{figure}
+
+\end{document}
