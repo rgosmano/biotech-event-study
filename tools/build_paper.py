@@ -21,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "paper"
 BUILD = PAPER / "build"
-FIGURES = ["fig_car_paths.png", "fig_car_by_prior_approval.png", "fig_car_distribution.png"]
+FIGURES = ["fig_car_paths.png", "fig_car_by_prior_approval.png", "fig_car_distribution.png",
+           "factor_study/fig_factor_holdout.png", "factor_study/fig_factor_spectrum.png"]
 
 
 def tool(name: str) -> str:
@@ -57,7 +58,7 @@ def main():
                                                                   for p in (PAPER / "generated").glob("*.tex")]]:
             z.write(PAPER / f, f)
         for f in FIGURES:
-            z.write(ROOT / "output" / f, f"figures/{f}")
+            z.write(ROOT / "output" / f, f"figures/{Path(f).name}")
     pages = log.count("[") and next((l for l in log.splitlines() if l.startswith("Output written")), "")
     print(pages)
     print(f"{len(warnings)} warnings" + ("".join(f"\n  {w}" for w in warnings[:15])))

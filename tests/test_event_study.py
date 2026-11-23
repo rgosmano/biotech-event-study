@@ -104,6 +104,26 @@ def test_kolari_pynnonen_shrinks_z_only_when_events_cluster():
     assert kolari_pynnonen(5.0, 20, 0.0)[0] == 5.0             # no correlation, no change
 
 
+def test_pca_factor_model_recovers_planted_structure():
+    from src.factor_models import fit_event_models
+    rng = np.random.default_rng(3)
+    T, N, k = 600, 150, 3
+    F = rng.normal(0, 0.02, (T, k))
+    B = rng.normal(0, 1, (N, k))
+    R = F @ B.T + rng.normal(0, 0.01, (T, N))   # three common factors + 1% idiosyncratic noise
+    market = F[:, 0] * 0.5 + rng.normal(0, 0.005, T)
+    R[400, 0] += 0.30                            # the event: +30% on day 0 for stock 0
+    out = fit_event_models(R, 0, 400, [1, 3, 10], market, exclude={5})
+    m = out["models"]
+    assert out["n_universe"] == N - 2           # the event stock and the excluded stock are left out
+    assert abs(m["pca3"]["sigma"] - 0.01) < 0.002            # residual = the idiosyncratic noise
+    assert m["pca3"]["sigma"] < m["pca1"]["sigma"] < m["mean"]["sigma"]
+    assert abs(m["pca3"]["ar"][0] - 0.30) < 0.04             # the jump is not absorbed into the factors
+    assert out["spectrum"][:3].sum() > 0.8 and out["spectrum"][3] < 0.02   # 3 big components, then noise
+    R[100:450, 7] = np.nan                       # a stock with missing data drops out of the universe
+    assert fit_event_models(R, 0, 400, [3], market)["n_universe"] == N - 2
+
+
 if __name__ == "__main__":
     tests = [f for name, f in sorted(globals().items()) if name.startswith("test_")]
     for f in tests:

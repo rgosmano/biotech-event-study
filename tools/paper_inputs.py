@@ -483,6 +483,92 @@ tables["tab_clustering"] = table(
     "\\citet{kolari2010} adjustment of the BMP $z$. Week $t$: mean CAR with standard errors clustered by the calendar "
     "week of day 0.", size=r"\footnotesize\setlength{\tabcolsep}{3.5pt}")
 
+# ------------------------------------------------------------ factor study ----
+FS = OUT / "factor_study"
+if (FS / "meta.csv").exists():
+    meta = pd.read_csv(FS / "meta.csv").iloc[0]
+    fit = pd.read_csv(FS / "holdout_fit.csv").set_index("model")
+    sp = pd.read_csv(FS / "size_power.csv")
+    rl = pd.read_csv(FS / "real_events.csv").set_index(["model", "outcome"])
+    spec = pd.read_csv(FS / "spectrum.csv").set_index("k")
+    ks_ = int(meta.k_star)
+    star = f"pca{ks_}"
+    m("KStar", str(ks_)); m("NPlacebo", count(meta.n_placebo)); m("NFactorEvents", count(meta.n_real_events))
+    m("FactorUniverse", count(meta.median_universe)); m("FactorTrials", count(meta.trials))
+    m("FactorTrialSize", count(meta.trial_size))
+
+    def gain(model):  # geometric-mean out-of-sample MSE relative to the market model, in percent
+        return pct(np.exp(fit.loc[model].mean_log_mse_ratio) - 1, signed=True, digits=0)
+    m("FitStar", pct(np.exp(fit.loc[star].mean_log_mse_ratio) - 1, digits=1)); m("FitOne", gain("pca1")); m("FitMean", gain("mean"))
+    m("FitMax", gain(f"pca{int(fit.k.max())}")); m("KMax", str(int(fit.k.max())))
+    m("FitStarBetter", f"{fit.loc[star].share_better_than_market * 100:.0f}\\%")
+    m("SpecOne", pct(spec.loc[1].cumulative_share, signed=False, digits=0))
+    m("SpecStar", pct(spec.loc[ks_].cumulative_share, signed=False, digits=0))
+
+    def rate(model, test, shock):
+        r = sp[(sp.model == model) & (sp.test == test) & np.isclose(sp.shock, shock)].rejection_rate.iloc[0]
+        return f"{r * 100:.1f}\\%"
+    for tag, model in (("Mkt", "market"), ("Star", star)):
+        m(f"Size{tag}T", rate(model, "t-test", 0)); m(f"Size{tag}B", rate(model, "BMP", 0))
+        m(f"Pow{tag}T", rate(model, "t-test", -0.01)); m(f"Pow{tag}B", rate(model, "BMP", -0.01))
+    for tag, model in (("Mkt", "market"), ("Star", star)):
+        for o, ot in (("crl", "Crl"), ("approval", "Appr")):
+            r = rl.loc[(model, o)]
+            m(f"F{tag}{ot}", pct(r.mean_car)); m(f"F{tag}{ot}T", num(r.t_stat)); m(f"F{tag}{ot}B", num(r.bmp_z))
+            m(f"F{tag}{ot}SE", pct(r.se, signed=False)); m(f"F{tag}{ot}N", count(r.n))
+        m(f"F{tag}Drift", pct(rl.loc[(model, "approval")].mean_drift))
+        m(f"F{tag}DriftT", num(rl.loc[(model, "approval")].drift_t))
+        m(f"F{tag}DriftB", num(rl.loc[(model, "approval")].drift_bmp_z))
+    m("FSigmaRatio", f"{rl.loc[(star, 'crl')].median_sigma / rl.loc[('market', 'crl')].median_sigma:.2f}")
+    m("SpecTen", pct(spec.loc[10].cumulative_share, signed=False, digits=0))
+    m("FitTen", gain("pca10"))
+    m("RsqOne", num(fit.loc["pca1"].median_r2_in_sample)); m("RsqMax", num(fit.loc[f"pca{int(fit.k.max())}"].median_r2_in_sample))
+    m("SizeFiveT", rate("pca5", "t-test", 0)); m("SizeFiveB", rate("pca5", "BMP", 0)); m("PowFiveB", rate("pca5", "BMP", -0.01))
+    big = rl.reset_index()
+    big = big[(big.outcome == "approval") & big.model.str.startswith("pca")]
+    big = big[big.model.str[3:].astype(int) >= 10]
+    m("DriftBigMin", num(big.drift_bmp_z.abs().min())); m("DriftBigMax", num(big.drift_bmp_z.abs().max()))
+    crl_all = rl.reset_index()
+    crl_all = crl_all[crl_all.outcome == "crl"]
+    m("CrlModelMin", pct(crl_all.mean_car.max())); m("CrlModelMax", pct(crl_all.mean_car.min()))
+
+    order = ["mean", "market"] + [f"pca{k}" for k in sorted(fit.k.dropna().astype(int)) if f"pca{k}" in fit.index]
+    label = lambda x: {"mean": "Constant mean", "market": "XBI market model"}.get(x, f"PCA, $k={x[3:]}$")  # noqa: E731
+    rows = []
+    for x in order:
+        r = fit.loc[x]
+        name = label(x) + (r" $\star$" if x == star else "")
+        rows.append([name, pct(np.exp(r.mean_log_mse_ratio) - 1, digits=1), f"{r.share_better_than_market * 100:.0f}\\%",
+                     num(r.median_r2_in_sample)])
+    tables["tab_factor_fit"] = table(
+        rows, ["Normal-return model", "Holdout error vs market", "Beats market", "In-sample $R^2$"], "lrrr",
+        "Out-of-sample fit of normal-return models on placebo events.", "tab:factorfit",
+        f"{count(meta.n_placebo)} placebo stock-days with no FDA decision within 40 trading days. Holdout error: "
+        "geometric mean of the squared residual on days $-29$ to $-11$ (used by no model), relative to the market "
+        r"model. Beats market: share of placebo events where it is lower. $\star$: the selected $k^\star$.",
+        size=r"\footnotesize")
+
+    rows = []
+    for x in ["mean", "market", "pca1", star, f"pca{int(fit.k.max())}"]:
+        rows.append([label(x)] + [rate(x, t, sh) for sh in (0.0, -0.01, 0.01) for t in ("t-test", "BMP")])
+    tables["tab_factor_size"] = table(
+        rows, ["Model", "Size $t$", "Size BMP", "Power $-1\\%$ $t$", "BMP", "Power $+1\\%$ $t$", "BMP"], "lrrrrrr",
+        "Size and power of event-study tests by normal-return model.", "tab:factorsize",
+        f"Rejection rates at 5\\% (two-sided) in {count(meta.trials)} draws of {count(meta.trial_size)} placebo "
+        "events, with nothing added (size) or a $\\pm$1\\% abnormal return added on day 0 (power), following "
+        "\\citet{brownwarner1985}.", size=r"\footnotesize")
+
+    rows = []
+    for x in ["market", "pca1", star, f"pca{int(fit.k.max())}"]:
+        a, c = rl.loc[(x, "approval")], rl.loc[(x, "crl")]
+        rows.append([label(x), pct(a.mean_car), num(a.t_stat), pct(c.mean_car), num(c.t_stat), pct(c.se, signed=False),
+                     pct(a.mean_drift), num(a.drift_t)])
+    tables["tab_factor_real"] = table(
+        rows, ["Model", "Approval", "$t$", "CRL", "$t$", "CRL s.e.", "Drift", "$t$"], "lrrrrrrr",
+        "The FDA results under low-rank normal-return models (small and mid-cap).", "tab:factorreal",
+        "Same events for every model: those for which each model can be estimated. Drift: approvals, "
+        "CAR$[+4,+20]$.", size=r"\footnotesize")
+
 # ------------------------------------------------------------------ write ----
 GEN.mkdir(parents=True, exist_ok=True)
 (GEN / "numbers.tex").write_text(

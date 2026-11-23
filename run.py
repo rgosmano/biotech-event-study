@@ -107,21 +107,14 @@ def headline(df, col=PRIMARY):
 
 
 # ---------------------------------------------------------------- main ----
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--events", default=ROOT / "data" / "events.csv")
-    ap.add_argument("--market", default="XBI", help="benchmark ETF (XBI = biotech)")
-    ap.add_argument("--retry-missing", action="store_true",
-                    help="ask Yahoo again for tickers that returned no data last time")
-    args = ap.parse_args()
-
-    events = pd.read_csv(args.events, parse_dates=["event_date"])
+def load_panel(events, retry_missing=False):
+    """Daily returns and dollar volume for every event ticker plus XBI and SPY: Yahoo Finance,
+    with CRSP filling the stocks Yahoo no longer carries (matched by PERMNO)."""
     tickers = sorted(set(events.ticker) | {"XBI", "SPY"})
     start = (events.event_date.min() - pd.Timedelta(days=420)).strftime("%Y-%m-%d")
     end = (pd.Timestamp.today() + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
     print(f"Loading prices for {len(tickers)} tickers ({start} to {end}) ...")
-    px, vol = load_prices(tickers, start, end, ROOT / "data" / "prices.csv",
-                          retry_empty=args.retry_missing)
+    px, vol = load_prices(tickers, start, end, ROOT / "data" / "prices.csv", retry_empty=retry_missing)
     rets, dollar_vol = to_returns(px), px * vol
 
     # Stocks Yahoo no longer carries: take them from a CRSP extract if one has been saved.
@@ -135,6 +128,20 @@ def main():
         for t in c_ret.columns:
             rets[t], dollar_vol[t] = c_ret[t], c_dv[t]
         print(f"CRSP: filled {c_ret.shape[1]} of {len(no_data)} tickers Yahoo does not carry")
+    return rets, dollar_vol
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--events", default=ROOT / "data" / "events.csv")
+    ap.add_argument("--market", default="XBI", help="benchmark ETF (XBI = biotech)")
+    ap.add_argument("--retry-missing", action="store_true",
+                    help="ask Yahoo again for tickers that returned no data last time")
+    args = ap.parse_args()
+
+    events = pd.read_csv(args.events, parse_dates=["event_date"])
+    rets, dollar_vol = load_panel(events, retry_missing=args.retry_missing)
+    crsp_file = ROOT / "data" / "crsp_daily.csv"
 
     aux = {}
     res, paths = compute(events, rets, rets[args.market], dollar_vol, aux=aux)

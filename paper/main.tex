@@ -2,7 +2,7 @@
 \usepackage{pennwp}
 \runninghead{Working paper, University of Pennsylvania, November 2026}
 \input{generated/numbers}
-\graphicspath{{../output/}{figures/}{./}}
+\graphicspath{{../output/}{../output/factor_study/}{figures/}{./}}
 
 \title{How Do Biotech Stocks Price\\FDA Decisions?}
 \author{\textbf{Renat Gosmanov}\\
@@ -13,7 +13,7 @@ Philadelphia, PA 19104, USA}
 \maketitle
 
 \begin{abstract}
-We measure how small and mid-cap drug developers' stock prices react to U.S.\ Food and Drug Administration decisions, using \NMain{} approvals and Complete Response Letters (rejections) from \FirstYear{} to \LastYear{} assembled directly from FDA records. A rejection costs the stock \CrlMean{} over four trading days relative to the biotech sector ($t=\CrlT$), while an approval adds \ApprMean{} ($t=\ApprT$). Reading the text of each FDA letter, we find that the loss depends on what the FDA asked for: rejections citing clinical deficiencies cost \ClinMean{} (\ClinNoPrior{} at companies with no approved drug), while manufacturing-only rejections cost \MfgMean{}. Timing against each company's SEC filing confirms that the price moves when the company discloses the letter, and not before. Including stocks that were later acquired or delisted, through CRSP, enlarges both effects, which shows that free price data understate them.
+We measure how small and mid-cap drug developers' stock prices react to U.S.\ Food and Drug Administration decisions, using \NMain{} approvals and Complete Response Letters (rejections) from \FirstYear{} to \LastYear{} assembled directly from FDA records. A rejection costs the stock \CrlMean{} over four trading days relative to the biotech sector ($t=\CrlT$), while an approval adds \ApprMean{} ($t=\ApprT$). Reading the text of each FDA letter, we find that the loss depends on what the FDA asked for: rejections citing clinical deficiencies cost \ClinMean{} (\ClinNoPrior{} at companies with no approved drug), while manufacturing-only rejections cost \MfgMean{}. Timing against each company's SEC filing confirms that the price moves when the company discloses the letter, and not before. Including stocks that were later acquired or delisted, through CRSP, enlarges both effects, which shows that free price data understate them. Finally, we ask whether a low-rank factor model learned from peer stocks measures abnormal returns better than one biotech index: it does not. Drug-developer returns are far from low-rank, the out-of-sample optimum is a single factor, and every further factor overfits.
 \end{abstract}
 
 \section{Introduction}
@@ -25,6 +25,7 @@ We build the sample from primary sources instead. The FDA now publishes its Comp
 \begin{itemize}
 \item \textbf{Rejections dominate.} A rejection moves the stock \AsymRatio{} times as much as an approval, and the loss falls almost entirely on companies with no approved drug (\CrlNoPrior{} against \CrlPrior{}).
 \item \textbf{The FDA's reason matters.} Coded from the letters themselves, a clinical deficiency costs \ReasonGap{} percentage points more than a manufacturing-only one ($p=\ReasonP$), and the gap survives controls for prior approval and size.
+\item \textbf{One factor is enough.} Replacing the biotech index with the top-$k$ principal components of \FactorUniverse{} peer stocks never improves out-of-sample fit: the error rises steadily with $k$, and the selected model, $k^\star=\KStar$, ties the index. The first component explains only \SpecOne{} of peer-return variance.
 \item \textbf{The market reacts when the company tells it.} Only \CrlSameDayShare{} of rejections are disclosed on the FDA's date. Anchoring each event on the company's 8-K gives the same loss, and there is no run-up before the decision.
 \end{itemize}
 
@@ -37,6 +38,8 @@ Data, related work and further results are in Appendices~\ref{app:data}--\ref{ap
 \textbf{Abnormal returns.} We follow the market-model event study \citep{mackinlay1997,brownwarner1985}. For each event we regress the stock's daily return on the biotech ETF XBI over trading days $-250$ to $-30$; the abnormal return $AR_t$ is the actual return minus the model's prediction, and the cumulative abnormal return $CAR[a,b]=\sum_{t=a}^{b} AR_t$. Day 0 is the first trading day on or after the FDA decision date. The headline window is $[0,+3]$, because companies typically disclose a letter one or two days after the FDA dates it; this was fixed before returns were computed (Section~\ref{sec:timing}).
 
 \textbf{Inference.} Biotech returns are fat-tailed and volatilities differ widely across stocks, so each mean is tested with a cross-sectional $t$-test, the standardised test of \citet{bmp1991}, a Wilcoxon signed-rank test and a bootstrap interval, and a result is treated as reliable only when they agree. Cross-sectional regressions cluster standard errors by company. Decisions that fall within days of each other may share market shocks, so we also apply the adjustment of \citet{kolari2010} and cluster standard errors by calendar week. Because a sum of daily returns overstates a crash (\WorstName{}'s CAR is \WorstCar{}), every headline number is also computed as a buy-and-hold abnormal return \citep{barberlyon1997}.
+
+\textbf{Low-rank normal returns.} The market model uses one observed factor. As an alternative we estimate the normal return on the top-$k$ principal components of the cross-section of drug-developer returns \citep{connor1986}: for each event, the returns of the other stocks with complete data (median \FactorUniverse{}, excluding any with their own FDA decision in the event window) are standardised over the estimation window, the leading singular vectors give the loadings, and projecting each day's cross-section on them gives $k$ factor returns for the whole window. The event stock never enters its own factors, so its news cannot be absorbed. Rather than an information criterion \citep{baing2002}, $k$ is chosen out of sample: on \NPlacebo{} placebo events (random stock-days with no FDA decision within 40 trading days), we pick the $k$ with the lowest geometric-mean squared error on days $-29$ to $-11$, which no model is fitted on. The same placebo events give the size and power of each test, following \citet{brownwarner1985}.
 
 \section{Results}
 
@@ -66,9 +69,18 @@ Data, related work and further results are in Appendices~\ref{app:data}--\ref{ap
 
 \textbf{Survivorship and falsification.} Companies that were later acquired or delisted, priced only through CRSP, reacted more strongly: \SurvCrspCrl{} on rejections and \SurvCrspAppr{} on approvals, against \SurvYahooCrl{} and \SurvYahooAppr{} for companies still listed (Table~\ref{tab:surv}). Neither difference is significant alone, but a study on free price data would understate both effects, as \citet{shumway1997} warns. Moving every event 60 trading days earlier gives \PlaceboCrl{} for rejections and \PlaceboAppr{} for approvals, and large pharmaceutical companies show \LargeCrl{} and \LargeAppr{} (Tables~\ref{tab:windows} and~\ref{tab:robust}). Decisions rarely share dates: the average correlation between events is at most \KpMaxCorr{}, and the \citet{kolari2010} adjustment leaves every conclusion unchanged (rejections $z=\KpCrlZ$, Table~\ref{tab:clustering}).
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_factor_holdout.png}
+\caption{Out-of-sample error of principal-component normal-return models, relative to the XBI market model, on \NPlacebo{} placebo events. Error rises with every factor added; a constant-mean model (dotted) underfits.}
+\label{fig:factors}
+\end{figure}
+
+\textbf{How many factors?} A low-rank model is only worth its parameters if peer returns share more structure than one index captures. They do not (Figure~\ref{fig:factors}, Table~\ref{tab:factorfit}). The selected model has $k^\star=\KStar$: one principal component, whose out-of-sample error differs from the market model's by \FitStar{}, so the data choose the index's single factor. Each additional component makes it worse: \FitTen{} at $k=10$ and \FitMax{} at $k=\KMax$, even though in-sample $R^2$ rises from \RsqOne{} to \RsqMax{}, the signature of overfitting. The spectrum explains why: the first principal component carries \SpecOne{} of the standardised peer-return variance and ten carry \SpecTen{} (Figure~\ref{fig:spectrum}). Small drug developers are dominated by idiosyncratic, drug-specific risk, so a factor structure of the kind assumed by low-rank and diffusion factor models \citep{chen2025diffusion} has little to work with at the daily horizon. More factors buy a little power, but at the cost of size: with five factors the BMP test rejects \PowFiveB{} of placebo samples carrying a 1\% abnormal return, against \PowMktB{} for the market model, but also rejects \SizeFiveB{} with no effect at all (Table~\ref{tab:factorsize}). The FDA results do not depend on the choice: the mean rejection loss ranges from \CrlModelMin{} to \CrlModelMax{} across all models (Table~\ref{tab:factorreal}). The placebo draws also show that the cross-sectional $t$-test over-rejects in this population (\SizeMktT{} at a nominal 5\%), while the BMP test stays closer (\SizeMktB{}), which supports reporting it.
+
 \section{Discussion}
 
-The main effects are reactions to news that cannot be known in advance, so they are not a trading strategy. One pattern could be: after an approval the stock gives back \ApprDrift{} over days $+4$ to $+20$. In our sample it survives every test, including the \citet{kolari2010} adjustment ($p=\KpDriftP$) and week-clustered errors ($t=\KpDriftWeekT$), and it holds among approvals confirmed by the company's own filing (\ConfDrift{}, $t=\ConfDriftT$). The \SurvDriftCrspApprN{} approvals added from CRSP, after the pattern had first been noted, show it as well (\SurvDriftCrspAppr{}, $t=\SurvDriftCrspApprT$). That is not a designed holdout: those companies were later acquired or delisted, and the BMP $p$ of \ApprDriftPbmp{} does not survive a Bonferroni correction for the ten windows tested. An earlier holdout is not feasible from public FDA data: before 2012 the FDA's records name later owners rather than the original sponsors, and with about \ApprPerYear{} qualifying approvals a year, a 60-event holdout would detect the effect only \PowerSixty{} of the time. We therefore pre-register a forward test (\texttt{drift\_test.py}, registered \ForwardCutoff): a one-sided BMP test on the first \ForwardN{} confirmed approvals after that date, or all of them by \ForwardReview, which gives 80\% power for a 4.2\% drift. Like post-announcement drift elsewhere \citep{bernardthomas1989}, it should not be called an inefficiency before then, and shorting small biotech stocks is costly.
+The main effects are reactions to news that cannot be known in advance, so they are not a trading strategy. One pattern could be: after an approval the stock gives back \ApprDrift{} over days $+4$ to $+20$. In our sample it survives every test, including the \citet{kolari2010} adjustment ($p=\KpDriftP$) and week-clustered errors ($t=\KpDriftWeekT$), and it holds among approvals confirmed by the company's own filing (\ConfDrift{}, $t=\ConfDriftT$). The \SurvDriftCrspApprN{} approvals added from CRSP, after the pattern had first been noted, show it as well (\SurvDriftCrspAppr{}, $t=\SurvDriftCrspApprT$). Under the selected one-factor model it is \FStarDrift{} ($t=\FStarDriftT$), but it weakens under models with ten or more principal components, whose BMP $|z|$ falls to between \DriftBigMin{} and \DriftBigMax{}; those models overfit, but the sensitivity is a warning. The CRSP evidence is not a designed holdout either: those companies were later acquired or delisted, and the BMP $p$ of \ApprDriftPbmp{} does not survive a Bonferroni correction for the ten windows tested. An earlier holdout is not feasible from public FDA data: before 2012 the FDA's records name later owners rather than the original sponsors, and with about \ApprPerYear{} qualifying approvals a year, a 60-event holdout would detect the effect only \PowerSixty{} of the time. We therefore pre-register a forward test (\texttt{drift\_test.py}, registered \ForwardCutoff): a one-sided BMP test on the first \ForwardN{} confirmed approvals after that date, or all of them by \ForwardReview, which gives 80\% power for a 4.2\% drift. Like post-announcement drift elsewhere \citep{bernardthomas1989}, it should not be called an inefficiency before then, and shorting small biotech stocks is costly.
 
 Our results rest on the letters the FDA has published, \CrlShareRecent{} of which are from 2020 or later, on dates set by the FDA rather than by the first press release, and on rule-based coding of letter headings. Future work should add press-release timestamps and extend the sample as the FDA releases older letters.
 
@@ -120,12 +132,15 @@ Each letter lists its deficiencies under section headings. A rejection is coded 
 
 \subsection{Related work}
 
-Event studies measure how quickly and fully prices absorb news \citep{ffjr1969,brownwarner1985,mackinlay1997}. With volatile stocks and event-induced variance, standardised tests are more reliable than the raw $t$-test \citep{bmp1991}, and clustering of event dates can inflate rejection rates \citep{kolari2010}. Long-window returns are better measured by compounding \citep{barberlyon1997}, and omitted delisting returns bias samples of surviving firms \citep{shumway1997}. For drug developers, \citet{boschlee1994} report positive returns to FDA approvals, \citet{sharmalacey2004} find that losses from failed applications exceed gains from approvals, and \citet{rothenstein2011} study price movements around oncology trial results and regulatory decisions. Our contribution is a sample built from the FDA's own records, the coding of the FDA's stated reasons, and timing against SEC filings.
+Event studies measure how quickly and fully prices absorb news \citep{ffjr1969,brownwarner1985,mackinlay1997}. With volatile stocks and event-induced variance, standardised tests are more reliable than the raw $t$-test \citep{bmp1991}, and clustering of event dates can inflate rejection rates \citep{kolari2010}. Long-window returns are better measured by compounding \citep{barberlyon1997}, and omitted delisting returns bias samples of surviving firms \citep{shumway1997}. For drug developers, \citet{boschlee1994} report positive returns to FDA approvals, \citet{sharmalacey2004} find that losses from failed applications exceed gains from approvals, and \citet{rothenstein2011} study price movements around oncology trial results and regulatory decisions. Statistical factor models estimate common factors by principal components \citep{connor1986}, and \citet{baing2002} give criteria for their number; diffusion factor models exploit the same low-rank structure to generate high-dimensional returns, splitting the score function into a factor-subspace part and a Gaussian complement \citep{chen2025diffusion}. Our contribution is a sample built from the FDA's own records, the coding of the FDA's stated reasons, and timing against SEC filings.
 
 \section{Additional Results}\label{app:results}
 
 \input{generated/tab_windows}
 \input{generated/tab_clustering}
+\input{generated/tab_factor_fit}
+\input{generated/tab_factor_size}
+\input{generated/tab_factor_real}
 \input{generated/tab_robust}
 \input{generated/tab_timing}
 \input{generated/tab_filing_timing}
@@ -142,6 +157,13 @@ Event studies measure how quickly and fully prices absorb news \citep{ffjr1969,b
 \includegraphics[width=0.9\linewidth]{fig_car_distribution.png}
 \caption{Distribution of CAR$[0,+3]$ by outcome. Dashed line: mean. Values beyond $\pm$100\% are drawn at the edge.}
 \label{fig:dist}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_factor_spectrum.png}
+\caption{Cumulative share of standardised peer-return variance explained by the leading principal components, in the estimation windows of the FDA events. Band: 10th to 90th percentile across events.}
+\label{fig:spectrum}
 \end{figure}
 
 \end{document}

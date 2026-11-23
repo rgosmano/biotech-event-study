@@ -22,6 +22,7 @@ An event study of abnormal stock returns around 303 FDA approvals and Complete R
 - The reaction arrives on day +1. Only 4% of rejection 8-Ks reach the market on the FDA's date. Anchoring on the 8-K instead gives the same loss (−27.8% vs −27.7% for the same events).
 - Survivorship bias is real: with free (still-listed) data alone the estimates would be +5.6% and −22.0%.
 - Falsification checks pass: no effect 60 trading days earlier, and no effect for large pharma.
+- One factor is enough. A low-rank normal-return model on the top-k principal components of ~146 peer stocks never beats the XBI market model out of sample; every extra factor overfits. The first component explains only ~21% of peer-return variance.
 
 ![Mean cumulative abnormal return around FDA decisions](output/fig_car_paths.png)
 
@@ -34,6 +35,7 @@ python run.py                          # prices, statistics, tables, charts
 python run.py --market SPY             # same study against the S&P 500
 python tests/test_event_study.py       # checks the maths on simulated data
 python tests/test_data_steps.py        # checks the data steps on made-up inputs
+python factor_study.py                 # low-rank factor models (after run.py)
 python tools/build_paper.py            # paper PDF (needs MiKTeX or TeX Live)
 ```
 
@@ -69,6 +71,8 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 | `data/events_manual.csv` | 22 hand-collected events; 14 are not in the FDA datasets |
 | `data/sponsor_ticker_map.csv` | Every sponsor name and how it was matched (generated, for audit) |
 | `paper/main.tex` | The paper (LaTeX, working-paper layout in `paper/pennwp.sty`, references in `paper/references.bib`) |
+| `src/factor_models.py` | Low-rank (PCA) normal-return model: abnormal returns against the top-k principal components of peer stocks |
+| `factor_study.py` | Chooses k out of sample on placebo events, measures test size and power, re-estimates the FDA results |
 | `drift_test.py` | Pre-registered test of the post-approval drift on approvals after 2026-11-18; runs once 99 exist |
 | `tools/paper_inputs.py` | Writes every number and table the paper quotes from `output/`, so the text cannot drift from the results |
 | `tools/build_paper.py` | Compiles `docs/paper.pdf` and an Overleaf upload, `paper/build/overleaf.zip` |
