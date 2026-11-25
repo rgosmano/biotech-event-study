@@ -1,0 +1,2 @@
+n_train_events,n_train_windows,n_test_events,n_fda_events,draws,iters,steps,hidden,train_tickers,test_tickers,final_loss,n_oos_windows,final_loss_oos,minutes
+1522,82530,1000,303,500,25000,400,256,86,86,0.3910318847894669,10651,0.3968447657823563,37.10620875755946

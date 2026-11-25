@@ -4,3 +4,5 @@ scipy
 matplotlib
 yfinance
 requests
+# optional: only for diffusion_study.py (CPU build: pip install torch --index-url https://download.pytorch.org/whl/cpu)
+# torch

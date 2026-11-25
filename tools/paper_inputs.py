@@ -569,6 +569,62 @@ if (FS / "meta.csv").exists():
         "Same events for every model: those for which each model can be estimated. Drift: approvals, "
         "CAR$[+4,+20]$.", size=r"\footnotesize")
 
+# ---------------------------------------------------------- diffusion null ----
+DN = OUT / "diffusion_null"
+if (DN / "meta.csv").exists():
+    dm = pd.read_csv(DN / "meta.csv").iloc[0]
+    dc = pd.read_csv(DN / "calibration.csv").set_index("null")
+    dt = pd.read_csv(DN / "tails.csv").set_index("threshold")
+    dfs = pd.read_csv(DN / "fda_significance.csv").set_index("outcome")
+    m("DnTrainEvents", count(dm.n_train_events)); m("DnTrainWindows", count(dm.n_train_windows))
+    m("DnTestEvents", count(dm.n_test_events)); m("DnFdaEvents", count(dm.n_fda_events)); m("DnDraws", count(dm.draws))
+    m("DnSteps", count(dm.steps)); m("DnIters", count(dm.iters)); m("DnHidden", count(dm.hidden))
+    m("DnTrainTickers", count(dm.train_tickers)); m("DnTestTickers", count(dm.test_tickers))
+    m("DnMinutes", f"{dm.minutes:.0f}")
+    tags = {"gaussian": "Gauss", "own": "Own", "pooled": "Pooled", "binned": "Binned", "diffusion": "Diff",
+            "pooled_oos": "PooledOos", "diffusion_oos": "DiffOos"}
+    for key, tag in tags.items():
+        r = dc.loc[key]
+        m(f"Rej{tag}One", f"{r.reject_1pct * 100:.1f}\\%"); m(f"Rej{tag}Five", f"{r.reject_5pct * 100:.1f}\\%")
+        m(f"Rej{tag}Ten", f"{r.reject_10pct * 100:.1f}\\%"); m(f"Ks{tag}", f"{r.ks_distance:.3f}")
+        m(f"Pow{tag}Five", f"{r.power_5pct_shock * 100:.0f}\\%"); m(f"Pow{tag}Ten", f"{r.power_10pct_shock * 100:.0f}\\%")
+        for o, ot in (("crl", "Crl"), ("approval", "Appr")):
+            m(f"Sig{tag}{ot}", f"{dfs.loc[o, key] * 100:.0f}\\%")
+    m("TailFourData", f"{dt.loc[4].test_placebo * 100:.2f}\\%"); m("TailFourGauss", f"{dt.loc[4].gaussian * 100:.4f}\\%")
+    m("TailFourDiff", f"{dt.loc[4].diffusion * 100:.2f}\\%"); m("TailFourPooled", f"{dt.loc[4].pooled * 100:.2f}\\%")
+    m("TailThreeData", f"{dt.loc[3].test_placebo * 100:.1f}\\%"); m("TailThreeGauss", f"{dt.loc[3].gaussian * 100:.2f}\\%")
+    m("TailThreeDiff", f"{dt.loc[3].diffusion * 100:.1f}\\%")
+    m("TailFourDiffOos", f"{dt.loc[4].diffusion_oos * 100:.2f}\\%")
+    m("TailThreeDiffOos", f"{dt.loc[3].diffusion_oos * 100:.1f}\\%")
+    m("TailFourPooledOos", f"{dt.loc[4].pooled_oos * 100:.2f}\\%")
+    m("DnOosWindows", count(dm.n_oos_windows))
+    m("DnCrlN", count(dfs.loc["crl", "n"])); m("DnApprN", count(dfs.loc["approval", "n"]))
+
+    names = {"gaussian": "Gaussian $N(0,1)$", "own": "Own bootstrap", "pooled": "Pooled empirical",
+             "binned": "Kurtosis-binned empirical", "diffusion": "Diffusion",
+             "pooled_oos": "Pooled empirical, out of sample", "diffusion_oos": "Diffusion, out of sample"}
+    rows = []
+    for key in names:
+        r = dc.loc[key]
+        rows.append([names[key], f"{r.reject_1pct * 100:.1f}\\%", f"{r.reject_5pct * 100:.1f}\\%",
+                     f"{r.reject_10pct * 100:.1f}\\%", f"{r.ks_distance:.3f}", f"{r.power_5pct_shock * 100:.0f}\\%",
+                     f"{r.power_10pct_shock * 100:.0f}\\%"])
+    tables["tab_null_calib"] = table(
+        rows, ["Null for $S$", "Reject 1\\%", "5\\%", "10\\%", "KS", "Power $-5\\%$", "$-10\\%$"], "lrrrrrr",
+        "Per-event tests on placebo events from held-out stocks: calibration and power.", "tab:nullcalib",
+        f"{count(dm.n_test_events)} test placebo events from {count(dm.test_tickers)} stocks never used in training. "
+        "Reject: share with $p$ below the level (a calibrated test rejects at the level). KS: Kolmogorov--Smirnov "
+        "distance of the $p$-values from uniform. Power: share rejected at 5\\% when a $-5\\%$ or $-10\\%$ abnormal "
+        "return is added on day 0. Binomial standard error of a 5\\% rate: about 0.7 points.", size=r"\footnotesize")
+
+    rows = []
+    for o, lab in (("crl", "Rejections"), ("approval", "Approvals")):
+        rows.append([lab, count(dfs.loc[o, "n"])] + [f"{dfs.loc[o, k] * 100:.0f}\\%" for k in names])
+    tables["tab_null_fda"] = table(
+        rows, ["", "$n$", "Gauss.", "Own", "Pooled", "Binned", "Diff.", "Pooled OOS", "Diff. OOS"], "lrrrrrrrr",
+        "Share of FDA decisions individually significant at 5\\% under each null.", "tab:nullfda",
+        size=r"\footnotesize")
+
 # ------------------------------------------------------------------ write ----
 GEN.mkdir(parents=True, exist_ok=True)
 (GEN / "numbers.tex").write_text(

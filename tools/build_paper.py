@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAPER = ROOT / "paper"
 BUILD = PAPER / "build"
 FIGURES = ["fig_car_paths.png", "fig_car_by_prior_approval.png", "fig_car_distribution.png",
-           "factor_study/fig_factor_holdout.png", "factor_study/fig_factor_spectrum.png"]
+           "factor_study/fig_factor_holdout.png", "factor_study/fig_factor_spectrum.png",
+           "diffusion_null/fig_null_calibration.png", "diffusion_null/fig_null_tails.png"]
 
 
 def tool(name: str) -> str:

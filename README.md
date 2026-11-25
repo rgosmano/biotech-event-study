@@ -36,6 +36,8 @@ python run.py --market SPY             # same study against the S&P 500
 python tests/test_event_study.py       # checks the maths on simulated data
 python tests/test_data_steps.py        # checks the data steps on made-up inputs
 python factor_study.py                 # low-rank factor models (after run.py)
+python tests/test_diffusion_null.py    # diffusion null on toy data (needs torch)
+python diffusion_study.py              # learned (diffusion) null for the test, ~40 min on CPU (needs torch)
 python tools/build_paper.py            # paper PDF (needs MiKTeX or TeX Live)
 ```
 
@@ -73,6 +75,8 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 | `paper/main.tex` | The paper (LaTeX, working-paper layout in `paper/pennwp.sty`, references in `paper/references.bib`) |
 | `src/factor_models.py` | Low-rank (PCA) normal-return model: abnormal returns against the top-k principal components of peer stocks |
 | `factor_study.py` | Chooses k out of sample on placebo events, measures test size and power, re-estimates the FDA results |
+| `src/diffusion_null.py` | Conditional denoising diffusion model of 4-day standardised abnormal-return paths, used as a learned null distribution |
+| `diffusion_study.py` | Calibration (size), power and tails of Gaussian, empirical and diffusion nulls on placebo events from held-out stocks; re-tests the FDA decisions |
 | `drift_test.py` | Pre-registered test of the post-approval drift on approvals after 2026-11-18; runs once 99 exist |
 | `tools/paper_inputs.py` | Writes every number and table the paper quotes from `output/`, so the text cannot drift from the results |
 | `tools/build_paper.py` | Compiles `docs/paper.pdf` and an Overleaf upload, `paper/build/overleaf.zip` |

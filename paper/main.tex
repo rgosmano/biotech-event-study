@@ -2,7 +2,7 @@
 \usepackage{pennwp}
 \runninghead{Working paper, University of Pennsylvania, November 2026}
 \input{generated/numbers}
-\graphicspath{{../output/}{../output/factor_study/}{figures/}{./}}
+\graphicspath{{../output/}{../output/factor_study/}{../output/diffusion_null/}{figures/}{./}}
 
 \title{How Do Biotech Stocks Price\\FDA Decisions?}
 \author{\textbf{Renat Gosmanov}\\
@@ -13,7 +13,7 @@ Philadelphia, PA 19104, USA}
 \maketitle
 
 \begin{abstract}
-We measure how small and mid-cap drug developers' stock prices react to U.S.\ Food and Drug Administration decisions, using \NMain{} approvals and Complete Response Letters (rejections) from \FirstYear{} to \LastYear{} assembled directly from FDA records. A rejection costs the stock \CrlMean{} over four trading days relative to the biotech sector ($t=\CrlT$), while an approval adds \ApprMean{} ($t=\ApprT$). Reading the text of each FDA letter, we find that the loss depends on what the FDA asked for: rejections citing clinical deficiencies cost \ClinMean{} (\ClinNoPrior{} at companies with no approved drug), while manufacturing-only rejections cost \MfgMean{}. Timing against each company's SEC filing confirms that the price moves when the company discloses the letter, and not before. Including stocks that were later acquired or delisted, through CRSP, enlarges both effects, which shows that free price data understate them. Finally, we ask whether a low-rank factor model learned from peer stocks measures abnormal returns better than one biotech index: it does not. Drug-developer returns are far from low-rank, the out-of-sample optimum is a single factor, and every further factor overfits.
+We measure how small and mid-cap drug developers' stock prices react to U.S.\ Food and Drug Administration decisions, using \NMain{} approvals and Complete Response Letters (rejections) from \FirstYear{} to \LastYear{} assembled directly from FDA records. A rejection costs the stock \CrlMean{} over four trading days relative to the biotech sector ($t=\CrlT$), while an approval adds \ApprMean{} ($t=\ApprT$). Reading the text of each FDA letter, we find that the loss depends on what the FDA asked for: rejections citing clinical deficiencies cost \ClinMean{} (\ClinNoPrior{} at companies with no approved drug), while manufacturing-only rejections cost \MfgMean{}. Timing against each company's SEC filing confirms that the price moves when the company discloses the letter, and not before. Including stocks that were later acquired or delisted, through CRSP, enlarges both effects, which shows that free price data understate them. Finally, we ask whether a low-rank factor model learned from peer stocks measures abnormal returns better than one biotech index: it does not. Drug-developer returns are far from low-rank, the out-of-sample optimum is a single factor, and every further factor overfits. We also learn the null distribution of the test with a conditional diffusion model: the Gaussian null rejects \RejGaussOne{} of no-news placebo events at the 1\% level, and a learned null fixes this only when it is trained on out-of-sample abnormal returns, at which point a simple pooled empirical null does as well.
 \end{abstract}
 
 \section{Introduction}
@@ -26,6 +26,7 @@ We build the sample from primary sources instead. The FDA now publishes its Comp
 \item \textbf{Rejections dominate.} A rejection moves the stock \AsymRatio{} times as much as an approval, and the loss falls almost entirely on companies with no approved drug (\CrlNoPrior{} against \CrlPrior{}).
 \item \textbf{The FDA's reason matters.} Coded from the letters themselves, a clinical deficiency costs \ReasonGap{} percentage points more than a manufacturing-only one ($p=\ReasonP$), and the gap survives controls for prior approval and size.
 \item \textbf{One factor is enough.} Replacing the biotech index with the top-$k$ principal components of \FactorUniverse{} peer stocks never improves out-of-sample fit: the error rises steadily with $k$, and the selected model, $k^\star=\KStar$, ties the index. The first component explains only \SpecOne{} of peer-return variance.
+\item \textbf{What a learned null needs is the right data, not a richer model.} A conditional diffusion model of 4-day abnormal-return paths calibrates the per-event test on held-out stocks (\RejDiffOosOne{} rejected at 1\%, against \RejGaussOne{} for the Gaussian), but only when trained on out-of-sample returns; trained on estimation residuals it over-rejects like the Gaussian, and it never beats a pooled empirical null.
 \item \textbf{The market reacts when the company tells it.} Only \CrlSameDayShare{} of rejections are disclosed on the FDA's date. Anchoring each event on the company's 8-K gives the same loss, and there is no run-up before the decision.
 \end{itemize}
 
@@ -40,6 +41,8 @@ Data, related work and further results are in Appendices~\ref{app:data}--\ref{ap
 \textbf{Inference.} Biotech returns are fat-tailed and volatilities differ widely across stocks, so each mean is tested with a cross-sectional $t$-test, the standardised test of \citet{bmp1991}, a Wilcoxon signed-rank test and a bootstrap interval, and a result is treated as reliable only when they agree. Cross-sectional regressions cluster standard errors by company. Decisions that fall within days of each other may share market shocks, so we also apply the adjustment of \citet{kolari2010} and cluster standard errors by calendar week. Because a sum of daily returns overstates a crash (\WorstName{}'s CAR is \WorstCar{}), every headline number is also computed as a buy-and-hold abnormal return \citep{barberlyon1997}.
 
 \textbf{Low-rank normal returns.} The market model uses one observed factor. As an alternative we estimate the normal return on the top-$k$ principal components of the cross-section of drug-developer returns \citep{connor1986}: for each event, the returns of the other stocks with complete data (median \FactorUniverse{}, excluding any with their own FDA decision in the event window) are standardised over the estimation window, the leading singular vectors give the loadings, and projecting each day's cross-section on them gives $k$ factor returns for the whole window. The event stock never enters its own factors, so its news cannot be absorbed. Rather than an information criterion \citep{baing2002}, $k$ is chosen out of sample: on \NPlacebo{} placebo events (random stock-days with no FDA decision within 40 trading days), we pick the $k$ with the lowest geometric-mean squared error on days $-29$ to $-11$, which no model is fitted on. The same placebo events give the size and power of each test, following \citet{brownwarner1985}.
+
+\textbf{A learned null.} The per-event test treats the standardised abnormal return $S=\mathrm{CAR}[0,+3]/(2\hat\sigma)$ as $N(0,1)$; low-rank and diffusion factor models make the same Gaussian assumption about the residual component \citep{chen2025diffusion}. We instead learn the distribution of 4-day standardised abnormal-return paths with a conditional denoising diffusion model \citep{ho2020ddpm}: a noise-prediction network (three hidden layers of \DnHidden{} units, sinusoidal features of the diffusion time, a cosine noise schedule with \DnSteps{} steps \citep{nichol2021improved}) conditioned on the stock's estimation-window volatility, skewness and kurtosis, trained on $\operatorname{asinh}$-transformed paths and sampled \DnDraws{} times per event. Stocks are split at random into \DnTrainTickers{} training and \DnTestTickers{} test stocks, so every test placebo event comes from a stock the model never saw. We compare it with the Gaussian, the stock's own residual bootstrap, a pooled empirical null and a kurtosis-binned one. Learned nulls are built two ways: from estimation-window residuals (\DnTrainWindows{} paths), and from out-of-sample abnormal returns in the event windows of the training stocks' placebo events (\DnOosWindows{} paths). The first run used only the former; the second was added after it revealed the in-sample problem described below.
 
 \section{Results}
 
@@ -77,6 +80,15 @@ Data, related work and further results are in Appendices~\ref{app:data}--\ref{ap
 \end{figure}
 
 \textbf{How many factors?} A low-rank model is only worth its parameters if peer returns share more structure than one index captures. They do not (Figure~\ref{fig:factors}, Table~\ref{tab:factorfit}). The selected model has $k^\star=\KStar$: one principal component, whose out-of-sample error differs from the market model's by \FitStar{}, so the data choose the index's single factor. Each additional component makes it worse: \FitTen{} at $k=10$ and \FitMax{} at $k=\KMax$, even though in-sample $R^2$ rises from \RsqOne{} to \RsqMax{}, the signature of overfitting. The spectrum explains why: the first principal component carries \SpecOne{} of the standardised peer-return variance and ten carry \SpecTen{} (Figure~\ref{fig:spectrum}). Small drug developers are dominated by idiosyncratic, drug-specific risk, so a factor structure of the kind assumed by low-rank and diffusion factor models \citep{chen2025diffusion} has little to work with at the daily horizon. More factors buy a little power, but at the cost of size: with five factors the BMP test rejects \PowFiveB{} of placebo samples carrying a 1\% abnormal return, against \PowMktB{} for the market model, but also rejects \SizeFiveB{} with no effect at all (Table~\ref{tab:factorsize}). The FDA results do not depend on the choice: the mean rejection loss ranges from \CrlModelMin{} to \CrlModelMax{} across all models (Table~\ref{tab:factorreal}). The placebo draws also show that the cross-sectional $t$-test over-rejects in this population (\SizeMktT{} at a nominal 5\%), while the BMP test stays closer (\SizeMktB{}), which supports reporting it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_null_calibration.png}
+\caption{Calibration of per-event tests on \DnTestEvents{} placebo events from held-out stocks: share rejected against the nominal level (log scales; dashed diagonal: perfect calibration). Dashed coloured lines: nulls learned from in-sample estimation residuals; solid: learned from out-of-sample abnormal returns.}
+\label{fig:nullcal}
+\end{figure}
+
+\textbf{A learned null for the test.} The Gaussian null is badly calibrated in the tail that matters: at the 1\% level it rejects \RejGaussOne{} of placebo events that carry no news, and its $p$-values are far from uniform (Kolmogorov--Smirnov distance \KsGauss{}; Figure~\ref{fig:nullcal}, Table~\ref{tab:nullcalib}). The reason is the tail: a 4-day standardised move above 4 happens on \TailFourData{} of placebo events but has probability \TailFourGauss{} under $N(0,1)$ (Figure~\ref{fig:tails}). Every learned null fixes the extreme tail, but those trained on estimation residuals over-reject at the 10\% level (\RejDiffTen{} for the diffusion model, \RejPooledTen{} for the pooled null): residuals are fitted in sample, so they are narrower than the out-of-sample abnormal returns the test is applied to. Trained on out-of-sample returns instead, the diffusion null is calibrated at all three levels (\RejDiffOosOne{}, \RejDiffOosFive{} and \RejDiffOosTen{} at 1, 5 and 10\%; KS \KsDiffOos{}). So is the pooled empirical null built from the same data (\RejPooledOosOne{}, \RejPooledOosFive{}, \RejPooledOosTen{}; KS \KsPooledOos{}). The diffusion model has slightly more power against a $-10\%$ shock (\PowDiffOosTen{} against \PowPooledOosTen{}), a difference we cannot distinguish from sampling noise. In this setting the data the null is learned from matter more than the generative model. For the FDA decisions the choice changes little: under the calibrated diffusion null \SigDiffOosCrl{} of rejections are individually significant at 5\%, against \SigGaussCrl{} under the Gaussian (Table~\ref{tab:nullfda}).
 
 \section{Discussion}
 
@@ -132,7 +144,7 @@ Each letter lists its deficiencies under section headings. A rejection is coded 
 
 \subsection{Related work}
 
-Event studies measure how quickly and fully prices absorb news \citep{ffjr1969,brownwarner1985,mackinlay1997}. With volatile stocks and event-induced variance, standardised tests are more reliable than the raw $t$-test \citep{bmp1991}, and clustering of event dates can inflate rejection rates \citep{kolari2010}. Long-window returns are better measured by compounding \citep{barberlyon1997}, and omitted delisting returns bias samples of surviving firms \citep{shumway1997}. For drug developers, \citet{boschlee1994} report positive returns to FDA approvals, \citet{sharmalacey2004} find that losses from failed applications exceed gains from approvals, and \citet{rothenstein2011} study price movements around oncology trial results and regulatory decisions. Statistical factor models estimate common factors by principal components \citep{connor1986}, and \citet{baing2002} give criteria for their number; diffusion factor models exploit the same low-rank structure to generate high-dimensional returns, splitting the score function into a factor-subspace part and a Gaussian complement \citep{chen2025diffusion}. Our contribution is a sample built from the FDA's own records, the coding of the FDA's stated reasons, and timing against SEC filings.
+Event studies measure how quickly and fully prices absorb news \citep{ffjr1969,brownwarner1985,mackinlay1997}. With volatile stocks and event-induced variance, standardised tests are more reliable than the raw $t$-test \citep{bmp1991}, and clustering of event dates can inflate rejection rates \citep{kolari2010}. Long-window returns are better measured by compounding \citep{barberlyon1997}, and omitted delisting returns bias samples of surviving firms \citep{shumway1997}. For drug developers, \citet{boschlee1994} report positive returns to FDA approvals, \citet{sharmalacey2004} find that losses from failed applications exceed gains from approvals, and \citet{rothenstein2011} study price movements around oncology trial results and regulatory decisions. Statistical factor models estimate common factors by principal components \citep{connor1986}, and \citet{baing2002} give criteria for their number; diffusion factor models exploit the same low-rank structure to generate high-dimensional returns, splitting the score function into a factor-subspace part and a Gaussian complement \citep{chen2025diffusion}. Denoising diffusion models \citep{ho2020ddpm,nichol2021improved} learn a distribution by reversing a noising process; we use one as a learned null distribution for a hypothesis test, and evaluate it by the calibration of the resulting $p$-values rather than by sample quality. Our contribution is a sample built from the FDA's own records, the coding of the FDA's stated reasons, and timing against SEC filings.
 
 \section{Additional Results}\label{app:results}
 
@@ -141,6 +153,8 @@ Event studies measure how quickly and fully prices absorb news \citep{ffjr1969,b
 \input{generated/tab_factor_fit}
 \input{generated/tab_factor_size}
 \input{generated/tab_factor_real}
+\input{generated/tab_null_calib}
+\input{generated/tab_null_fda}
 \input{generated/tab_robust}
 \input{generated/tab_timing}
 \input{generated/tab_filing_timing}
@@ -164,6 +178,13 @@ Event studies measure how quickly and fully prices absorb news \citep{ffjr1969,b
 \includegraphics[width=0.85\linewidth]{fig_factor_spectrum.png}
 \caption{Cumulative share of standardised peer-return variance explained by the leading principal components, in the estimation windows of the FDA events. Band: 10th to 90th percentile across events.}
 \label{fig:spectrum}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_null_tails.png}
+\caption{Tail probabilities of the standardised 4-day abnormal return on held-out placebo events, under each null.}
+\label{fig:tails}
 \end{figure}
 
 \end{document}
