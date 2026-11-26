@@ -1,0 +1,2 @@
+splits,pool_events,test_events_per_split,iters,steps,draws,t_draws,quick,minutes
+5,6000,1500,25000,400,500,5000,False,63.09213604927063

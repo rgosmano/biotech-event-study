@@ -1,0 +1,614 @@
+<title>FDA Paper Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<!--
+  SOURCE FILE. Edit this, not docs/guide.html.
+  Double-brace placeholders (a macro name inside two curly braces) are filled from paper/generated/numbers.tex by tools/build_guide.py,
+  so every number here always matches the latest paper build.
+-->
+<style>
+/* Layout: a long-read study guide. Sticky contents rail on wide screens, one column on phones.
+   Colours borrow the paper's own figure colours: blue = approval, red = rejection (CRL). */
+:root {
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --ink: #17202a;
+  --muted: #56636e;
+  --rule: #d9e0e4;
+  --accent: #0f6f74;
+  --accent-soft: #e2f0f0;
+  --appr: #2a78d6;
+  --crl: #d63f3e;
+  --plate: #ffffff;
+  --font-head: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.2rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --surface: #182027; --ink: #e4eaee; --muted: #9aa8b3; --rule: #2b3640;
+    --accent: #5cc3c7; --accent-soft: #1b3236; --appr: #6aa8f0; --crl: #f07373; --plate: #f4f6f7;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --surface: #182027; --ink: #e4eaee; --muted: #9aa8b3; --rule: #2b3640;
+  --accent: #5cc3c7; --accent-soft: #1b3236; --appr: #6aa8f0; --crl: #f07373; --plate: #f4f6f7;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--step-0); line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.shell { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 48px; padding-block: 40px 80px; }
+@media (min-width: 1000px) { .shell { grid-template-columns: 220px minmax(0, 1fr); } }
+
+nav.toc { font-family: var(--font-head); font-size: var(--step--1); }
+@media (min-width: 1000px) { nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; } }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); color: var(--ink); }
+nav.toc .stamp { margin-top: 16px; padding: 10px; color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; border-top: 1px solid var(--rule); }
+@media (max-width: 999px) {
+  nav.toc details { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 8px 12px; }
+}
+@media (min-width: 1000px) { nav.toc summary { display: none; } }
+nav.toc summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+
+main { min-width: 0; max-width: 46rem; }
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-2); font-weight: 600; margin-top: 72px; padding-top: 8px; scroll-margin-top: 24px; }
+h3 { font-size: var(--step-1); font-weight: 600; margin-top: 40px; scroll-margin-top: 24px; }
+h4 { font-size: var(--step-0); font-weight: 600; margin-top: 24px; }
+p { margin: 14px 0 0; }
+ul, ol { margin: 14px 0 0; padding-left: 1.3em; }
+li + li { margin-top: 6px; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+strong { font-weight: 600; }
+code, .num { font-family: var(--font-mono); font-size: 0.9em; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.appr { color: var(--appr); font-weight: 600; }
+.crl { color: var(--crl); font-weight: 600; }
+
+.eyebrow { font-family: var(--font-head); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink); margin-top: 18px; }
+.meta { margin-top: 16px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 28px; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
+.tile .big { font-family: var(--font-mono); font-size: 1.7rem; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tile .lab { font-family: var(--font-head); font-size: var(--step--1); color: var(--muted); margin-top: 6px; line-height: 1.35; }
+
+/* Three recurring boxes: plain words / where in the paper / say it like this */
+.box { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--rule); background: var(--surface); }
+.box > .tag { font-family: var(--font-head); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.box > p:first-of-type { margin-top: 6px; }
+.box.say { background: var(--accent-soft); border-color: transparent; }
+.box.say > .tag { color: var(--accent); }
+.box.paper > .tag::before { content: "§ "; }
+
+figure { margin: 22px 0 0; }
+figure .plate { background: var(--plate); border-radius: 10px; padding: 10px; border: 1px solid var(--rule); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-family: var(--font-head); font-size: var(--step--1); color: var(--muted); margin-top: 8px; line-height: 1.45; }
+
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps > li { counter-increment: s; position: relative; padding-left: 40px; margin-top: 14px; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--font-head); font-weight: 600; font-size: 0.85rem; display: grid; place-items: center; }
+
+.tablewrap { overflow-x: auto; margin-top: 18px; }
+table { border-collapse: collapse; width: 100%; font-family: var(--font-head); font-size: var(--step--1); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+td.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Interactive widgets */
+.lab-panel { margin-top: 22px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; font-family: var(--font-head); font-size: var(--step--1); }
+.lab-panel h4 { margin-top: 0; font-size: var(--step-0); }
+.lab-panel .row { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 12px; align-items: end; }
+.lab-panel label { display: grid; gap: 4px; color: var(--muted); }
+.lab-panel input[type="number"] { width: 7.5em; font: inherit; font-family: var(--font-mono); padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.lab-panel input[type="range"] { width: min(260px, 70vw); accent-color: var(--accent); }
+.lab-panel output, .lab-panel .out { font-family: var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.calc { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin-top: 14px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.calc .k { color: var(--muted); font-family: var(--font-head); }
+.calc .total { font-weight: 600; }
+canvas { display: block; width: 100%; height: 220px; margin-top: 12px; }
+.bars { display: grid; gap: 8px; margin-top: 12px; }
+.bar { display: grid; grid-template-columns: 5.5em 1fr 4.5em; gap: 10px; align-items: center; }
+.bar .track { height: 12px; background: var(--bg); border-radius: 6px; position: relative; overflow: hidden; border: 1px solid var(--rule); }
+.bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--crl); border-radius: 6px; }
+.bar .mark { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+
+/* Glossary */
+.gloss-search { width: 100%; margin-top: 14px; font: inherit; font-family: var(--font-head); padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); }
+dl.gloss { margin: 14px 0 0; }
+dl.gloss > div { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+dl.gloss dt { font-family: var(--font-head); font-weight: 600; }
+dl.gloss dd { margin: 4px 0 0; }
+
+details.qa { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+details.qa summary { cursor: pointer; font-family: var(--font-head); font-weight: 600; }
+details.qa p { margin-top: 8px; }
+
+.log { list-style: none; padding: 0; }
+.log li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.log time { font-family: var(--font-mono); color: var(--muted); font-size: 0.85rem; padding-top: 2px; }
+@media (max-width: 520px) { .log li { grid-template-columns: 1fr; gap: 2px; } }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="shell">
+  <nav class="toc" aria-label="Contents">
+    <details open>
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#start">The paper in one minute</a></li>
+        <li><a href="#basics">Part 1 · The building blocks</a></li>
+        <li><a href="#data">Part 2 · The data</a></li>
+        <li><a href="#findings">Part 3 · What we found</a></li>
+        <li><a href="#ml">Part 4 · The machine-learning part</a></li>
+        <li><a href="#defend">Part 5 · Defending it</a></li>
+        <li><a href="#map">Paper map</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#changes">What changed</a></li>
+      </ol>
+      <div class="stamp">Numbers filled from the paper build of {{GuideBuilt}}.<br>Source: <code>docs/guide.src.html</code></div>
+    </details>
+  </nav>
+
+  <main>
+    <header id="start">
+      <div class="eyebrow">Study guide · How Do Biotech Stocks Price FDA Decisions?</div>
+      <h1>The paper, explained from zero</h1>
+      <p class="lede">When the FDA approves or rejects a drug, the company's stock moves. This paper measures how much, for whom, and when. It then tests two machine-learning ideas for doing that measurement better.</p>
+      <p class="meta">You need no finance or statistics background. Read Part 1 first; every later part builds on it.</p>
+
+      <div class="tiles">
+        <div class="tile"><div class="big crl">{{CrlMean}}</div><div class="lab">average stock move in the 4 days after a rejection</div></div>
+        <div class="tile"><div class="big appr">{{ApprMean}}</div><div class="lab">average move after an approval</div></div>
+        <div class="tile"><div class="big">{{NMain}}</div><div class="lab">FDA decisions studied, {{FirstYear}}–{{LastYear}}, at {{NCompanies}} companies</div></div>
+        <div class="tile"><div class="big">{{RejGaussOne}}</div><div class="lab">false alarms at a test that promises 1% (the standard test is miscalibrated)</div></div>
+      </div>
+
+      <h3>The story in five sentences</h3>
+      <ol class="steps">
+        <li>Small drug companies often live or die on one drug, so an FDA decision is the biggest scheduled news they ever get.</li>
+        <li>We collected every FDA approval and rejection letter we could match to a listed stock, including companies that no longer exist.</li>
+        <li>A rejection wipes out about a quarter of the company's value within four trading days. An approval adds much less, because approval was already expected.</li>
+        <li>The loss is biggest for companies with no other approved drug and when the FDA's complaint is about the clinical evidence rather than the factory.</li>
+        <li>On the method side, a fancier model of "normal" returns (PCA factors) did not help, and a learned model of "noise" (a diffusion model) only helped when trained on the right data.</li>
+      </ol>
+    </header>
+
+    <!-- ================= PART 1 ================= -->
+    <h2 id="basics">Part 1 · The building blocks</h2>
+    <p>Everything in the paper is built from six ideas. They come in this order because each one uses the one before.</p>
+
+    <h3>1. A return is a daily percentage change</h3>
+    <p>If a stock closes at $10 on Monday and $12 on Tuesday, Tuesday's <strong>return</strong> is +20%. Finance works with returns instead of prices so that a $5 stock and a $500 stock can be compared.</p>
+
+    <h3>2. "Abnormal" means compared with what was expected</h3>
+    <p>A biotech stock falls 5% on a day the FDA rejects its drug. Was that the rejection? Not necessarily: if the whole biotech sector fell 5% that day, the rejection did nothing. So we compare the stock with what it <em>would have done</em> on a normal day.</p>
+    <p>The paper uses the <strong>market model</strong>. Over roughly a year before the decision, we measure how the stock usually moves with XBI, an exchange-traded fund that holds biotech stocks. That gives two numbers per stock:</p>
+    <ul>
+      <li><strong>Beta</strong>: how strongly the stock follows the sector. A beta of 1.5 means that when XBI rises 1%, this stock tends to rise 1.5%.</li>
+      <li><strong>Alpha</strong>: its small average daily drift on top of that.</li>
+    </ul>
+    <p>The <strong>abnormal return</strong> on a given day is the actual return minus the predicted one (alpha + beta × XBI's return). It is the part of the move that the sector cannot explain.</p>
+
+    <div class="lab-panel" aria-labelledby="ar-title">
+      <h4 id="ar-title">Try it: one day's abnormal return</h4>
+      <div class="row">
+        <label for="ar-xbi">XBI return (%)<input id="ar-xbi" type="number" step="0.1" value="1.0"></label>
+        <label for="ar-beta">Beta<input id="ar-beta" type="number" step="0.1" value="1.3"></label>
+        <label for="ar-alpha">Alpha (% per day)<input id="ar-alpha" type="number" step="0.01" value="0.05"></label>
+        <label for="ar-stock">Stock's actual return (%)<input id="ar-stock" type="number" step="0.1" value="-35"></label>
+      </div>
+      <div class="calc" aria-live="polite">
+        <span class="k">Predicted return</span><span id="ar-pred"></span>
+        <span class="k">Actual return</span><span id="ar-act"></span>
+        <span class="k total">Abnormal return</span><span id="ar-out" class="total"></span>
+      </div>
+    </div>
+
+    <div class="box paper"><span class="tag">In the paper</span>
+      <p>Section 2, "Abnormal returns". Beta and alpha are fitted on trading days −250 to −30 before the decision (the <strong>estimation window</strong>). The gap of 30 days keeps any leak of the news out of the "normal" period.</p>
+    </div>
+
+    <h3>3. Add up the days: the CAR</h3>
+    <p>Day 0 is the first trading day on or after the FDA's decision date. News often reaches the market a day or two later, because the company announces it. So the paper adds up the abnormal returns of days 0, 1, 2 and 3. That sum is the <strong>cumulative abnormal return</strong>, written CAR[0,+3].</p>
+    <p>The window was fixed before looking at the results. That matters: choosing the window after seeing which one gives the biggest number is a form of cheating called <em>p-hacking</em>.</p>
+
+    <h3>4. Average over many decisions, then ask "could this be luck?"</h3>
+    <p>One stock falling 30% proves little; stocks fall 30% for many reasons. The paper averages the CAR over all {{NMainCrl}} rejections and all {{NMainAppr}} approvals. Then it asks whether the average could plausibly be zero with the observed result coming from chance alone.</p>
+    <ul>
+      <li>The <strong>t-statistic</strong> measures how far the average is from zero, in units of its own uncertainty. Roughly, |t| above 2 is "unlikely to be luck"; the rejection average has t = {{CrlT}}, which is far beyond that.</li>
+      <li>The <strong>p-value</strong> is the probability of a result at least this extreme if the true effect were zero. Small p (below 0.05) means "probably real".</li>
+      <li>The <strong>median</strong> (the middle value) is reported too, because a few huge crashes can drag the average. Rejection median: {{CrlMed}}.</li>
+    </ul>
+
+    <h3>5. Volatility and the standardised return</h3>
+    <p>A 10% move is huge for a calm stock and routine for a wild one. The <strong>standard deviation</strong> (σ, "sigma") of a stock's daily abnormal returns measures how wild it is. Dividing a move by σ gives a <strong>standardised</strong> move: "this was a 4-sigma day". The BMP test (Boehmer, Musumeci and Poulsen, 1991) averages these standardised moves instead of raw ones, so wild stocks do not dominate. The paper reports both and only trusts a result when they agree.</p>
+
+    <h3>6. Fat tails: why the textbook bell curve misleads</h3>
+    <p>The textbook test assumes standardised moves follow a <strong>normal (Gaussian) distribution</strong>, the bell curve. Under it, a 4-sigma move is almost impossible. Biotech stocks have <strong>fat tails</strong>: extreme days happen far more often than the bell curve allows. In the data, a 4-day standardised move above 4 happens on {{TailFourData}} of ordinary days; the bell curve says {{TailFourGauss}}.</p>
+    <p>That matters because a test is only honest if its "1% false-alarm rate" really is 1%. Drag the slider below to see what fat tails do to it.</p>
+
+    <div class="lab-panel" aria-labelledby="tail-title">
+      <h4 id="tail-title">Try it: what fat tails do to a test</h4>
+      <p style="margin-top:6px">We draw 40,000 random "no-news" moves with the same overall spread (variance 1) but different tail weight, and count how often a normal-based test flags them.</p>
+      <div class="row">
+        <label for="tail-df">Tail weight: <output id="tail-df-out" for="tail-df"></output>
+          <input id="tail-df" type="range" min="0" max="8" step="1" value="2" aria-describedby="tail-help">
+        </label>
+      </div>
+      <p id="tail-help" style="margin-top:4px;color:var(--muted)">Left: very fat tails. Right end: the bell curve itself.</p>
+      <canvas id="tail-canvas" width="800" height="220" role="img" aria-label="Histogram of simulated moves with the bell curve drawn on top"></canvas>
+      <div class="bars" id="tail-bars" aria-live="polite"></div>
+      <p style="margin-top:10px;color:var(--muted)">Black tick: what the test promises. Red bar: what it actually flags. With fat tails the test cries wolf too often at the 1% level, but too rarely at 10%, because fat-tailed data also have many very small moves. The real placebo data in Part 4 show exactly this pattern.</p>
+    </div>
+
+    <!-- ================= PART 2 ================= -->
+    <h2 id="data">Part 2 · The data</h2>
+    <p>Most of the work in an empirical paper is getting the data right. Here is the pipeline, in the order it runs.</p>
+    <ol class="steps">
+      <li><strong>FDA decisions.</strong> openFDA, the FDA's public data service, publishes {{NFdaCrl}} Complete Response Letters (rejections) with their full text, and lists {{NFdaApproval}} novel drug approvals. A <strong>CRL</strong> is the FDA's formal "not approved in its current form".</li>
+      <li><strong>Who owns the drug?</strong> Letters are addressed to legal entities ("Acme Pharmaceuticals Ireland Ltd"), not stock tickers. Names are cleaned and matched to exchange listings, with a hand-checked list of subsidiaries, renamings and acquisitions.</li>
+      <li><strong>Prices.</strong> Yahoo Finance for stocks still listed. CRSP, the academic price database at the University of Chicago (accessed through Penn's WRDS subscription), for {{NCrspStocks}} stocks that were later acquired or delisted.</li>
+      <li><strong>Timing.</strong> SEC EDGAR, the public filing system. Companies must file an <strong>8-K</strong> (a "something important happened" report) when material news arrives, and EDGAR stamps each with the minute it was accepted. That shows when the market actually learned about each letter.</li>
+      <li><strong>Company size and cash.</strong> From the same SEC filings: shares outstanding, cash, and how fast the company burns it (its <strong>cash runway</strong>).</li>
+    </ol>
+
+    <h3>The traps, and how the paper avoids them</h3>
+    <ul>
+      <li><strong>Reused tickers.</strong> RDUS was Radius Health, then a steel company. CRSP's permanent security number (PERMNO) picks the security that traded under the ticker on the event date.</li>
+      <li><strong>Later owners.</strong> The FDA's approval list names a drug's <em>current</em> owner, which may have bought it years later. A robustness check keeps only decisions the company itself announced in an 8-K.</li>
+      <li><strong>Survivorship bias.</strong> Free price sites drop companies that went bust or were bought. Those are exactly the ones a rejection hurts most, so leaving them out makes the effect look smaller. CRSP brings them back, including their final <strong>delisting return</strong>.</li>
+      <li><strong>Big pharma.</strong> For a company like Pfizer one drug barely matters. The {{NLargeCos}} large companies are kept out of the main sample and used as a <strong>control group</strong>: they should show almost no reaction, and they do.</li>
+    </ul>
+    <div class="box say"><span class="tag">Say it like this</span>
+      <p>"I built the sample from primary sources: the FDA's own letters, CRSP for delisted stocks, and SEC filing timestamps. The hardest part was matching legal entities to the right security on the right date."</p>
+    </div>
+
+    <!-- ================= PART 3 ================= -->
+    <h2 id="findings">Part 3 · What we found</h2>
+
+    <h3>The main reaction</h3>
+    <figure>
+      <div class="plate"><img src="fig/fig_car_paths.png" alt="Average cumulative abnormal return from 10 days before to 20 days after the FDA decision. Rejections fall sharply in the first four days; approvals rise modestly." loading="lazy"></div>
+      <figcaption>Average CAR around the decision. Red: rejections, blue: approvals; shading is the 95% confidence band. Read it left to right: flat before day 0 (no leak), a cliff right after (the news), then flat (no further drift for rejections).</figcaption>
+    </figure>
+    <ul>
+      <li>Rejections: <span class="crl num">{{CrlMean}}</span> on average (t = {{CrlT}}), median {{CrlMed}}. {{CrlShareBelowTen}} of rejections cost more than 10%.</li>
+      <li>Approvals: <span class="appr num">{{ApprMean}}</span> (t = {{ApprT}}), median {{ApprMed}}.</li>
+      <li>A rejection moves the stock {{AsymRatio}} times as much as an approval. The likely reason: investors already expected approval, so approval is small news and rejection is a shock.</li>
+    </ul>
+    <div class="box paper"><span class="tag">In the paper</span><p>Section 3, "The reaction"; Table 1 and Figure 1.</p></div>
+
+    <h3>Who loses on a rejection</h3>
+    <figure>
+      <div class="plate"><img src="fig/fig_car_by_prior_approval.png" alt="Each dot is one FDA decision; rejections at companies with no approved drug cluster far below zero." loading="lazy"></div>
+      <figcaption>Every decision as a dot, split by outcome and by whether the company already sold an approved drug.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>No approved drug yet:</strong> <span class="crl num">{{CrlNoPrior}}</span>. <strong>Already sells one:</strong> <span class="num">{{CrlPrior}}</span>. A company with revenue survives a setback; a one-drug company may not.</li>
+      <li><strong>The FDA's reason matters.</strong> The paper reads each letter's section headings. Clinical problems (the trial did not prove the drug works or is safe) cost <span class="crl num">{{ClinMean}}</span>; manufacturing-only problems (the factory failed an inspection) cost <span class="num">{{MfgMean}}</span>. A factory can be fixed in months; a clinical problem often means a new multi-year trial.</li>
+      <li><strong>Size and cash do not add anything</strong> once you know whether the company has an approved drug. Small companies lose more because they have nothing else to sell.</li>
+    </ul>
+
+    <h3>When does the market find out?</h3>
+    <p>Only {{CrlSameDayShare}} of rejections reach the market through the company's own filing on the FDA's date. Most of the loss arrives on day +1 ({{CrlDayOneAR}}, against {{CrlDayZeroAR}} on day 0). Re-dating each rejection to the company's 8-K gives the same loss. So prices move when the company tells the market, not before: there is no sign of insider leaks.</p>
+
+    <h3>Checks that the effect is real</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Check</th><th>Idea</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Placebo dates</td><td>Move every event 60 trading days earlier. Nothing happened then, so we should see nothing.</td><td class="n">{{PlaceboCrl}} / {{PlaceboAppr}}</td></tr>
+        <tr><td>Big pharma</td><td>Same decisions at large companies, where one drug barely matters.</td><td class="n">{{LargeCrl}} / {{LargeAppr}}</td></tr>
+        <tr><td>Buy-and-hold</td><td>Compound returns instead of adding them (adding overstates crashes).</td><td class="n">{{BharCrl}} / {{BharAppr}}</td></tr>
+        <tr><td>Company-confirmed only</td><td>Keep decisions the company announced itself.</td><td class="n">{{ConfCrl}} / {{ConfAppr}}</td></tr>
+        <tr><td>Survivors vs CRSP-only</td><td>Companies still listed vs those later acquired or delisted.</td><td class="n">{{SurvYahooCrl}} vs {{SurvCrspCrl}}</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-family:var(--font-head);font-size:var(--step--1);color:var(--muted)">Pairs are rejection / approval unless stated.</p>
+
+    <h3>The one open question: post-approval drift</h3>
+    <p>After an approval the stock gives back {{ApprDrift}} over days +4 to +20. That would be tradable if real, so the paper is careful. It passes every test in this sample, but the paper tested ten windows, and it weakens under some models. Instead of claiming it, the paper <strong>pre-registers</strong> a test: the code (<code>drift_test.py</code>) was fixed on {{ForwardCutoff}} and will run once on the first {{ForwardN}} new approvals after that date. Writing the test down before the data exist is the strongest protection against fooling yourself.</p>
+
+    <!-- ================= PART 4 ================= -->
+    <h2 id="ml">Part 4 · The machine-learning part</h2>
+    <p>This is what makes the paper fit an ML workshop. It asks two questions about the <em>method</em>, not about biotech: can a learned model of "normal" returns do better than one index, and can a learned model of "noise" make the test honest?</p>
+
+    <h3>A. Low-rank factors (PCA): is one index enough?</h3>
+    <p>The market model explains a stock with one thing, the XBI index. Maybe biotech stocks share several hidden common moves (say, one for cancer drugs, one for interest rates). <strong>Principal component analysis (PCA)</strong> finds such moves automatically from the returns of {{FactorUniverse}} peer stocks. Each one is a <strong>factor</strong>, a weighted mix of all the peers. "Low-rank" means a few factors explain most of what the many stocks do.</p>
+    <p>The question is how many factors, <em>k</em>, to use. More factors always fit the past better. The test is whether they predict data the model never saw. The paper fits on days −250 to −30 and scores each <em>k</em> on days −29 to −11, on {{NPlacebo}} random no-news dates.</p>
+    <figure>
+      <div class="plate"><img src="fig/fig_factor_holdout.png" alt="Out-of-sample error relative to the market model rises steadily as more principal components are added." loading="lazy"></div>
+      <figcaption>Out-of-sample error compared with the plain market model. Every factor beyond the first makes it worse: {{FitTen}} at ten factors, {{FitMax}} at {{KMax}}.</figcaption>
+    </figure>
+    <ul>
+      <li>The best <em>k</em> is {{KStar}}: the data choose a single factor, which behaves like the index.</li>
+      <li>The first factor explains only {{SpecOne}} of how peer stocks move, and ten explain {{SpecTen}}. Small biotech stocks mostly move for their own drug-specific reasons, so there is little shared structure to learn.</li>
+      <li>Fitting the past better while predicting worse is <strong>overfitting</strong>: in-sample R² rises from {{RsqOne}} to {{RsqMax}} while out-of-sample error rises too.</li>
+    </ul>
+    <div class="box"><span class="tag">Size and power, the two grades of any test</span>
+      <p><strong>Size</strong>: how often the test says "effect!" when there is none. At a 5% level it should be 5%. <strong>Power</strong>: how often it catches an effect that is really there. The paper measures both by planting fake effects on random no-news dates. The plain t-test has size {{SizeMktT}} at 5% (too many false alarms); the BMP test {{SizeMktB}}.</p>
+    </div>
+
+    <h3>B. A learned null: making the test honest</h3>
+    <p>Every test compares what happened with what "no news" would look like. That "no news" picture is the <strong>null distribution</strong>. The textbook uses the bell curve. Part 1 showed why that fails with fat tails. The paper tries to <em>learn</em> the null from data instead.</p>
+
+    <h4>What a diffusion model does</h4>
+    <ol class="steps">
+      <li>Take thousands of real 4-day abnormal-return paths from no-news periods.</li>
+      <li>Add random noise to them in small steps ({{DnSteps}} of them) until they are pure static.</li>
+      <li>Train a neural network to look at a noisy path and guess the noise that was added. Its guess points from "noisier" toward "more like real data"; this direction is called the <strong>score function</strong>.</li>
+      <li>To make new paths, start from pure static and repeatedly subtract the network's noise guess. What comes out looks like real returns, fat tails included.</li>
+      <li>The network is told what kind of stock it is drawing for (its volatility, skewness and kurtosis, the last being a measure of tail fatness), so a wild stock gets a wild null.</li>
+    </ol>
+    <p>For each event the model draws {{DnDraws}} fake "no-news" outcomes. The p-value is simply the share of fake outcomes at least as extreme as the real one. The network tells time apart with sine and cosine waves of the noise step: that is the only place Fourier features appear, and the only place they belong in this paper.</p>
+
+    <h4>How we grade it: calibration</h4>
+    <p>A null is <strong>calibrated</strong> if, on dates with no news, a "1% test" flags 1% of stocks, a "5% test" flags 5%, and so on. The paper splits the stocks in half: the model learns from {{DnTrainTickers}} stocks and is graded on {{DnTestEvents}} no-news dates from the other {{DnTestTickers}}, which it never saw.</p>
+    <figure>
+      <div class="plate"><img src="fig/fig_null_calibration.png" alt="Share of no-news events flagged against the promised level. The Gaussian line sits above the diagonal at low levels; the out-of-sample learned nulls follow the diagonal." loading="lazy"></div>
+      <figcaption>Promised false-alarm rate (x) against the actual one (y). The dotted diagonal is perfect. Dashed lines learned from the wrong data; solid lines from the right data.</figcaption>
+    </figure>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Null</th><th>At 1%</th><th>At 5%</th><th>At 10%</th><th>Distance from perfect (KS)</th></tr></thead>
+      <tbody>
+        <tr><td>Bell curve (textbook)</td><td class="n">{{RejGaussOne}}</td><td class="n">{{RejGaussFive}}</td><td class="n">{{RejGaussTen}}</td><td class="n">{{KsGauss}}</td></tr>
+        <tr><td>Diffusion, trained on fitted residuals</td><td class="n">{{RejDiffOne}}</td><td class="n">{{RejDiffFive}}</td><td class="n">{{RejDiffTen}}</td><td class="n">{{KsDiff}}</td></tr>
+        <tr><td>Diffusion, trained out of sample</td><td class="n">{{RejDiffOosOne}}</td><td class="n">{{RejDiffOosFive}}</td><td class="n">{{RejDiffOosTen}}</td><td class="n">{{KsDiffOos}}</td></tr>
+        <tr><td>Pooled empirical, out of sample</td><td class="n">{{RejPooledOosOne}}</td><td class="n">{{RejPooledOosFive}}</td><td class="n">{{RejPooledOosTen}}</td><td class="n">{{KsPooledOos}}</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>The three lessons</h4>
+    <ul>
+      <li><strong>The bell curve over-flags extreme moves</strong>: {{RejGaussOne}} at a promised 1%.</li>
+      <li><strong>Training data matter.</strong> Leftover returns from the window the market model was fitted on (<em>residuals</em>) are too tidy, because the model was tuned to them. It is like grading a student on the exact practice questions. A null learned from them is too narrow and over-flags at 10%. Learned from genuinely out-of-sample returns, it is calibrated.</li>
+      <li><strong>The fancy model ties the simple one.</strong> A pooled empirical null (just the list of all out-of-sample moves) is as calibrated. The diffusion model's extra power ({{PowDiffOosTen}} vs {{PowPooledOosTen}} at catching a −10% shock) is within noise. The paper says so plainly. Reporting a well-tested "no gain" is a legitimate result, and reviewers trust papers that do it.</li>
+    </ul>
+    <h4>Did we just get lucky? Five fresh splits and two simple fixes</h4>
+    <p>Everything above came from <em>one</em> random way of splitting the stocks into a "learn" half and a "grade" half. A lucky split could make one method look better than it is. So the study was rerun {{RbSplits}} times, each time with a new random split, a freshly trained diffusion model, and {{RbTestEvents}} no-news dates from the stocks it did not learn from.</p>
+    <p>It also adds two <strong>simple fixes</strong> that a reviewer would ask about first, because they need no machine learning:</p>
+    <ul>
+      <li><strong>Student t, per stock.</strong> Swap the bell curve for a <strong>Student t distribution</strong>, a bell shape with fatter tails, and fit how fat the tails are to each stock's own history.</li>
+      <li><strong>Recent volatility (EWMA).</strong> Keep the bell curve but measure the stock's volatility from recent days, giving yesterday more weight than last month (an <strong>exponentially weighted moving average</strong>), instead of averaging over the whole year.</li>
+    </ul>
+    <figure>
+      <div class="plate"><img src="fig/fig_null_robustness.png" alt="Three panels for the 1, 5 and 10 percent tests. Each method has five dots, one per split, and a bar at their mean. The bell curve and EWMA sit well above the dashed nominal line at 1 percent; the two out-of-sample nulls sit close to it in every panel." loading="lazy"></div>
+      <figcaption>Share of no-news dates flagged, per method. Each dot is one split; the bar is their average; the dashed line is the promised rate. Closer to the dashed line is better.</figcaption>
+    </figure>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Null</th><th>At 1%</th><th>At 5%</th><th>At 10%</th><th>Catches a −10% shock</th></tr></thead>
+      <tbody>
+        <tr><td>Bell curve (textbook)</td><td class="n">{{RbGaussOne}}</td><td class="n">{{RbGaussFive}}</td><td class="n">{{RbGaussTen}}</td><td class="n">{{RbPowGauss}}</td></tr>
+        <tr><td>Bell curve, recent volatility (EWMA)</td><td class="n">{{RbEwmaOne}}</td><td class="n">{{RbEwmaFive}}</td><td class="n">{{RbEwmaTen}}</td><td class="n">{{RbPowEwma}}</td></tr>
+        <tr><td>Student t, per stock</td><td class="n">{{RbStudTOne}}</td><td class="n">{{RbStudTFive}}</td><td class="n">{{RbStudTTen}}</td><td class="n">{{RbPowStudT}}</td></tr>
+        <tr><td>Pooled empirical, out of sample</td><td class="n">{{RbPooledOosOne}}</td><td class="n">{{RbPooledOosFive}}</td><td class="n">{{RbPooledOosTen}}</td><td class="n">{{RbPowPooledOos}}</td></tr>
+        <tr><td>Diffusion, out of sample</td><td class="n">{{RbDiffOosOne}}</td><td class="n">{{RbDiffOosFive}}</td><td class="n">{{RbDiffOosTen}}</td><td class="n">{{RbPowDiffOos}}</td></tr>
+      </tbody>
+    </table></div>
+    <p>Averages over the {{RbSplits}} splits. The paper's appendix table also gives a 95% <strong>confidence interval</strong> for each: the range the true value probably lies in, given how much the splits disagree. For the bell curve at 1% it is {{RbGaussOneLo}}% to {{RbGaussOneHi}}%, far from 1%.</p>
+    <h4>What the reruns show</h4>
+    <ul>
+      <li><strong>The first result was not luck.</strong> Across all splits, the bell curve still over-flags at 1% and the two out-of-sample nulls stay near the promised rates.</li>
+      <li><strong>The simple fixes do not work.</strong> The Student t helps at 1% but over-flags at 10%. Recent volatility makes things <em>worse</em> at every level. It looks better at catching real shocks ({{RbPowEwma}}), but only because it raises alarms more often in general, real news or not. Power only counts when the false-alarm rate is right.</li>
+      <li><strong>Diffusion and pooled are still a tie.</strong> Compared split by split, the gaps between them are all under one percentage point and point in different directions. The only one large enough to rule out chance ({{RbPairTenDiff}} points at 10%, t = {{RbPairTenT}}) is a small over-flagging by the diffusion model. With only {{RbSplits}} splits, a t-statistic needs to pass {{RbTCrit}}, not the usual 2.</li>
+    </ul>
+
+    <div class="box say"><span class="tag">Say it like this</span>
+      <p>"The standard test assumes normal returns and over-rejects in the tails. I trained a conditional diffusion model as a learned null and graded it by calibration on held-out stocks. It only calibrates when trained on out-of-sample returns, and then a simple empirical null does as well. The lesson was that the data you learn the null from matter more than the model. It held over five random splits, and the usual quick fixes, a fat-tailed t or recent volatility, did not calibrate the test."</p>
+    </div>
+
+    <!-- ================= PART 5 ================= -->
+    <h2 id="defend">Part 5 · Defending it</h2>
+    <p>A reviewer or interviewer will push on these. Open each and practise answering before reading the answer.</p>
+
+    <details class="qa"><summary>Isn't "rejection is bad for the stock" obvious?</summary>
+      <p>The direction is obvious; the size, the split by company type and FDA reason, and the timing are not. And the method questions in Part 4 are new: whether learned models help measure such effects at all.</p></details>
+    <details class="qa"><summary>How do you know it was the FDA and not the market?</summary>
+      <p>Abnormal returns remove the sector's move. Placebo dates show nothing, large pharma shows nothing, and the effect lines up with the day the company announced the letter.</p></details>
+    <details class="qa"><summary>Why four days?</summary>
+      <p>Companies usually announce a letter one or two days after the FDA dates it. The window was chosen before computing results, and the paper also reports other windows and re-dates events to the company's own filing.</p></details>
+    <details class="qa"><summary>Can you trade on this?</summary>
+      <p>Not on the main effect: the outcome is unknown in advance. The post-approval drift might be tradable, which is why it is pre-registered instead of claimed. Shorting small biotech stocks is also expensive.</p></details>
+    <details class="qa"><summary>What is survivorship bias and why does it matter here?</summary>
+      <p>Free price data drop companies that were later bought or went under. Those reacted more strongly ({{SurvCrspCrl}} vs {{SurvYahooCrl}} on rejections), so ignoring them understates the effect. CRSP restores them.</p></details>
+    <details class="qa"><summary>The diffusion model didn't beat a simple baseline. Isn't that a failure?</summary>
+      <p>It answers a real question: when does a learned null help? The finding that training data, not model capacity, decide calibration is useful to anyone building learned nulls, and it is backed by a held-out test.</p></details>
+    <details class="qa"><summary>Why not just use a fat-tailed distribution or recent volatility?</summary>
+      <p>The paper tried both. A per-stock Student t still flags {{RbStudTTen}} at a promised 10%, and recent (EWMA) volatility flags {{RbEwmaOne}} at a promised 1%. Only nulls learned from out-of-sample returns hit the promised rates, over {{RbSplits}} random splits.</p></details>
+    <details class="qa"><summary>Couldn't one lucky split explain the result?</summary>
+      <p>That is why it was rerun on {{RbSplits}} fresh splits with the model retrained each time. The ranking did not change, and the appendix reports a 95% interval for every rate.</p></details>
+    <details class="qa"><summary>Why do you report several tests (t, BMP, Wilcoxon, bootstrap)?</summary>
+      <p>Each makes different assumptions. Biotech returns are fat-tailed and volatilities differ, so a result is only trusted when tests with different assumptions agree.</p></details>
+    <details class="qa"><summary>What was the hardest part?</summary>
+      <p>Data matching: legal entities to tickers, reused tickers, acquired companies, and drugs listed under later owners. Each was caught and fixed with a rule and a check.</p></details>
+    <details class="qa"><summary>What would you do next?</summary>
+      <p>Add press-release timestamps, extend the sample as the FDA releases older letters, and test the learned null on a larger event type (such as earnings announcements across all stocks), where a richer model has more to learn from.</p></details>
+
+    <div class="box"><span class="tag">Before you submit anywhere</span>
+      <p>You are the author, so you must be able to explain every sentence and number. Workshops also ask authors to disclose substantial help from AI tools under their own policy. Work through this guide until you can answer the questions above without looking.</p>
+    </div>
+
+    <!-- ================= MAP ================= -->
+    <h2 id="map">Paper map</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Paper section</th><th>What it does</th><th>Guide</th></tr></thead>
+      <tbody>
+        <tr><td>Abstract, 1 Introduction</td><td>The question and the five findings</td><td><a href="#start">One minute</a></td></tr>
+        <tr><td>2 Data and Method</td><td>Sample, abnormal returns, tests, PCA, learned null</td><td><a href="#basics">Part 1</a>, <a href="#data">Part 2</a>, <a href="#ml">Part 4</a></td></tr>
+        <tr><td>3 Results</td><td>Reaction, who loses, timing, checks, factors, learned null</td><td><a href="#findings">Part 3</a>, <a href="#ml">Part 4</a></td></tr>
+        <tr><td>4 Discussion</td><td>Drift and the pre-registered test; limits</td><td><a href="#findings">Part 3</a></td></tr>
+        <tr><td>Appendix A</td><td>Sources, sponsor matching, coding FDA reasons, related work</td><td><a href="#data">Part 2</a></td></tr>
+        <tr><td>Appendix B</td><td>All the extra tables and figures</td><td>Look up terms in the <a href="#glossary">glossary</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <!-- ================= GLOSSARY ================= -->
+    <h2 id="glossary">Glossary</h2>
+    <label for="gloss-q" class="eyebrow" style="display:block;margin-top:14px">Filter terms</label>
+    <input id="gloss-q" class="gloss-search" type="search" placeholder="Type a word, e.g. beta" autocomplete="off">
+    <dl class="gloss" id="gloss">
+      <div><dt>Abnormal return (AR)</dt><dd>Actual return minus the return the model predicted for that day.</dd></div>
+      <div><dt>Alpha</dt><dd>A stock's average daily return beyond what the sector explains.</dd></div>
+      <div><dt>Beta</dt><dd>How strongly a stock moves with the sector index; 1.5 means 1.5% per 1% of XBI.</dd></div>
+      <div><dt>BHAR (buy-and-hold abnormal return)</dt><dd>Compounds returns instead of adding them; avoids overstating crashes.</dd></div>
+      <div><dt>BMP test</dt><dd>A test that standardises each event by its own volatility before averaging (Boehmer, Musumeci, Poulsen 1991).</dd></div>
+      <div><dt>Bootstrap</dt><dd>Resampling the data many times to see how much a statistic could vary by chance.</dd></div>
+      <div><dt>Calibration</dt><dd>A test is calibrated when its promised false-alarm rate equals its actual one.</dd></div>
+      <div><dt>CAR</dt><dd>Cumulative abnormal return: abnormal returns added over a window, here days 0 to +3.</dd></div>
+      <div><dt>Clustered standard errors</dt><dd>Uncertainty estimates that allow events from the same company or week to be related.</dd></div>
+      <div><dt>Conditional model</dt><dd>A model that takes extra inputs (here the stock's volatility and tail shape) and adapts its output to them.</dd></div>
+      <div><dt>Confidence interval</dt><dd>A range that probably contains the true value; a 95% interval misses it about 1 time in 20.</dd></div>
+      <div><dt>CRL (Complete Response Letter)</dt><dd>The FDA's formal letter saying an application cannot be approved in its current form.</dd></div>
+      <div><dt>CRSP</dt><dd>Center for Research in Security Prices: the standard academic stock database, including dead companies.</dd></div>
+      <div><dt>Delisting return</dt><dd>The last return of a stock that stops trading (bought out or bankrupt).</dd></div>
+      <div><dt>Diffusion model</dt><dd>A generative model that learns to turn random noise into realistic data by removing noise step by step.</dd></div>
+      <div><dt>EWMA volatility</dt><dd>Exponentially weighted moving average: volatility measured from past days with recent days weighted most (RiskMetrics uses 0.94 per day).</dd></div>
+      <div><dt>Estimation window</dt><dd>Days −250 to −30 before the event, used to fit what "normal" looks like.</dd></div>
+      <div><dt>Event study</dt><dd>The method of measuring how prices react to a dated piece of news.</dd></div>
+      <div><dt>Factor</dt><dd>A common driver of many stocks' returns, such as the sector index or a principal component.</dd></div>
+      <div><dt>Fat tails</dt><dd>Extreme values happen more often than the bell curve predicts.</dd></div>
+      <div><dt>8-K / 6-K</dt><dd>SEC filings a company must make when material news happens (6-K for foreign companies).</dd></div>
+      <div><dt>Held-out / out of sample</dt><dd>Data the model never saw while being fitted; the only fair place to grade it.</dd></div>
+      <div><dt>KS distance</dt><dd>Kolmogorov–Smirnov distance: the largest gap between the p-values' actual and ideal (uniform) distributions. 0 is perfect.</dd></div>
+      <div><dt>Kurtosis</dt><dd>A measure of how fat a distribution's tails are.</dd></div>
+      <div><dt>Market model</dt><dd>Predicts a stock's return as alpha + beta × the index return.</dd></div>
+      <div><dt>Null distribution</dt><dd>What results would look like if there were no effect; tests compare the real result with it.</dd></div>
+      <div><dt>Overfitting</dt><dd>Fitting past data better while predicting new data worse.</dd></div>
+      <div><dt>p-value</dt><dd>Chance of a result at least this extreme if there were no effect.</dd></div>
+      <div><dt>PCA (principal component analysis)</dt><dd>Finds the few directions that explain most of the joint movement of many variables.</dd></div>
+      <div><dt>Placebo event</dt><dd>A random date with no FDA news, used to check that the method finds nothing when nothing happened.</dd></div>
+      <div><dt>Power</dt><dd>How often a test detects an effect that really exists.</dd></div>
+      <div><dt>Pre-registration</dt><dd>Fixing a test's design before the data exist, so the result cannot be tuned.</dd></div>
+      <div><dt>Random split</dt><dd>Dividing the stocks at random into a half the model learns from and a half it is graded on; repeating it shows whether a result was luck.</dd></div>
+      <div><dt>Residual</dt><dd>What is left after a fitted model's prediction, on the same data it was fitted to.</dd></div>
+      <div><dt>Score function</dt><dd>The direction in which data become more likely; a diffusion model's noise guess is proportional to it.</dd></div>
+      <div><dt>Size</dt><dd>How often a test reports an effect when there is none; should equal its nominal level.</dd></div>
+      <div><dt>Skewness</dt><dd>Whether big moves tend to be up or down.</dd></div>
+      <div><dt>Standard deviation (σ)</dt><dd>The typical size of a stock's daily moves.</dd></div>
+      <div><dt>Student t distribution</dt><dd>A bell-shaped curve with fatter tails than the normal one; a single number (degrees of freedom) sets how fat.</dd></div>
+      <div><dt>Survivorship bias</dt><dd>Distortion from studying only the companies that still exist.</dd></div>
+      <div><dt>t-statistic</dt><dd>How many standard errors an average is from zero; |t| above about 2 is unlikely to be chance.</dd></div>
+      <div><dt>Wilcoxon test</dt><dd>A test on ranks rather than values, so a few huge moves cannot dominate.</dd></div>
+      <div><dt>XBI</dt><dd>An exchange-traded fund holding US biotech stocks with equal weights; the paper's benchmark.</dd></div>
+    </dl>
+    <p id="gloss-empty" hidden>No term matches. Try a shorter word.</p>
+
+    <!-- ================= CHANGES ================= -->
+    <h2 id="changes">What changed</h2>
+    <p>This guide is rebuilt with the paper. Newest first.</p>
+    <ul class="log">
+      <li><time datetime="2026-11-26">2026-11-26</time><span>Reran the learned-null comparison on {{RbSplits}} random splits and added two simple fixes (Student t, EWMA volatility): new part of 4B, two defence questions, four glossary terms.</span></li>
+      <li><time datetime="2026-11-25">2026-11-25</time><span>Added the learned (diffusion) null: Part 4B, calibration figure and table. This guide created.</span></li>
+      <li><time datetime="2026-11-23">2026-11-23</time><span>Added low-rank (PCA) factor models and the size and power study: Part 4A.</span></li>
+      <li><time datetime="2026-11-18">2026-11-18</time><span>SEC filing data for acquired and delisted companies; clustering-adjusted tests; the drift test pre-registered.</span></li>
+      <li><time datetime="2026-11-17">2026-11-17</time><span>CRSP prices for delisted stocks (survivorship bias fixed); paper rewritten in LaTeX.</span></li>
+      <li><time datetime="2026-11-16">2026-11-16</time><span>First version: pipeline, event sample, main results.</span></li>
+    </ul>
+  </main>
+</div>
+
+<script>
+(function () {
+  // ---------- abnormal-return calculator ----------
+  const $ = (id) => document.getElementById(id);
+  const fmt = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2) + "%";
+  function calc() {
+    const xbi = parseFloat($("ar-xbi").value) || 0;
+    const beta = parseFloat($("ar-beta").value) || 0;
+    const alpha = parseFloat($("ar-alpha").value) || 0;
+    const stock = parseFloat($("ar-stock").value) || 0;
+    const pred = alpha + beta * xbi;
+    $("ar-pred").textContent = fmt(pred) + "  (" + alpha + " + " + beta + " × " + xbi + ")";
+    $("ar-act").textContent = fmt(stock);
+    const ar = stock - pred;
+    $("ar-out").textContent = fmt(ar);
+    $("ar-out").style.color = ar < 0 ? "var(--crl)" : "var(--appr)";
+  }
+  ["ar-xbi", "ar-beta", "ar-alpha", "ar-stock"].forEach((id) => $(id).addEventListener("input", calc));
+  calc();
+
+  // ---------- fat-tail simulator ----------
+  const DFS = [3, 4, 5, 6, 8, 12, 20, 40, Infinity];
+  const N = 40000;
+  let seed = 12345;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return (seed + 0.5) / 4294967296; };
+  const gauss = () => Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand());
+  const base = Array.from({ length: N }, gauss);
+  const chis = Array.from({ length: N }, () => []);
+  for (let i = 0; i < N; i++) { for (let j = 0; j < 40; j++) { const g = gauss(); chis[i].push(g * g); } }
+  function draws(df) {
+    if (!isFinite(df)) return base;
+    const scale = Math.sqrt((df - 2) / df);
+    return base.map((z, i) => { let c = 0; for (let j = 0; j < df; j++) c += chis[i][j]; return scale * z / Math.sqrt(c / df); });
+  }
+  const LEVELS = [{ a: 0.01, c: 2.5758, lab: "1% test" }, { a: 0.05, c: 1.96, lab: "5% test" }, { a: 0.10, c: 1.6449, lab: "10% test" }];
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function draw(xs) {
+    const cv = $("tail-canvas"), dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+    const lo = -6, hi = 6, bins = 96, bw = (hi - lo) / bins, cnt = new Array(bins).fill(0);
+    xs.forEach((x) => { const k = Math.floor((x - lo) / bw); if (k >= 0 && k < bins) cnt[k]++; });
+    const dens = cnt.map((c) => c / (xs.length * bw));
+    const ymax = 0.75, padB = 22, X = (x) => ((x - lo) / (hi - lo)) * w, Y = (y) => (h - padB) - (y / ymax) * (h - padB - 6);
+    ctx.fillStyle = css("--accent-soft");
+    dens.forEach((d, k) => { const x0 = X(lo + k * bw); ctx.fillRect(x0, Y(Math.min(d, ymax)), Math.max(1, X(lo + (k + 1) * bw) - x0 - 1), (h - padB) - Y(Math.min(d, ymax))); });
+    ctx.fillStyle = css("--crl");
+    dens.forEach((d, k) => { const m = lo + (k + 0.5) * bw; if (Math.abs(m) > 2.5758) { const x0 = X(lo + k * bw); ctx.fillRect(x0, Y(Math.min(d, ymax)), Math.max(1, X(lo + (k + 1) * bw) - x0 - 1), (h - padB) - Y(Math.min(d, ymax))); } });
+    ctx.strokeStyle = css("--ink"); ctx.lineWidth = 1.5; ctx.beginPath();
+    for (let i = 0; i <= 300; i++) { const x = lo + (i / 300) * (hi - lo), y = Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); }
+    ctx.stroke();
+    ctx.strokeStyle = css("--rule"); ctx.beginPath(); ctx.moveTo(0, h - padB + 0.5); ctx.lineTo(w, h - padB + 0.5); ctx.stroke();
+    ctx.fillStyle = css("--muted"); ctx.font = "12px " + css("--font-mono"); ctx.textAlign = "center";
+    [-6, -4, -2, 0, 2, 4, 6].forEach((t) => { const tx = Math.min(Math.max(X(t), 12), w - 12); ctx.fillText((t > 0 ? "+" : "") + t + "σ", tx, h - 6); });
+  }
+  function update() {
+    const i = parseInt($("tail-df").value, 10), df = DFS[i];
+    $("tail-df-out").textContent = isFinite(df) ? (df <= 4 ? "very fat" : df <= 6 ? "fat" : df <= 12 ? "moderate" : "slight") + " (Student t, " + df + " df)" : "none (bell curve)";
+    const xs = draws(df);
+    draw(xs);
+    $("tail-bars").innerHTML = "";
+    LEVELS.forEach((L) => {
+      const share = xs.filter((x) => Math.abs(x) > L.c).length / xs.length;
+      const maxShare = 0.16, row = document.createElement("div");
+      row.className = "bar";
+      row.innerHTML = '<span>' + L.lab + '</span><span class="track"><span class="fill" style="width:' + Math.min(100, (share / maxShare) * 100) + '%"></span><span class="mark" style="left:' + (L.a / maxShare) * 100 + '%"></span></span><span class="out">' + (share * 100).toFixed(1) + '%</span>';
+      $("tail-bars").appendChild(row);
+    });
+  }
+  $("tail-df").addEventListener("input", update);
+  window.addEventListener("resize", () => { clearTimeout(window.__rt); window.__rt = setTimeout(update, 150); });
+  if (window.matchMedia) { try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", update); } catch (e) {} }
+  update();
+
+  // ---------- glossary filter ----------
+  const q = $("gloss-q"), items = Array.from(document.querySelectorAll("#gloss > div"));
+  q.addEventListener("input", () => {
+    const s = q.value.trim().toLowerCase(); let shown = 0;
+    items.forEach((d) => { const hit = !s || d.textContent.toLowerCase().includes(s); d.hidden = !hit; if (hit) shown++; });
+    $("gloss-empty").hidden = shown > 0;
+  });
+})();
+</script>

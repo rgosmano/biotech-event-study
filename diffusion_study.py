@@ -91,8 +91,18 @@ def event_record(stock, market, date, cal, own_rows):
     oos = [res.ar.loc[a:b].to_numpy() / res.sigma for a, b in OOS_WINDOWS
            if len(res.ar.loc[a:b]) == WINDOW and not res.ar.loc[a:b].isna().any()]
     return {"S": float(ar.sum() / (res.sigma * np.sqrt(WINDOW))), "sigma": res.sigma, "windows": np.array(wins),
-            "oos_windows": np.array(oos).reshape(-1, WINDOW),
+            "oos_windows": np.array(oos).reshape(-1, WINDOW), "z_clean": zz,
+            "ewma_sigma": ewma_sigma(res.est_resid.to_numpy(), res.ar.loc[-10:-1].dropna().to_numpy()),
             "own_null": own, "features": np.concatenate([[np.log(res.sigma)], residual_features(zz)])}
+
+
+def ewma_sigma(est_resid, pre_event, lam=0.94):
+    """RiskMetrics volatility at day 0: EWMA of squared residuals through the estimation window,
+    then updated with the abnormal returns of days -10 to -1 (days -29 to -11 are not observed)."""
+    var = float(np.mean(est_resid[:30] ** 2))
+    for x in np.concatenate([est_resid, pre_event]):
+        var = lam * var + (1 - lam) * x * x
+    return float(np.sqrt(var))
 
 
 def main():

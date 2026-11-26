@@ -23,7 +23,8 @@ PAPER = ROOT / "paper"
 BUILD = PAPER / "build"
 FIGURES = ["fig_car_paths.png", "fig_car_by_prior_approval.png", "fig_car_distribution.png",
            "factor_study/fig_factor_holdout.png", "factor_study/fig_factor_spectrum.png",
-           "diffusion_null/fig_null_calibration.png", "diffusion_null/fig_null_tails.png"]
+           "diffusion_null/fig_null_calibration.png", "diffusion_null/fig_null_tails.png",
+           "diffusion_robustness/fig_null_robustness.png"]
 
 
 def tool(name: str) -> str:
@@ -43,6 +44,7 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess:
 
 def main():
     runpy.run_path(str(ROOT / "tools" / "paper_inputs.py"), run_name="__main__")
+    runpy.run_path(str(ROOT / "tools" / "build_guide.py"), run_name="__main__")
     BUILD.mkdir(exist_ok=True)
     latex = [tool("pdflatex"), "-interaction=nonstopmode", "-halt-on-error", "-output-directory=build", "main.tex"]
     for step in (latex, [tool("bibtex"), "build/main"], latex, latex):

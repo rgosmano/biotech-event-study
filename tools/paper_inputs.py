@@ -625,6 +625,49 @@ if (DN / "meta.csv").exists():
         "Share of FDA decisions individually significant at 5\\% under each null.", "tab:nullfda",
         size=r"\footnotesize")
 
+# ------------------------------------------------- learned null: robustness ----
+RB = OUT / "diffusion_robustness"
+if (RB / "summary.csv").exists():
+    rm = pd.read_csv(RB / "meta.csv").iloc[0]
+    rs = pd.read_csv(RB / "summary.csv").set_index("null")
+    rp = pd.read_csv(RB / "paired_diffusion_vs_pooled.csv").set_index("measure")
+    m("RbSplits", count(rm.splits)); m("RbPool", count(rm.pool_events)); m("RbTestEvents", count(rm.test_events_per_split))
+    m("RbTDraws", count(rm.t_draws))
+    rtags = {"gaussian": "Gauss", "ewma": "Ewma", "student_t": "StudT", "pooled": "Pooled",
+             "pooled_oos": "PooledOos", "diffusion_oos": "DiffOos"}
+    for key, tag in rtags.items():
+        r = rs.loc[key]
+        for lvl, word in (("1", "One"), ("5", "Five"), ("10", "Ten")):
+            c = f"reject_{lvl}pct"
+            m(f"Rb{tag}{word}", f"{r[c] * 100:.1f}\\%")
+            m(f"Rb{tag}{word}Lo", f"{r[c + '_lo'] * 100:.1f}"); m(f"Rb{tag}{word}Hi", f"{r[c + '_hi'] * 100:.1f}")
+        m(f"RbKs{tag}", f"{r.ks_distance:.3f}"); m(f"RbPow{tag}", f"{r.power_10pct_shock * 100:.0f}\\%")
+    m("RbPairPowDiff", num(rp.loc["power_10pct_shock", "mean_difference"] * 100, 1))
+    m("RbPairPowT", num(rp.loc["power_10pct_shock", "t"]))
+    m("RbPairOneDiff", num(rp.loc["reject_1pct", "mean_difference"] * 100, 1))
+    m("RbPairOneT", num(rp.loc["reject_1pct", "t"]))
+    m("RbPairTenDiff", num(rp.loc["reject_10pct", "mean_difference"] * 100, 1))
+    m("RbPairTenT", num(rp.loc["reject_10pct", "t"]))
+    m("RbTCrit", f"{_st.t.ppf(0.975, int(rm.splits) - 1):.2f}"); m("RbDf", count(int(rm.splits) - 1))
+
+    rnames = {"gaussian": "Gaussian $N(0,1)$", "ewma": "Gaussian, EWMA volatility", "student_t": "Student $t$, per stock",
+              "pooled": "Pooled empirical, in sample", "pooled_oos": "Pooled empirical, out of sample",
+              "diffusion_oos": "Diffusion, out of sample"}
+
+    def ci(r, c):
+        return f"{r[c] * 100:.1f} [{r[c + '_lo'] * 100:.1f}, {r[c + '_hi'] * 100:.1f}]"
+
+    rows = [[rnames[k], ci(rs.loc[k], "reject_1pct"), ci(rs.loc[k], "reject_5pct"), ci(rs.loc[k], "reject_10pct"),
+             f"{rs.loc[k].ks_distance:.3f}", f"{rs.loc[k].power_10pct_shock * 100:.0f}\\%"] for k in rnames]
+    tables["tab_null_robust"] = table(
+        rows, ["Null for $S$", "Reject 1\\%", "5\\%", "10\\%", "KS", "Power $-10\\%$"], "lrrrrr",
+        f"Calibration over {count(rm.splits)} random splits of the stocks into training and test halves.", "tab:nullrobust",
+        f"Each split retrains the diffusion model and tests on up to {count(rm.test_events_per_split)} placebo events "
+        f"from held-out stocks, drawn from one pool of {count(rm.pool_events)}. Rejection rates in \\%: mean over splits "
+        "with a 95\\% interval in brackets. EWMA: RiskMetrics volatility ($\\lambda=0.94$) at day 0 in place of the "
+        "estimation-window $\\hat\\sigma$. Student $t$: fitted to the stock's own standardised residuals.",
+        size=r"\footnotesize")
+
 # ------------------------------------------------------------------ write ----
 GEN.mkdir(parents=True, exist_ok=True)
 (GEN / "numbers.tex").write_text(

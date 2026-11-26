@@ -23,6 +23,7 @@ An event study of abnormal stock returns around 303 FDA approvals and Complete R
 - Survivorship bias is real: with free (still-listed) data alone the estimates would be +5.6% and −22.0%.
 - Falsification checks pass: no effect 60 trading days earlier, and no effect for large pharma.
 - One factor is enough. A low-rank normal-return model on the top-k principal components of ~146 peer stocks never beats the XBI market model out of sample; every extra factor overfits. The first component explains only ~21% of peer-return variance.
+- The textbook (Gaussian) per-event test flags 3.7% of no-news dates at a nominal 1%. A null learned from out-of-sample returns fixes this (diffusion model 1.2%, pooled empirical 1.4%, over 5 random splits); the two tie, and neither a per-stock Student t (2.6%) nor EWMA volatility (4.1%) fixes it.
 
 ![Mean cumulative abnormal return around FDA decisions](output/fig_car_paths.png)
 
@@ -38,6 +39,7 @@ python tests/test_data_steps.py        # checks the data steps on made-up inputs
 python factor_study.py                 # low-rank factor models (after run.py)
 python tests/test_diffusion_null.py    # diffusion null on toy data (needs torch)
 python diffusion_study.py              # learned (diffusion) null for the test, ~40 min on CPU (needs torch)
+python diffusion_robustness.py         # the same over 5 random splits, plus Student-t and EWMA baselines, ~1 h on CPU
 python tools/build_paper.py            # paper PDF (needs MiKTeX or TeX Live)
 ```
 
@@ -77,7 +79,9 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 | `factor_study.py` | Chooses k out of sample on placebo events, measures test size and power, re-estimates the FDA results |
 | `src/diffusion_null.py` | Conditional denoising diffusion model of 4-day standardised abnormal-return paths, used as a learned null distribution |
 | `diffusion_study.py` | Calibration (size), power and tails of Gaussian, empirical and diffusion nulls on placebo events from held-out stocks; re-tests the FDA decisions |
+| `diffusion_robustness.py` | Repeats the null comparison over 5 random stock splits with intervals, and adds a per-stock Student t and an EWMA-volatility Gaussian as baselines |
 | `drift_test.py` | Pre-registered test of the post-approval drift on approvals after 2026-11-18; runs once 99 exist |
+| `docs/guide.src.html`, `tools/build_guide.py` | Plain-language study guide to the paper; its numbers are filled from the paper's macros on every paper build (`docs/guide.html`) |
 | `tools/paper_inputs.py` | Writes every number and table the paper quotes from `output/`, so the text cannot drift from the results |
 | `tools/build_paper.py` | Compiles `docs/paper.pdf` and an Overleaf upload, `paper/build/overleaf.zip` |
 | `output/` | Tables (`results.md`, CSVs) and charts |
