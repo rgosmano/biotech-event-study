@@ -1,0 +1,2 @@
+splits,pool_events,test_events,k_nn,vol_cuts,log_kurt_cuts,quick,minutes
+5,6000,7500,100,3.08% / 4.48%,2.01 / 2.86,False,59.949944074948625

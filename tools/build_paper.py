@@ -4,7 +4,7 @@
 
 1. tools/paper_inputs.py turns output/ (from run.py) into paper/generated/: one LaTeX
    macro per number in the text, and every table.
-2. pdflatex + bibtex + pdflatex x2 compile paper/main.tex in paper/build/.
+2. pdflatex + bibtex + pdflatex x2 compile paper/main.tex, and the anonymous workshop version paper/workshop.tex, in paper/build/.
 3. The PDF is copied to docs/paper.pdf, and paper/build/overleaf.zip is written:
    upload it to Overleaf to edit the paper online.
 
@@ -24,7 +24,7 @@ BUILD = PAPER / "build"
 FIGURES = ["fig_car_paths.png", "fig_car_by_prior_approval.png", "fig_car_distribution.png",
            "factor_study/fig_factor_holdout.png", "factor_study/fig_factor_spectrum.png",
            "diffusion_null/fig_null_calibration.png", "diffusion_null/fig_null_tails.png",
-           "diffusion_robustness/fig_null_robustness.png"]
+           "diffusion_robustness/fig_null_robustness.png", "diffusion_conditional/fig_null_conditional.png"]
 
 
 def tool(name: str) -> str:
@@ -42,19 +42,28 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess:
                           encoding="utf-8", errors="replace")
 
 
+def compile_tex(name: str) -> tuple[str, list[str]]:
+    """pdflatex, bibtex, pdflatex twice; returns the log and its warnings."""
+    latex = [tool("pdflatex"), "-interaction=nonstopmode", "-halt-on-error", "-output-directory=build", f"{name}.tex"]
+    for step in (latex, [tool("bibtex"), f"build/{name}"], latex, latex):
+        r = run(step)
+        if r.returncode != 0:
+            print(r.stdout[-3000:])
+            raise SystemExit(f"failed: {' '.join(step[:1])}; see paper/build/{name}.log")
+    log = (BUILD / f"{name}.log").read_text(encoding="utf-8", errors="replace")
+    return log, [line for line in log.splitlines() if "Warning" in line or "Overfull" in line]
+
+
 def main():
     runpy.run_path(str(ROOT / "tools" / "paper_inputs.py"), run_name="__main__")
     runpy.run_path(str(ROOT / "tools" / "build_guide.py"), run_name="__main__")
     BUILD.mkdir(exist_ok=True)
-    latex = [tool("pdflatex"), "-interaction=nonstopmode", "-halt-on-error", "-output-directory=build", "main.tex"]
-    for step in (latex, [tool("bibtex"), "build/main"], latex, latex):
-        r = run(step)
-        if r.returncode != 0:
-            print(r.stdout[-3000:])
-            raise SystemExit(f"failed: {' '.join(step[:1])}; see paper/build/main.log")
-    log = (BUILD / "main.log").read_text(encoding="utf-8", errors="replace")
-    warnings = [line for line in log.splitlines() if "Warning" in line or "Overfull" in line]
+    log, warnings = compile_tex("main")
     shutil.copyfile(BUILD / "main.pdf", ROOT / "docs" / "paper.pdf")
+    wlog, wwarn = compile_tex("workshop")
+    shutil.copyfile(BUILD / "workshop.pdf", ROOT / "docs" / "workshop.pdf")
+    print(f"workshop: {next((l for l in wlog.splitlines() if l.startswith('Output written')), '')}; "
+          f"{len(wwarn)} warnings" + "".join(f"\n  {w}" for w in wwarn[:10]))
 
     with zipfile.ZipFile(BUILD / "overleaf.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in ["main.tex", "pennwp.sty", "references.bib", *[p.relative_to(PAPER).as_posix()
@@ -65,7 +74,7 @@ def main():
     pages = log.count("[") and next((l for l in log.splitlines() if l.startswith("Output written")), "")
     print(pages)
     print(f"{len(warnings)} warnings" + ("".join(f"\n  {w}" for w in warnings[:15])))
-    print("docs/paper.pdf and paper/build/overleaf.zip written")
+    print("docs/paper.pdf, docs/workshop.pdf and paper/build/overleaf.zip written")
 
 
 if __name__ == "__main__":

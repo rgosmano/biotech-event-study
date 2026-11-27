@@ -414,8 +414,19 @@ details.qa p { margin-top: 8px; }
       <li><strong>Diffusion and pooled are still a tie.</strong> Compared split by split, the gaps between them are all under one percentage point and point in different directions. The only one large enough to rule out chance (0.5 points at 10%, t = 3.14) is a small over-flagging by the diffusion model. With only 5 splits, a t-statistic needs to pass 2.78, not the usual 2.</li>
     </ul>
 
+    <h4>Right on average, wrong for every kind of stock?</h4>
+    <p>An average can hide two errors that cancel. Imagine a smoke alarm that goes off too often in the kitchen and too rarely in the bedroom: on average it looks fine. So the stocks were sorted into thirds (<strong>terciles</strong>) twice: by how volatile they are, and by how fat their tails are (kurtosis). Then each method's false-alarm rate was checked inside each third.</p>
+    <figure>
+      <div class="plate"><img src="fig/fig_null_conditional.png" alt="Two panels, by volatility and by kurtosis tercile. At the 5 percent test, the pooled null is too high for low-volatility and thin-tailed stocks and too low for high-volatility and fat-tailed ones. The diffusion and nearest-neighbour nulls stay close to 5 percent in every group." loading="lazy"></div>
+      <figcaption>False-alarm rate at a promised 5%, inside each third of the stocks. Lines show the likely range. Closer to the dashed line is better.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>The simple pooled method hides cancelling errors.</strong> At a promised 10% it flags 14.4% of thin-tailed stocks' no-news dates and only 6.5% of fat-tailed stocks'. A fat-tailed stock has mostly quiet days with rare huge ones, so on a typical day its standardised move is small, and one shared yardstick under-flags it.</li>
+      <li><strong>Telling the model what kind of stock it is fixes this.</strong> The diffusion model knows each stock's volatility and tail shape. Its worst error over the six groups is 2.1 percentage points at 10%, against 4.8 for the pooled method.</li>
+      <li><strong>But you don't need a neural network to do it.</strong> A <strong>nearest-neighbour</strong> null just pools the no-news moves of the 100 most similar stocks in the training half (similar volatility, skewness and kurtosis). It does as well: worst error 2.0 points. So the lesson sharpens: the <em>information</em> you condition on matters; the fancy model adds nothing on top.</li>
+    </ul>
     <div class="box say"><span class="tag">Say it like this</span>
-      <p>"The standard test assumes normal returns and over-rejects in the tails. I trained a conditional diffusion model as a learned null and graded it by calibration on held-out stocks. It only calibrates when trained on out-of-sample returns, and then a simple empirical null does as well. The lesson was that the data you learn the null from matter more than the model. It held over five random splits, and the usual quick fixes, a fat-tailed t or recent volatility, did not calibrate the test."</p>
+      <p>"The standard test assumes normal returns and over-rejects in the tails. I trained a conditional diffusion model as a learned null and graded it by calibration on held-out stocks. It only calibrates when trained on out-of-sample returns, and then a simple empirical null does as well. The lesson was that the data you learn the null from matter more than the model. It held over five random splits, and the usual quick fixes, a fat-tailed t or recent volatility, did not calibrate the test. Within groups of stocks, knowing the stock's volatility and tail shape matters, but borrowing data from similar stocks does that as well as the diffusion model."</p>
     </div>
 
     <!-- ================= PART 5 ================= -->
@@ -436,6 +447,8 @@ details.qa p { margin-top: 8px; }
       <p>It answers a real question: when does a learned null help? The finding that training data, not model capacity, decide calibration is useful to anyone building learned nulls, and it is backed by a held-out test.</p></details>
     <details class="qa"><summary>Why not just use a fat-tailed distribution or recent volatility?</summary>
       <p>The paper tried both. A per-stock Student t still flags 11.2% at a promised 10%, and recent (EWMA) volatility flags 4.1% at a promised 1%. Only nulls learned from out-of-sample returns hit the promised rates, over 5 random splits.</p></details>
+    <details class="qa"><summary>So the diffusion model's extra inputs were useless?</summary>
+      <p>No, and that is the interesting part. Within groups of stocks, a null that ignores what kind of stock it is gets fat-tailed and thin-tailed stocks wrong in opposite directions. Conditioning fixes that. The point is that a nearest-neighbour method with the same inputs fixes it just as well, so the value is in the inputs, not the generative model.</p></details>
     <details class="qa"><summary>Couldn't one lucky split explain the result?</summary>
       <p>That is why it was rerun on 5 fresh splits with the model retrained each time. The ranking did not change, and the appendix reports a 95% interval for every rate.</p></details>
     <details class="qa"><summary>Why do you report several tests (t, BMP, Wilcoxon, bootstrap)?</summary>
@@ -493,6 +506,7 @@ details.qa p { margin-top: 8px; }
       <div><dt>KS distance</dt><dd>Kolmogorov–Smirnov distance: the largest gap between the p-values' actual and ideal (uniform) distributions. 0 is perfect.</dd></div>
       <div><dt>Kurtosis</dt><dd>A measure of how fat a distribution's tails are.</dd></div>
       <div><dt>Market model</dt><dd>Predicts a stock's return as alpha + beta × the index return.</dd></div>
+      <div><dt>Nearest neighbours</dt><dd>The training examples most similar to the one you are looking at; a nearest-neighbour null borrows their outcomes.</dd></div>
       <div><dt>Null distribution</dt><dd>What results would look like if there were no effect; tests compare the real result with it.</dd></div>
       <div><dt>Overfitting</dt><dd>Fitting past data better while predicting new data worse.</dd></div>
       <div><dt>p-value</dt><dd>Chance of a result at least this extreme if there were no effect.</dd></div>
@@ -509,6 +523,7 @@ details.qa p { margin-top: 8px; }
       <div><dt>Student t distribution</dt><dd>A bell-shaped curve with fatter tails than the normal one; a single number (degrees of freedom) sets how fat.</dd></div>
       <div><dt>Survivorship bias</dt><dd>Distortion from studying only the companies that still exist.</dd></div>
       <div><dt>t-statistic</dt><dd>How many standard errors an average is from zero; |t| above about 2 is unlikely to be chance.</dd></div>
+      <div><dt>Tercile</dt><dd>One of three equal-sized groups after sorting, e.g. the calmest third of stocks.</dd></div>
       <div><dt>Wilcoxon test</dt><dd>A test on ranks rather than values, so a few huge moves cannot dominate.</dd></div>
       <div><dt>XBI</dt><dd>An exchange-traded fund holding US biotech stocks with equal weights; the paper's benchmark.</dd></div>
     </dl>
@@ -518,6 +533,7 @@ details.qa p { margin-top: 8px; }
     <h2 id="changes">What changed</h2>
     <p>This guide is rebuilt with the paper. Newest first.</p>
     <ul class="log">
+      <li><time datetime="2026-11-26">2026-11-26</time><span>Checked calibration within groups of stocks (by volatility and tail shape) and added a nearest-neighbour baseline: new part of 4B, one defence question, two glossary terms. An anonymous 4-page workshop version of the paper now exists.</span></li>
       <li><time datetime="2026-11-26">2026-11-26</time><span>Reran the learned-null comparison on 5 random splits and added two simple fixes (Student t, EWMA volatility): new part of 4B, two defence questions, four glossary terms.</span></li>
       <li><time datetime="2026-11-25">2026-11-25</time><span>Added the learned (diffusion) null: Part 4B, calibration figure and table. This guide created.</span></li>
       <li><time datetime="2026-11-23">2026-11-23</time><span>Added low-rank (PCA) factor models and the size and power study: Part 4A.</span></li>

@@ -2,7 +2,7 @@
 
 An event study of abnormal stock returns around 303 FDA approvals and Complete Response Letters (CRLs), 2012–2026, including companies later acquired or delisted (CRSP data).
 
-**Write-up: [docs/paper.pdf](docs/paper.pdf)** (LaTeX source in [paper/](paper/main.tex)). All tables: [output/results.md](output/results.md).
+**Write-up: [docs/paper.pdf](docs/paper.pdf)** (LaTeX source in [paper/](paper/main.tex)). Anonymous workshop version: [docs/workshop.pdf](docs/workshop.pdf). All tables: [output/results.md](output/results.md).
 
 ## Findings
 
@@ -40,6 +40,7 @@ python factor_study.py                 # low-rank factor models (after run.py)
 python tests/test_diffusion_null.py    # diffusion null on toy data (needs torch)
 python diffusion_study.py              # learned (diffusion) null for the test, ~40 min on CPU (needs torch)
 python diffusion_robustness.py         # the same over 5 random splits, plus Student-t and EWMA baselines, ~1 h on CPU
+python diffusion_conditional.py        # calibration within volatility and kurtosis groups of stocks, ~1 h on CPU
 python tools/build_paper.py            # paper PDF (needs MiKTeX or TeX Live)
 ```
 
@@ -75,11 +76,13 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 | `data/events_manual.csv` | 22 hand-collected events; 14 are not in the FDA datasets |
 | `data/sponsor_ticker_map.csv` | Every sponsor name and how it was matched (generated, for audit) |
 | `paper/main.tex` | The paper (LaTeX, working-paper layout in `paper/pennwp.sty`, references in `paper/references.bib`) |
+| `paper/workshop.tex` | Anonymous 4-page workshop version on the learned null (`docs/workshop.pdf`), built from the same numbers |
 | `src/factor_models.py` | Low-rank (PCA) normal-return model: abnormal returns against the top-k principal components of peer stocks |
 | `factor_study.py` | Chooses k out of sample on placebo events, measures test size and power, re-estimates the FDA results |
 | `src/diffusion_null.py` | Conditional denoising diffusion model of 4-day standardised abnormal-return paths, used as a learned null distribution |
 | `diffusion_study.py` | Calibration (size), power and tails of Gaussian, empirical and diffusion nulls on placebo events from held-out stocks; re-tests the FDA decisions |
 | `diffusion_robustness.py` | Repeats the null comparison over 5 random stock splits with intervals, and adds a per-stock Student t and an EWMA-volatility Gaussian as baselines |
+| `diffusion_conditional.py` | Calibration of each null within terciles of stock volatility and kurtosis, with a nearest-neighbour empirical null as a conditional baseline |
 | `drift_test.py` | Pre-registered test of the post-approval drift on approvals after 2026-11-18; runs once 99 exist |
 | `docs/guide.src.html`, `tools/build_guide.py` | Plain-language study guide to the paper; its numbers are filled from the paper's macros on every paper build (`docs/guide.html`) |
 | `tools/paper_inputs.py` | Writes every number and table the paper quotes from `output/`, so the text cannot drift from the results |

@@ -668,6 +668,57 @@ if (RB / "summary.csv").exists():
         "estimation-window $\\hat\\sigma$. Student $t$: fitted to the stock's own standardised residuals.",
         size=r"\footnotesize")
 
+# ------------------------------------- learned null: calibration within groups ----
+CD = OUT / "diffusion_conditional"
+if (CD / "worst_group.csv").exists():
+    cm = pd.read_csv(CD / "meta.csv").iloc[0]
+    cw = pd.read_csv(CD / "worst_group.csv").set_index("null")
+    cg = pd.read_csv(CD / "by_group.csv")
+    cp = pd.read_csv(CD / "paired.csv")
+    m("CdKnn", count(cm.k_nn)); m("CdTestEvents", count(cm.test_events))
+    ctags = {"gaussian": "Gauss", "student_t": "StudT", "pooled_oos": "PooledOos", "knn_oos": "Knn",
+             "diffusion_oos": "DiffOos"}
+    words = (("1", "One"), ("5", "Five"), ("10", "Ten"))
+    for key, tag in ctags.items():
+        for lvl, word in words:
+            m(f"CdWorst{tag}{word}", f"{cw.loc[key, f'worst_{lvl}pct'] * 100:.1f}")
+        for grouping, gword in (("Volatility", "Vol"), ("Kurtosis", "Kurt")):
+            for lev, lword in (("low", "Low"), ("high", "High")):
+                r = cg[(cg.grouping == grouping) & (cg.group == lev) & (cg.null == key)].iloc[0]
+                for lvl, word in words[1:]:
+                    m(f"Cd{tag}{lword}{gword}{word}", f"{r[f'reject_{lvl}pct'] * 100:.1f}\\%")
+    for other, otag in (("pooled_oos", "Pooled"), ("knn_oos", "Knn")):
+        for lvl, word in words:
+            r = cp[(cp.versus == other) & (cp.measure == f"worst_{lvl}pct")].iloc[0]
+            m(f"CdPair{otag}{word}Diff", num(r.mean_difference * 100, 1)); m(f"CdPair{otag}{word}T", num(r.t))
+
+    cnames = {"gaussian": "Gaussian $N(0,1)$", "student_t": "Student $t$, per stock",
+              "pooled_oos": "Pooled empirical, out of sample",
+              "knn_oos": f"Nearest {count(cm.k_nn)} stocks, out of sample", "diffusion_oos": "Diffusion, out of sample"}
+
+    def wci(key, lvl):
+        r = cw.loc[key]
+        c = f"worst_{lvl}pct"
+        return f"{r[c] * 100:.1f} [{r[c + '_lo'] * 100:.1f}, {r[c + '_hi'] * 100:.1f}]"
+
+    def grate(key, grouping, lev):
+        r = cg[(cg.grouping == grouping) & (cg.group == lev) & (cg.null == key)].iloc[0]
+        return f"{r.reject_10pct * 100:.1f}"
+
+    rows = [[cnames[k], wci(k, "1"), wci(k, "5"), wci(k, "10"), grate(k, "Kurtosis", "low"), grate(k, "Kurtosis", "high"),
+             grate(k, "Volatility", "low"), grate(k, "Volatility", "high")] for k in cnames]
+    tables["tab_null_cond"] = table(
+        rows, ["Null for $S$", "Worst 1\\%", "Worst 5\\%", "Worst 10\\%", "Low $\\kappa$", "High $\\kappa$",
+               "Low $\\sigma$", "High $\\sigma$"], "lrrrrrrr",
+        "Calibration within groups of held-out stocks.", "tab:nullcond",
+        f"{count(cm.test_events)} test placebo events over {count(cm.splits)} random splits, in terciles of residual "
+        f"kurtosis $\\kappa$ (cuts at about {' and '.join(f'{np.exp(float(c)):.0f}' for c in cm.log_kurt_cuts.split('/'))}) and of estimation-window volatility $\\sigma$ (cuts {cm.vol_cuts.replace('%', chr(92) + '%')}). "
+        "Worst: the largest absolute gap between the rejection rate and the nominal level over the six groups, in "
+        "percentage points, mean over splits with a 95\\% interval. Last four columns: rejection rate (\\%) at the 10\\% "
+        f"level in the lowest and highest terciles. Nearest stocks: out-of-sample windows of the {count(cm.k_nn)} "
+        "training events closest in the diffusion model's three conditioning features.",
+        size=r"\scriptsize")
+
 # ------------------------------------------------------------------ write ----
 GEN.mkdir(parents=True, exist_ok=True)
 (GEN / "numbers.tex").write_text(
