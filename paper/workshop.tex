@@ -5,7 +5,7 @@
 \usepackage{pennwp}
 \runninghead{Under review as a workshop paper}
 \input{generated/numbers}
-\graphicspath{{../output/}{../output/diffusion_null/}{../output/diffusion_robustness/}{../output/diffusion_conditional/}{figures/}{./}}
+\graphicspath{{../output/}{../output/diffusion_null/}{../output/diffusion_robustness/}{../output/diffusion_conditional/}{../output/diffusion_largecap/}{figures/}{./}}
 
 \title{Learned Null Distributions for Event-Study Tests:\\The Training Data Matter More Than the Model}
 \author{\textbf{Anonymous authors}\\Paper under double-blind review}
@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-Event studies test whether news moved a stock by comparing its abnormal return with a null distribution, almost always the standard normal. For volatile, fat-tailed stocks this null is miscalibrated: on no-news placebo dates of small drug developers, a nominal 1\% test rejects \RbGaussOne{}. We ask whether a learned null fixes this, and how to tell. We train a conditional denoising diffusion model on 4-day abnormal-return paths and grade every null by the calibration of its $p$-values on placebo events from stocks held out of training, over \RbSplits{} random splits. Four findings follow. First, what the null is trained on decides calibration: trained on in-sample regression residuals, both the diffusion model and a simple pooled empirical null over-reject, because residuals are narrower than the out-of-sample returns the test is applied to. Second, trained on out-of-sample abnormal returns, the diffusion null and the pooled empirical null are calibrated and statistically tied (\RbDiffOosOne{} and \RbPooledOosOne{} at 1\%), while standard parametric fixes, a per-stock Student $t$ and EWMA volatility, are not. Third, a null can be right on average and wrong for every kind of stock: within terciles of residual kurtosis the pooled null rejects \CdPooledOosLowKurtTen{} and \CdPooledOosHighKurtTen{} at the 10\% level. Fourth, conditioning on the stock's volatility and tail shape repairs this, but a nearest-neighbour empirical null that conditions on the same features does as well as the diffusion model. The information the null conditions on matters; the generative model does not add to it.
+Event studies test whether news moved a stock by comparing its abnormal return with a null distribution, almost always the standard normal. For volatile, fat-tailed stocks this null is miscalibrated: on no-news placebo dates of small drug developers, a nominal 1\% test rejects \RbGaussOne{}. We ask whether a learned null fixes this, and how to tell. We train a conditional denoising diffusion model on 4-day abnormal-return paths and grade every null by the calibration of its $p$-values on placebo events from stocks held out of training, over \RbSplits{} random splits. Four findings follow, and all four replicate on a second universe of large-cap stocks. First, what the null is trained on decides calibration: trained on in-sample regression residuals, both the diffusion model and a simple pooled empirical null over-reject, because residuals are narrower than the out-of-sample returns the test is applied to. Second, trained on out-of-sample abnormal returns, the diffusion null and the pooled empirical null are calibrated and statistically tied (\RbDiffOosOne{} and \RbPooledOosOne{} at 1\%), while standard parametric fixes, a per-stock Student $t$ and EWMA volatility, are not. Third, a null can be right on average and wrong for every kind of stock: within terciles of residual kurtosis the pooled null rejects \CdPooledOosLowKurtTen{} and \CdPooledOosHighKurtTen{} at the 10\% level. Fourth, conditioning on the stock's volatility and tail shape repairs this, but a nearest-neighbour empirical null that conditions on the same features does as well as the diffusion model on drug developers, and nearly as well on \LcStocks{} large-cap stocks. The information the null conditions on matters most; the generative model adds little.
 Applied to \NMain{} FDA approvals and rejections, the conclusions about the decisions do not change, but the protocol shows when a richer generative model is, and is not, worth its cost.
 \end{abstract}
 
@@ -27,7 +27,8 @@ We study this on a demanding sample: 4-day abnormal returns of US small and mid-
 \item \textbf{A grading protocol for learned nulls}: calibration (rejection rate at 1, 5 and 10\% and Kolmogorov--Smirnov distance of $p$-values from uniform) on placebo events from held-out stocks, repeated over random splits, with power measured only alongside size.
 \item \textbf{The training data decide calibration.} A null learned from in-sample residuals over-rejects whatever the model; one learned from out-of-sample abnormal returns is calibrated.
 \item \textbf{A diffusion model ties a pooled empirical null} on average, and two standard parametric fixes fail.
-\item \textbf{Conditioning matters, the generative model does not.} Within groups of stocks the unconditional pooled null is off by up to \CdWorstPooledOosTen{} points at 10\%; the conditional diffusion null cuts this to \CdWorstDiffOosTen{}, and a nearest-neighbour empirical null to \CdWorstKnnTen{}.
+\item \textbf{Conditioning matters more than the generative model.} Within groups of stocks the unconditional pooled null is off by up to \CdWorstPooledOosTen{} points at 10\%; the conditional diffusion null cuts this to \CdWorstDiffOosTen{}, and a nearest-neighbour empirical null to \CdWorstKnnTen{}.
+\item \textbf{The findings replicate} on \LcStocks{} large-cap stocks, where the diffusion null is slightly better calibrated than the simple nulls.
 \end{itemize}
 
 \section{Setup}
@@ -70,12 +71,14 @@ We study this on a demanding sample: 4-day abnormal returns of US small and mid-
 
 \textbf{Calibration within groups.} Averages can hide offsetting errors, so we split the held-out stocks into terciles of estimation-window volatility and of residual kurtosis (Figure~\ref{fig:cond}, Appendix~\ref{app:cond}). The pooled null rejects \CdPooledOosLowKurtTen{} of thin-tailed stocks' placebo events at the 10\% level and \CdPooledOosHighKurtTen{} of fat-tailed stocks'. This is what standardising by $\hat\sigma$ alone implies: at equal variance, a fatter-tailed stock has more quiet days, so its $|S|$ is usually smaller and a common null under-rejects it, while the reverse holds for thin-tailed stocks. Conditioning removes the pattern: the worst-group error at 10\% falls from \CdWorstPooledOosTen{} points for the pooled null to \CdWorstDiffOosTen{} for the diffusion null (paired $t=\CdPairPooledTenT$). But the nearest-neighbour null, with no generative model, does as well (\CdWorstKnnTen{} points; diffusion minus nearest neighbours \CdPairKnnTenDiff{}, $t=\CdPairKnnTenT$).
 
+\textbf{A second universe: large-cap stocks.} Small drug developers are an extreme case, so we rerun the whole comparison on \LcStocks{} large-cap US stocks outside pharmaceuticals and biotech, with SPY as the market (Appendix~\ref{app:largecap}). Their returns are calmer (mean annualised volatility \LcVol{}) but still fat-tailed (median residual kurtosis \LcKurt{}; $|S|>4$ on \LcTailFour{} of placebo events). Every conclusion carries over, with smaller errors. At the 1\% level the Gaussian rejects \LcGaussOne{}, the per-stock $t$ \LcStudTOne{} and EWMA volatility \LcEwmaOne{}; learned from in-sample residuals, the pooled null over-rejects at 10\% (\LcPooledTen{}). The out-of-sample nulls are close to nominal: \LcPooledOosOne{}, \LcPooledOosFive{} and \LcPooledOosTen{} for the pooled null, \LcKnnOne{}, \LcKnnFive{} and \LcKnnTen{} for nearest neighbours, and \LcDiffOosOne{}, \LcDiffOosFive{} and \LcDiffOosTen{} for the diffusion null. Conditioning again reduces the worst-group error at 10\% (\LcWorstPooledOosTen{} points pooled, \LcWorstKnnTen{} nearest neighbours, \LcWorstDiffOosTen{} diffusion; diffusion minus pooled \LcPairPooledWorstDiff{}, $t=\LcPairPooledWorstT$). Here the diffusion null does slightly better than the simple nulls. Both simple nulls reject a little less than nominal (diffusion minus nearest neighbours \LcPairKnnFiveDiff{} points at 5\%, $t=\LcPairKnnFiveT$), and the diffusion null has \LcPairPooledPowDiff{} points more power than the pooled null ($t=\LcPairPooledPowT$) for a size difference of \LcPairPooledFiveDiff{} points at 5\%. Its within-group advantage over nearest neighbours (\LcPairKnnWorstDiff{} points, $t=\LcPairKnnWorstT$) is not significant. Power against a $-10\%$ shock is about \LcPowDiffOos{} for every calibrated null on these calm stocks, so the gain is small in practice.
+
 \textbf{Application.} The sample has \NMainCrl{} FDA rejections and \NMainAppr{} approvals. A rejection costs \CrlMean{} over days 0 to $+3$ ($t=\CrlT$) and an approval adds \ApprMean{}. Under the calibrated out-of-sample diffusion null \SigDiffOosCrl{} of rejections are individually significant at 5\%, against \SigGaussCrl{} under $N(0,1)$ (Appendix~\ref{app:single}): effects this large are significant under any null, so the choice matters for borderline events and for the many smaller event types where the normal null is used routinely.
 
 \section{Discussion}
 
-The lesson for learned nulls in finance is about data before architecture: train on the quantity the test is applied to, computed out of sample, and grade by calibration on held-out units. Under that protocol a diffusion model is calibrated, and its conditioning matters: it fixes errors within groups of stocks that a pooled null averages away. But a nearest-neighbour empirical null with the same three features captures the same gain. With a few low-dimensional conditioning features and enough training paths, the generative model adds nothing that the data, used locally, do not already give.
-\textbf{Limitations.} One asset class, one horizon (4 days), and \RbSplits{} splits; with more conditioning information (firm characteristics, market state, other assets) a generative model has more to learn that pooling cannot, which we leave for future work.
+The lesson for learned nulls in finance is about data before architecture: train on the quantity the test is applied to, computed out of sample, and grade by calibration on held-out units. Under that protocol a diffusion model is calibrated, and its conditioning matters: it fixes errors within groups of stocks that a pooled null averages away. But a nearest-neighbour empirical null with the same three features captures the same gain. With a few low-dimensional conditioning features and enough training paths, the generative model adds little that the data, used locally, do not already give: nothing on drug developers, and a small gain of little practical size on large caps.
+\textbf{Limitations.} Two equity universes (the large-cap one survivor-biased), one horizon (4 days), and \RbSplits{} splits; with more conditioning information (firm characteristics, market state, other assets) a generative model has more to learn that pooling cannot, which we leave for future work.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
@@ -97,8 +100,18 @@ One random split with \DnTestEvents{} test events, run before the multi-split st
 \section{Calibration within groups}\label{app:cond}
 \input{generated/tab_null_cond}
 
+\section{Large-cap universe}\label{app:largecap}
+\input{generated/tab_null_largecap}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_null_largecap.png}
+\caption{The calibration comparison repeated on \LcStocks{} large-cap US stocks (market: SPY). Share of no-news placebo events from held-out stocks rejected; dots: \RbSplits{} random splits; bar: mean; dashed: nominal level.}
+\label{fig:nulllargecap}
+\end{figure}
+
 \section{Data and reproducibility}
-Events are FDA novel-drug approvals and Complete Response Letters from FDA records, matched to listed sponsors; prices come from CRSP, including delisting returns, and a public price source. Code that rebuilds every number, table and figure from the raw data will be released with the camera-ready version.
+Events are FDA novel-drug approvals and Complete Response Letters from FDA records, matched to listed sponsors; prices come from CRSP, including delisting returns, and a public price source, which also supplies the large-cap universe. Code that rebuilds every number, table and figure from the raw data will be released with the camera-ready version.
 
 \section{Use of large language models}
 An LLM-based coding assistant was used to write and review code and to edit text. The authors designed the study, checked every result against the code and data, and verified every reference.

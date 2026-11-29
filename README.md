@@ -24,6 +24,8 @@ An event study of abnormal stock returns around 303 FDA approvals and Complete R
 - Falsification checks pass: no effect 60 trading days earlier, and no effect for large pharma.
 - One factor is enough. A low-rank normal-return model on the top-k principal components of ~146 peer stocks never beats the XBI market model out of sample; every extra factor overfits. The first component explains only ~21% of peer-return variance.
 - The textbook (Gaussian) per-event test flags 3.7% of no-news dates at a nominal 1%. A null learned from out-of-sample returns fixes this (diffusion model 1.2%, pooled empirical 1.4%, over 5 random splits); the two tie, and neither a per-stock Student t (2.6%) nor EWMA volatility (4.1%) fixes it.
+- Within groups of stocks the pooled null hides cancelling errors (14.4% vs 6.5% rejected at 10% for thin- vs fat-tailed stocks); conditioning on volatility and tail shape fixes it, and a nearest-neighbour null does as well as the diffusion model. All of this replicates on 145 large-cap stocks.
+- Funding conditions do not matter: the rejection loss is unrelated to the 10-year Treasury yield (t = -0.07), VIX or credit spreads.
 
 ![Mean cumulative abnormal return around FDA decisions](output/fig_car_paths.png)
 
@@ -41,6 +43,8 @@ python tests/test_diffusion_null.py    # diffusion null on toy data (needs torch
 python diffusion_study.py              # learned (diffusion) null for the test, ~40 min on CPU (needs torch)
 python diffusion_robustness.py         # the same over 5 random splits, plus Student-t and EWMA baselines, ~1 h on CPU
 python diffusion_conditional.py        # calibration within volatility and kurtosis groups of stocks, ~1 h on CPU
+python diffusion_largecap.py           # the whole null comparison on 145 large-cap stocks vs SPY, ~45 min on CPU
+python macro_conditions.py             # reactions vs interest rates, VIX and credit spreads (public FRED data)
 python tools/build_paper.py            # paper PDF (needs MiKTeX or TeX Live)
 ```
 
@@ -83,6 +87,8 @@ Then `python -m src.announcements` and `python -m src.fundamentals` turn the dow
 | `diffusion_study.py` | Calibration (size), power and tails of Gaussian, empirical and diffusion nulls on placebo events from held-out stocks; re-tests the FDA decisions |
 | `diffusion_robustness.py` | Repeats the null comparison over 5 random stock splits with intervals, and adds a per-stock Student t and an EWMA-volatility Gaussian as baselines |
 | `diffusion_conditional.py` | Calibration of each null within terciles of stock volatility and kurtosis, with a nearest-neighbour empirical null as a conditional baseline |
+| `diffusion_largecap.py` | Second test universe: the same calibration study on large-cap US stocks outside pharma and biotech |
+| `macro_conditions.py` | Pre-specified test of whether rejection losses grow with the 10-year Treasury yield, plus VIX and credit-spread checks (FRED) |
 | `drift_test.py` | Pre-registered test of the post-approval drift on approvals after 2026-11-18; runs once 99 exist |
 | `docs/guide.src.html`, `tools/build_guide.py` | Plain-language study guide to the paper; its numbers are filled from the paper's macros on every paper build (`docs/guide.html`) |
 | `tools/paper_inputs.py` | Writes every number and table the paper quotes from `output/`, so the text cannot drift from the results |

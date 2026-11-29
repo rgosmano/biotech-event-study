@@ -24,7 +24,8 @@ BUILD = PAPER / "build"
 FIGURES = ["fig_car_paths.png", "fig_car_by_prior_approval.png", "fig_car_distribution.png",
            "factor_study/fig_factor_holdout.png", "factor_study/fig_factor_spectrum.png",
            "diffusion_null/fig_null_calibration.png", "diffusion_null/fig_null_tails.png",
-           "diffusion_robustness/fig_null_robustness.png", "diffusion_conditional/fig_null_conditional.png"]
+           "diffusion_robustness/fig_null_robustness.png", "diffusion_conditional/fig_null_conditional.png",
+           "diffusion_largecap/fig_null_largecap.png"]
 
 
 def tool(name: str) -> str:

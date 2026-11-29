@@ -719,6 +719,77 @@ if (CD / "worst_group.csv").exists():
         "training events closest in the diffusion model's three conditioning features.",
         size=r"\scriptsize")
 
+# ------------------------------------------- learned null: large-cap universe ----
+LC = OUT / "diffusion_largecap"
+if (LC / "summary.csv").exists():
+    lm = pd.read_csv(LC / "meta.csv").iloc[0]
+    ls_ = pd.read_csv(LC / "summary.csv").set_index("null")
+    lp = pd.read_csv(LC / "paired.csv")
+    m("LcStocks", count(lm.stocks)); m("LcPool", count(lm.pool_events)); m("LcTestEvents", count(lm.test_events_per_split))
+    m("LcVol", f"{lm.mean_annual_vol_pct:.0f}\\%"); m("LcKurt", f"{lm.median_kurtosis:.1f}")
+    m("LcTailFour", f"{lm.tail4_data_pct:.1f}\\%")
+    ltags = {"gaussian": "Gauss", "ewma": "Ewma", "student_t": "StudT", "pooled": "Pooled", "pooled_oos": "PooledOos",
+             "knn_oos": "Knn", "diffusion_oos": "DiffOos"}
+    for key, tag in ltags.items():
+        r = ls_.loc[key]
+        for lvl, word in (("1", "One"), ("5", "Five"), ("10", "Ten")):
+            m(f"Lc{tag}{word}", f"{r[f'reject_{lvl}pct'] * 100:.1f}\\%")
+        m(f"LcKs{tag}", f"{r.ks_distance:.3f}"); m(f"LcWorst{tag}Ten", f"{r.worst_10pct * 100:.1f}")
+        m(f"LcPow{tag}", f"{r.power_10pct_shock * 100:.0f}\\%")
+    lwords = {"reject_1pct": "One", "reject_5pct": "Five", "reject_10pct": "Ten", "power_10pct_shock": "Pow",
+              "worst_10pct": "Worst"}
+    for _, r in lp.iterrows():
+        k = f"LcPair{'Pooled' if r.versus == 'pooled_oos' else 'Knn'}{lwords[r.measure]}"
+        m(k + "Diff", num(r.mean_difference * 100, 2)); m(k + "T", num(r.t))
+    lnames = {"gaussian": "Gaussian $N(0,1)$", "ewma": "Gaussian, EWMA volatility", "student_t": "Student $t$, per stock",
+              "pooled": "Pooled empirical, in sample", "pooled_oos": "Pooled empirical, out of sample",
+              "knn_oos": "Nearest 100 stocks, out of sample", "diffusion_oos": "Diffusion, out of sample"}
+
+    def lci(r, c, d=1):
+        return f"{r[c] * 100:.{d}f} [{r[c + '_lo'] * 100:.{d}f}, {r[c + '_hi'] * 100:.{d}f}]"
+
+    rows = [[lnames[k], lci(ls_.loc[k], "reject_1pct", 2), lci(ls_.loc[k], "reject_5pct"), lci(ls_.loc[k], "reject_10pct"),
+             f"{ls_.loc[k].ks_distance:.3f}", lci(ls_.loc[k], "worst_10pct")] for k in lnames]
+    tables["tab_null_largecap"] = table(
+        rows, ["Null for $S$", "Reject 1\\%", "5\\%", "10\\%", "KS", "Worst group, 10\\%"], "lrrrrr",
+        f"The same comparison on {count(lm.stocks)} large-cap US stocks.", "tab:nulllargecap",
+        f"Market model against SPY; {count(lm.splits)} random splits, up to {count(lm.test_events_per_split)} test placebo "
+        f"events per split from a pool of {count(lm.pool_events)}; mean over splits with a 95\\% interval in brackets "
+        "(rates in \\%). Worst group: the largest gap from the nominal 10\\% over the six volatility and kurtosis terciles, "
+        "in percentage points. No pharmaceutical or biotech stocks; current large caps with history from 2011, so the "
+        "universe is survivor-biased.",
+        size=r"\scriptsize")
+
+# --------------------------------------------- macro funding conditions (FRED) ----
+MC = OUT / "macro_conditions"
+if (MC / "regressions.csv").exists():
+    mr = pd.read_csv(MC / "regressions.csv")
+    ms = pd.read_csv(MC / "rate_split.csv").iloc[0]
+    mtag = {"DGS10": "Yield", "VIXCLS": "Vix", "BAA10Y": "Spread"}
+    for _, r in mr.iterrows():
+        k = f"Macro{'Crl' if r.outcome == 'crl' else 'Appr'}{mtag[r.measure]}"
+        m(k + "Coef", num(r.coef_pp_per_unit, 1)); m(k + "T", num(r.t)); m(k + "P", num(r.p))
+    y = mr[(mr.outcome == "crl") & (mr.measure == "DGS10")].iloc[0]
+    m("MacroYieldMin", f"{y['min']:.1f}\\%"); m("MacroYieldMax", f"{y['max']:.1f}\\%")
+    m("MacroMedYield", f"{ms.median_yield:.1f}\\%"); m("MacroHighMean", pct(ms.mean_high))
+    m("MacroLowMean", pct(ms.mean_low)); m("MacroSplitP", num(ms.welch_p))
+    m("MacroSecondaryN", count(len(mr) - 1))
+    mnames = {"DGS10": "10-year Treasury yield (pp)", "VIXCLS": "VIX (points)", "BAA10Y": "Baa minus 10-year spread (pp)"}
+    rows = []
+    for meas in ("DGS10", "VIXCLS", "BAA10Y"):
+        row = [mnames[meas]]
+        for oc in ("crl", "approval"):
+            r = mr[(mr.outcome == oc) & (mr.measure == meas)].iloc[0]
+            row += [num(r.coef_pp_per_unit, 2), num(r.t), num(r.p)]
+        rows.append(row)
+    tables["tab_macro"] = table(
+        rows, ["Measure, day before decision", "CRL coef.", "$t$", "$p$", "Approval coef.", "$t$", "$p$"], "lrrrrrr",
+        "FDA reactions and macro funding conditions.", "tab:macro",
+        "OLS of CAR$[0,+3]$ (percentage points) on one FRED series at a time, with a prior-approval dummy; "
+        f"standard errors clustered by company ({count(y.n)} rejections, {count(mr[mr.outcome == 'approval'].n.iloc[0])} approvals). "
+        "Pre-specified primary test: rejections on the 10-year yield (first row); the other five are exploratory.",
+        size=r"\footnotesize")
+
 # ------------------------------------------------------------------ write ----
 GEN.mkdir(parents=True, exist_ok=True)
 (GEN / "numbers.tex").write_text(

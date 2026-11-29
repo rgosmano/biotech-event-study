@@ -167,7 +167,7 @@ details.qa p { margin-top: 8px; }
         <li><a href="#glossary">Glossary</a></li>
         <li><a href="#changes">What changed</a></li>
       </ol>
-      <div class="stamp">Numbers filled from the paper build of 2026-11-26.<br>Source: <code>docs/guide.src.html</code></div>
+      <div class="stamp">Numbers filled from the paper build of 2026-11-29.<br>Source: <code>docs/guide.src.html</code></div>
     </details>
   </nav>
 
@@ -309,6 +309,7 @@ details.qa p { margin-top: 8px; }
       <li><strong>No approved drug yet:</strong> <span class="crl num">−30.2%</span>. <strong>Already sells one:</strong> <span class="num">−6.1%</span>. A company with revenue survives a setback; a one-drug company may not.</li>
       <li><strong>The FDA's reason matters.</strong> The paper reads each letter's section headings. Clinical problems (the trial did not prove the drug works or is safe) cost <span class="crl num">−32.5%</span>; manufacturing-only problems (the factory failed an inspection) cost <span class="num">−16.9%</span>. A factory can be fixed in months; a clinical problem often means a new multi-year trial.</li>
       <li><strong>Size and cash do not add anything</strong> once you know whether the company has an approved drug. Small companies lose more because they have nothing else to sell.</li>
+      <li><strong>Interest rates do not matter either.</strong> When money is expensive, a delay should hurt more, so the paper expected bigger losses when rates were high. Using the 10-year Treasury yield from <strong>FRED</strong> (the Federal Reserve's free data site), rejections cost <span class="num">−22.8%</span> when rates were above their middle value and <span class="num">−25.2%</span> when below: no real difference. Market fear (the VIX) and corporate borrowing costs show nothing too. The loss is about the drug, not the economy.</li>
     </ul>
 
     <h3>When does the market find out?</h3>
@@ -425,6 +426,16 @@ details.qa p { margin-top: 8px; }
       <li><strong>Telling the model what kind of stock it is fixes this.</strong> The diffusion model knows each stock's volatility and tail shape. Its worst error over the six groups is 2.1 percentage points at 10%, against 4.8 for the pooled method.</li>
       <li><strong>But you don't need a neural network to do it.</strong> A <strong>nearest-neighbour</strong> null just pools the no-news moves of the 100 most similar stocks in the training half (similar volatility, skewness and kurtosis). It does as well: worst error 2.0 points. So the lesson sharpens: the <em>information</em> you condition on matters; the fancy model adds nothing on top.</li>
     </ul>
+    <h4>Does it hold for big, calm stocks?</h4>
+    <p>A reviewer could say: small biotech stocks are weird, so of course the bell curve fails there. So the whole comparison was rerun on 145 <strong>large-cap</strong> US stocks (big companies like Apple, Coca-Cola and Exxon; no drug companies), measured against the S&amp;P 500. They move far less (about 21% a year) but still have fat tails.</p>
+    <figure>
+      <div class="plate"><img src="fig/fig_null_largecap.png" alt="Same three-panel chart for large-cap stocks. The bell curve and EWMA again sit above the dashed line at 1 percent; the three out-of-sample nulls sit close to it." loading="lazy"></div>
+      <figcaption>The same false-alarm check on large-cap stocks. Each dot is one split; closer to the dashed line is better.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Everything replicates, with smaller errors.</strong> The bell curve flags 2.9% at a promised 1%; the quick fixes still fail; training on fitted residuals still over-flags.</li>
+      <li><strong>Here the diffusion model edges ahead.</strong> It lands closest to the promised rates (1.0%, 5.0%, 9.6%), while the two simple methods flag slightly too little. The gap is small, and every calibrated method catches a −10% shock about 92% of the time on these calm stocks, so it barely matters in practice.</li>
+    </ul>
     <div class="box say"><span class="tag">Say it like this</span>
       <p>"The standard test assumes normal returns and over-rejects in the tails. I trained a conditional diffusion model as a learned null and graded it by calibration on held-out stocks. It only calibrates when trained on out-of-sample returns, and then a simple empirical null does as well. The lesson was that the data you learn the null from matter more than the model. It held over five random splits, and the usual quick fixes, a fat-tailed t or recent volatility, did not calibrate the test. Within groups of stocks, knowing the stock's volatility and tail shape matters, but borrowing data from similar stocks does that as well as the diffusion model."</p>
     </div>
@@ -502,9 +513,11 @@ details.qa p { margin-top: 8px; }
       <div><dt>Factor</dt><dd>A common driver of many stocks' returns, such as the sector index or a principal component.</dd></div>
       <div><dt>Fat tails</dt><dd>Extreme values happen more often than the bell curve predicts.</dd></div>
       <div><dt>8-K / 6-K</dt><dd>SEC filings a company must make when material news happens (6-K for foreign companies).</dd></div>
+      <div><dt>FRED</dt><dd>Federal Reserve Economic Data: the St. Louis Fed's free database of interest rates, inflation, jobs and other economic series.</dd></div>
       <div><dt>Held-out / out of sample</dt><dd>Data the model never saw while being fitted; the only fair place to grade it.</dd></div>
       <div><dt>KS distance</dt><dd>Kolmogorov–Smirnov distance: the largest gap between the p-values' actual and ideal (uniform) distributions. 0 is perfect.</dd></div>
       <div><dt>Kurtosis</dt><dd>A measure of how fat a distribution's tails are.</dd></div>
+      <div><dt>Large cap</dt><dd>A company with a large stock-market value (tens of billions of dollars or more); its stock usually moves less than a small company's.</dd></div>
       <div><dt>Market model</dt><dd>Predicts a stock's return as alpha + beta × the index return.</dd></div>
       <div><dt>Nearest neighbours</dt><dd>The training examples most similar to the one you are looking at; a nearest-neighbour null borrows their outcomes.</dd></div>
       <div><dt>Null distribution</dt><dd>What results would look like if there were no effect; tests compare the real result with it.</dd></div>
@@ -533,6 +546,7 @@ details.qa p { margin-top: 8px; }
     <h2 id="changes">What changed</h2>
     <p>This guide is rebuilt with the paper. Newest first.</p>
     <ul class="log">
+      <li><time datetime="2026-11-29">2026-11-29</time><span>Tested whether rejections cost more when interest rates are high, using FRED data (they do not): new bullet in Part 3. Reran the learned-null comparison on 145 large-cap stocks (it replicates): new part of 4B. Glossary terms FRED and large cap.</span></li>
       <li><time datetime="2026-11-26">2026-11-26</time><span>Checked calibration within groups of stocks (by volatility and tail shape) and added a nearest-neighbour baseline: new part of 4B, one defence question, two glossary terms. An anonymous 4-page workshop version of the paper now exists.</span></li>
       <li><time datetime="2026-11-26">2026-11-26</time><span>Reran the learned-null comparison on 5 random splits and added two simple fixes (Student t, EWMA volatility): new part of 4B, two defence questions, four glossary terms.</span></li>
       <li><time datetime="2026-11-25">2026-11-25</time><span>Added the learned (diffusion) null: Part 4B, calibration figure and table. This guide created.</span></li>

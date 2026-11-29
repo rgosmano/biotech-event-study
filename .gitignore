@@ -21,3 +21,6 @@ AGENTS.md
 # Paper build scratch
 docs/paper_build/
 paper/build/
+data/prices_largecap.csv
+data/prices_largecap_volume.csv
+data/fred/

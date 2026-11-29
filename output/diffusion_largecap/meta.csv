@@ -1,0 +1,2 @@
+stocks,universe,market,splits,pool_events,test_events_per_split,mean_daily_sigma_pct,mean_annual_vol_pct,median_kurtosis,tail4_data_pct,quick,minutes
+145,149,SPY,5,6000,1500,1.3398984464992414,21.270228429112656,6.755280505390969,0.6,False,43.57034231026967
