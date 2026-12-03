@@ -2,6 +2,8 @@
 
 An event study of abnormal stock returns around 303 FDA approvals and Complete Response Letters (CRLs), 2012–2026, including companies later acquired or delisted (CRSP data).
 
+**Status: work in progress.** I am still writing the paper, so the text, tables and numbers may change.
+
 **Write-up: [docs/paper.pdf](docs/paper.pdf)** (LaTeX source in [paper/](paper/main.tex)). Anonymous workshop version: [docs/workshop.pdf](docs/workshop.pdf). All tables: [output/results.md](output/results.md).
 
 ## Findings
