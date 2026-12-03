@@ -24,3 +24,7 @@ paper/build/
 data/prices_largecap.csv
 data/prices_largecap_volume.csv
 data/fred/
+
+# CRSP identifier extract (licensed source), regenerate with run.py
+output/crsp_matches.csv
+output/*_run.log
